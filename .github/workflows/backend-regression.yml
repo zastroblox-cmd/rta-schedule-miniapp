@@ -1,0 +1,27 @@
+name: Backend regression tests
+
+on:
+  pull_request:
+    branches: [backend-api]
+  push:
+    branches: [backend-api]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Run regression tests
+        run: npm test
+      - name: Check JavaScript syntax
+        run: node --check server.js
