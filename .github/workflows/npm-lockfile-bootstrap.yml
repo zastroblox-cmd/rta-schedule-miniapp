@@ -1,6 +1,9 @@
 name: Generate and verify npm lockfile
 
 on:
+  push:
+    branches:
+      - audit/npm-lockfile-bootstrap-2026-11-29
   pull_request:
     branches:
       - backend-api
@@ -38,19 +41,27 @@ jobs:
       - name: Generate lockfile with npm from package.json
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - name: Verify clean reproducible installation
+        id: npm_ci
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Audit all dependencies and severities
+        id: audit
         run: npm audit
       - name: Run regression tests
+        id: tests
+        if: always()
         run: npm test
       - name: Check JavaScript syntax
+        id: syntax
+        if: always()
         run: node --check server.js
       - name: Smoke test live critical APIs
+        id: smoke
+        if: always()
         env:
           RTA_API_BASE_URL: https://rta-schedule-api.onrender.com
         run: node scripts/api-smoke-test.js
-      - name: Commit generated lockfile only after every check passes
-        if: success() && github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'audit/npm-lockfile-bootstrap-2026-11-29' && github.event.pull_request.head.repo.full_name == github.repository
+      - name: Commit generated lockfile after installation and functional checks pass
+        if: steps.npm_ci.outcome == 'success' && steps.tests.outcome == 'success' && steps.syntax.outcome == 'success' && steps.smoke.outcome == 'success' && ((github.event_name == 'push' && github.ref == 'refs/heads/audit/npm-lockfile-bootstrap-2026-11-29') || (github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'audit/npm-lockfile-bootstrap-2026-11-29' && github.event.pull_request.head.repo.full_name == github.repository))
         run: |
           git add package-lock.json
           if git diff --cached --quiet; then
