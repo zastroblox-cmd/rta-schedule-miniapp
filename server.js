@@ -1145,14 +1145,8 @@ app.get("/api/owner/representative-access", async (req, res) => {
     console.error("Owner representative access list failed:", error && error.message);
     return res.status(503).json({ error: "Не удалось загрузить настройки доступа старост. Проверь миграцию базы." });
   }
-  const { data: vault, error: vaultError } = await supabaseRpc.rpc("representative_password_vault_list", { p_secret: REPRESENTATIVE_API_SECRET });
-  if (vaultError || !Array.isArray(vault)) {
-    console.error("Owner representative password vault read failed:", vaultError && vaultError.message);
-    return res.status(503).json({ error: "Не удалось загрузить хранилище паролей старост." });
-  }
-  const passwordsByGroup = new Map(vault.map(item => [item.group_code, item.password]));
-  const withPasswords = data.map(item => ({ ...item, password: passwordsByGroup.get(item.group_code) || null }));
-  return res.json({ data: withPasswords });
+  // Passwords are write-only: never read or return a plaintext password vault.
+  return res.json({ data });
 });
 
 app.post("/api/owner/representative-access", async (req, res) => {
@@ -1172,7 +1166,7 @@ app.post("/api/owner/representative-access", async (req, res) => {
     p_group_id: groupId,
     p_password_hash: passwordHash,
     p_enabled: enabled,
-    p_password_plaintext: password || null
+    p_password_plaintext: null
   });
   if (error || !data) {
     console.error("Owner representative access update failed:", error && error.message);
