@@ -27,3 +27,7 @@ jobs:
         run: npm test
       - name: Check JavaScript syntax
         run: node --check server.js
+      - name: Smoke test live critical APIs
+        env:
+          RTA_API_BASE_URL: https://rta-schedule-api.onrender.com
+        run: node scripts/api-smoke-test.js
