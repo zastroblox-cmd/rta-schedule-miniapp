@@ -20,9 +20,9 @@ jobs:
         with:
           node-version: 20
       - name: Install dependencies
-        run: npm install --ignore-scripts --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Audit all dependencies
-        run: npm audit --audit-level=high
+        run: npm audit
       - name: Run regression tests
         run: npm test
       - name: Check JavaScript syntax
