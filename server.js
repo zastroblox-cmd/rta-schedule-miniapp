@@ -1198,7 +1198,14 @@ app.post("/api/representative/login", async (req, res) => {
   const groupCode = String(req.body && req.body.group_code || "").trim();
   const password = String(req.body && req.body.password || "");
   if (!groupCode || !password) return res.status(400).json({ error: "Укажи группу и пароль." });
-  const { data: group, error: groupError } = await supabase.from("student_groups").select("id,group_code").eq("group_code", groupCode).maybeSingle();
+  let groupLookup;
+  try {
+    groupLookup = await supabase.from("student_groups").select("id,group_code").eq("group_code", groupCode).maybeSingle();
+  } catch (error) {
+    console.error("Representative group lookup failed:", error.message);
+    return res.status(503).json({ error: "Не удалось проверить доступ старосты. Попробуй позже." });
+  }
+  const { data: group, error: groupError } = groupLookup;
   if (groupError) {
     console.error("Representative group lookup failed:", groupError.message);
     return res.status(503).json({ error: "Не удалось проверить доступ старосты. Попробуй позже." });
@@ -1262,14 +1269,21 @@ app.post("/api/representative/change", async (req, res) => {
   const rpcAction = recurringScope
     ? (requestedAction === "delete_for_date" ? "delete_recurring" : "save_recurring")
     : requestedAction;
-  const { data, error } = await supabaseRpc.rpc(rpcName, {
-    p_secret: REPRESENTATIVE_API_SECRET,
-    p_action: rpcAction,
-    p_group_id: groupId,
-    p_entry_id: body.entry_id == null ? null : Number(body.entry_id),
-    p_entry: body.entry || {},
-    p_actor: access.actor
-  });
+  let mutationResult;
+  try {
+    mutationResult = await supabaseRpc.rpc(rpcName, {
+      p_secret: REPRESENTATIVE_API_SECRET,
+      p_action: rpcAction,
+      p_group_id: groupId,
+      p_entry_id: body.entry_id == null ? null : Number(body.entry_id),
+      p_entry: body.entry || {},
+      p_actor: access.actor
+    });
+  } catch (error) {
+    console.error("Representative change failed:", error.message);
+    return res.status(503).json({ error: "Не удалось сохранить изменение из-за временной ошибки сервера. Попробуй позже." });
+  }
+  const { data, error } = mutationResult;
   if (error) {
     console.error("Representative change failed:", error.message);
     const message = String(error.message || "");
