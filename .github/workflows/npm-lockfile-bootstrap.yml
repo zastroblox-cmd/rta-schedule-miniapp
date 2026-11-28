@@ -1,0 +1,57 @@
+name: Generate and verify npm lockfile
+
+on:
+  push:
+    branches:
+      - audit/npm-lockfile-bootstrap-2026-11-29
+
+permissions:
+  contents: write
+
+concurrency:
+  group: npm-lockfile-bootstrap
+  cancel-in-progress: false
+
+jobs:
+  generate-verify-lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout trusted repository branch
+        uses: actions/checkout@v4
+        with:
+          ref: audit/npm-lockfile-bootstrap-2026-11-29
+          persist-credentials: true
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Record toolchain
+        run: |
+          node --version
+          npm --version
+      - name: Generate lockfile with npm from package.json
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Verify clean reproducible installation
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Audit all dependencies and severities
+        run: npm audit
+      - name: Run regression tests
+        run: npm test
+      - name: Check JavaScript syntax
+        run: node --check server.js
+      - name: Smoke test live critical APIs
+        env:
+          RTA_API_BASE_URL: https://rta-schedule-api.onrender.com
+        run: node scripts/api-smoke-test.js
+      - name: Commit generated lockfile only after every check passes
+        if: success()
+        run: |
+          git add package-lock.json
+          if git diff --cached --quiet; then
+            echo "Generated lockfile is unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "build: generate npm lockfile with npm"
+          git push origin HEAD:audit/npm-lockfile-bootstrap-2026-11-29
