@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const server = fs.readFileSync(path.join(__dirname, "..", "server.js"), "utf8");
+const representativeAuth = fs.readFileSync(path.join(__dirname, "..", "lib", "representative-auth.js"), "utf8");
 
 function routeBlock(method, route) {
   const marker = `app.${method}("${route}"`;
@@ -58,7 +59,8 @@ test("Telegram webhook rejects requests without its secret header", () => {
 test("representative mutations require a signed session and are scoped to a group", () => {
   const access = server.slice(server.indexOf("async function getRepresentativeAccess"), server.indexOf("function ownerTokenFromRequest"));
   assert.match(access, /verifyRepresentativeToken\(req\)/);
-  assert.match(access, /Number\(token\.groupId\) !== Number\(groupId\)/);
+  assert.match(access, /representativeTokenMatchesGroup\(token, groupId\)/);
+  assert.match(representativeAuth, /Number\(token\.groupId\) === Number\(groupId\)/);
   assert.match(access, /representative_access_get/);
   assert.match(access, /accessRow\.enabled === false/);
   assert.match(server, /app\.use\(express\.json\(\{ limit: "32kb" \}\)\)/);
@@ -73,9 +75,9 @@ test("owner representative access endpoint never reads or returns plaintext pass
 });
 
 test("representative password verification uses salted scrypt for new hashes", () => {
-  const start = server.indexOf("async function hashRepresentativePassword");
-  const end = server.indexOf("async function getRepresentativeAccess", start);
-  const block = server.slice(start, end);
+  const start = representativeAuth.indexOf("async function hashRepresentativePassword");
+  const end = representativeAuth.indexOf("function representativeTokenMatchesGroup", start);
+  const block = representativeAuth.slice(start, end);
   assert.match(block, /crypto\.randomBytes\(16\)/);
   assert.match(block, /scryptAsync\(password, salt, 64/);
   assert.match(block, /crypto\.timingSafeEqual/);

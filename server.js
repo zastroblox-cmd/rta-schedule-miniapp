@@ -1,11 +1,17 @@
 const express = require("express");
 const crypto = require("node:crypto");
-const { promisify } = require("node:util");
-const scryptAsync = promisify(crypto.scrypt);
 const { createClient } = require("@supabase/supabase-js");
 const { getWeekType, validDateString } = require("./lib/schedule-utils");
 const { dispatchReminders } = require("./lib/reminder-dispatch");
 const { hasScheduleData } = require("./lib/reminders");
+const {
+  signRepresentativeToken,
+  verifyRepresentativeToken,
+  safeStringEqual,
+  hashRepresentativePassword,
+  verifyRepresentativePassword,
+  representativeTokenMatchesGroup
+} = require("./lib/representative-auth");
 const REMINDER_CRON_SECRET = String(process.env.REMINDER_CRON_SECRET || "");
 const REMINDER_SCHEDULER_ENABLED = process.env.REMINDER_SCHEDULER_ENABLED === "true";
 
@@ -1065,60 +1071,11 @@ let REPRESENTATIVE_PASSWORDS = {};
 try { REPRESENTATIVE_PASSWORDS = JSON.parse(process.env.REPRESENTATIVE_PASSWORDS_JSON || "{}"); } catch { REPRESENTATIVE_PASSWORDS = {}; }
 const representativeAttempts = new Map();
 
-function signRepresentativeToken(payload) {
-  const body = Buffer.from(JSON.stringify(payload)).toString("base64url");
-  const sig = crypto.createHmac("sha256", REPRESENTATIVE_SESSION_SECRET).update(body).digest("base64url");
-  return body + "." + sig;
-}
-function verifyRepresentativeToken(req) {
-  if (!REPRESENTATIVE_SESSION_SECRET) return null;
-  const raw = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
-  const parts = raw.split(".");
-  if (parts.length !== 2) return null;
-  const expected = crypto.createHmac("sha256", REPRESENTATIVE_SESSION_SECRET).update(parts[0]).digest();
-  let supplied;
-  try { supplied = Buffer.from(parts[1], "base64url"); } catch { return null; }
-  if (expected.length !== supplied.length || !crypto.timingSafeEqual(expected, supplied)) return null;
-  let payload;
-  try { payload = JSON.parse(Buffer.from(parts[0], "base64url").toString("utf8")); } catch { return null; }
-  if (!payload || !Number.isFinite(payload.exp) || payload.exp < Date.now()) return null;
-  return payload;
-}
-function safeStringEqual(a, b) {
-  const aa = Buffer.from(String(a || ""), "utf8");
-  const bb = Buffer.from(String(b || ""), "utf8");
-  return aa.length === bb.length && aa.length > 0 && crypto.timingSafeEqual(aa, bb);
-}
-
-// New representative passwords use salted, deliberately expensive scrypt hashes.
-// Existing SHA-256 hashes remain verifiable so this can roll out without locking out
-// current representatives; a password is upgraded the next time the owner changes it.
-async function hashRepresentativePassword(password) {
-  const salt = crypto.randomBytes(16);
-  const derived = await scryptAsync(password, salt, 64, { N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 });
-  return "scrypt$" + salt.toString("hex") + "$" + derived.toString("hex");
-}
-async function verifyRepresentativePassword(password, storedHash) {
-  if (typeof storedHash !== "string" || !storedHash) return false;
-  if (storedHash.startsWith("scrypt$")) {
-    const parts = storedHash.split("$");
-    if (parts.length !== 3 || !/^[a-f0-9]{32}$/i.test(parts[1]) || !/^[a-f0-9]{128}$/i.test(parts[2])) return false;
-    const salt = Buffer.from(parts[1], "hex");
-    const expected = Buffer.from(parts[2], "hex");
-    const actual = await scryptAsync(password, salt, expected.length, { N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 });
-    return actual.length === expected.length && crypto.timingSafeEqual(actual, expected);
-  }
-  // Legacy format retained only for backwards compatibility until passwords are rotated.
-  if (/^[a-f0-9]{64}$/i.test(storedHash)) {
-    return safeStringEqual(crypto.createHash("sha256").update(password, "utf8").digest("hex"), storedHash);
-  }
-  return false;
-}
 async function getRepresentativeAccess(req, groupId) {
   const token = verifyRepresentativeToken(req);
   if (!token) return { ok: false, status: 401, error: "Сессия старосты истекла. Войди снова." };
   if (token.role === "owner") return { ok: true, actor: "Владелец", role: "owner" };
-  if (token.role !== "representative" || Number(token.groupId) !== Number(groupId)) {
+  if (!representativeTokenMatchesGroup(token, groupId)) {
     return { ok: false, status: 403, error: "Этот пароль не даёт доступ к выбранной группе." };
   }
   if (!supabase || !supabaseRpc || !REPRESENTATIVE_API_SECRET) return { ok: false, status: 503, error: "Не удалось проверить актуальность доступа." };
