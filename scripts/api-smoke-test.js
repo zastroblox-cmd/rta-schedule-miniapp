@@ -97,7 +97,13 @@ async function main() {
     method: "POST", body: {}, expectedStatus: 403
   });
 
-  console.log("Critical API smoke checks passed: 11/11.");
+  // Safe configuration probe: no authorization header means this cannot dispatch reminders.
+  // HTTP 403 proves the endpoint has its required secret configured without revealing it.
+  await request("/api/reminders/dispatch", {
+    method: "POST", body: {}, expectedStatus: 403
+  });
+
+  console.log("Critical API smoke checks passed: 12/12.");
 }
 
 main().catch(error => {
