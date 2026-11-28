@@ -69,7 +69,7 @@ test("owner representative access endpoint never reads or returns plaintext pass
   const block = routeBlock("get", "/api/owner/representative-access");
   assert.doesNotMatch(block, /representative_password_vault_list|passwordsByGroup|password:\\s*password/);
   const update = routeBlock("post", "/api/owner/representative-access");
-  assert.match(update, /p_password_plaintext:\\s*null/);
+  assert.match(update, /p_password_plaintext:\s*null/);
 });
 
 test("representative password verification uses salted scrypt for new hashes", () => {
