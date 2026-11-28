@@ -103,7 +103,13 @@ async function main() {
     method: "POST", body: {}, expectedStatus: 403
   });
 
-  console.log("Critical API smoke checks passed: 12/12.");
+  // Empty credentials are rejected before any database mutation. HTTP 400 proves
+  // representative API/session secrets are configured without disclosing them.
+  await request("/api/representative/login", {
+    method: "POST", body: {}, expectedStatus: 400
+  });
+
+  console.log("Critical API smoke checks passed: 13/13.");
 }
 
 main().catch(error => {
