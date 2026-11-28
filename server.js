@@ -1199,7 +1199,11 @@ app.post("/api/representative/login", async (req, res) => {
   const password = String(req.body && req.body.password || "");
   if (!groupCode || !password) return res.status(400).json({ error: "Укажи группу и пароль." });
   const { data: group, error: groupError } = await supabase.from("student_groups").select("id,group_code").eq("group_code", groupCode).maybeSingle();
-  if (groupError || !group) return res.status(403).json({ error: "Неверный пароль для этой группы." });
+  if (groupError) {
+    console.error("Representative group lookup failed:", groupError.message);
+    return res.status(503).json({ error: "Не удалось проверить доступ старосты. Попробуй позже." });
+  }
+  if (!group) return res.status(403).json({ error: "Неверный пароль для этой группы." });
   const { data: accessRow, error: accessError } = await supabaseRpc.rpc("representative_access_get", { p_secret: REPRESENTATIVE_API_SECRET, p_group_id: group.id });
   if (accessError) return res.status(503).json({ error: "Не удалось проверить доступ старосты." });
   if (accessRow && accessRow.enabled === false) return res.status(403).json({ error: "Доступ старосты для этой группы отключён владельцем." });
@@ -1272,7 +1276,7 @@ app.post("/api/representative/change", async (req, res) => {
     if (message.includes("one_off_cannot_delete_all_weeks")) {
       return res.status(400).json({ error: "Это разовая пара. Чтобы убрать её только на выбранную дату, переключи область действия на «Только на дату»." });
     }
-    return res.status(400).json({ error: "Не удалось сохранить изменение. Проверь поля и попробуй ещё раз." });
+    return res.status(503).json({ error: "Не удалось сохранить изменение из-за временной ошибки сервера. Попробуй позже." });
   }
   clearScheduleResponseCache();
   const actorUser = verifyTelegramInitData(body.initData, false);
@@ -1667,7 +1671,7 @@ app.post("/api/owner/finance", async (req, res) => {
 });
 
 
-app.listen(PORT, "0.0.0.0", () => {
+if (require.main === module) app.listen(PORT, "0.0.0.0", () => {
   console.log(`RTA schedule API listening on port ${PORT}`);
   console.log("Schedule cancellation alerts:", TELEGRAM_BOT_TOKEN && OWNER_TELEGRAM_ID && supabaseRpc ? "configured" : "disabled: missing required configuration");
   void configureTelegramProfile();
@@ -1681,3 +1685,6 @@ app.listen(PORT, "0.0.0.0", () => {
     console.log("Class reminder scheduler disabled: set REMINDER_SCHEDULER_ENABLED=true to enable.");
   }
 });
+
+// Export the Express app for isolated integration tests; production startup remains unchanged.
+module.exports = { app, verifyTelegramInitData };
