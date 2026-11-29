@@ -41,6 +41,14 @@ test("rate-limit contract allows exactly the configured number then returns retr
   assert.equal((await checkRateLimit(options)).allowed, true);
 });
 
+test("concurrent callers respect the atomic shared-store contract", async () => {
+  const store = createAtomicFakeStore();
+  const options = { store, key: "opaque-concurrent-key", limit: 10, windowMs: 60_000, now: () => 5_000 };
+  const results = await Promise.all(Array.from({ length: 50 }, () => checkRateLimit(options)));
+  assert.equal(results.filter(result => result.allowed).length, 10);
+  assert.equal(results.filter(result => !result.allowed).length, 40);
+});
+
 test("rate-limit contract fails closed when the shared store errors", async () => {
   const store = { increment: async () => { throw new Error("MOCK_STORE_SECRET"); } };
   await assert.rejects(checkRateLimit({
