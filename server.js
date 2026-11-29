@@ -1318,7 +1318,8 @@ app.get("/api/owner/representative-passwords", async (req, res) => {
 app.post("/api/owner/representative-passwords/rotate-all", async (req, res) => {
   res.setHeader("Cache-Control", "no-store, private, max-age=0");
   res.setHeader("Pragma", "no-cache");
-  if (!ownerTokenFromRequest(req)) return res.status(403).json({ error: "Доступ только владельцу." });
+  if (!ownerTokenFromRequest(req) || !verifyTelegramInitData(req.body && req.body.initData)) return res.status(403).json({ error: "Повторно подтверди права владельца в Telegram." });
+  if (!req.body || req.body.confirm !== "ROTATE_ALL") return res.status(400).json({ error: "Для массового перевыпуска требуется явное подтверждение." });
   if (!supabaseRpc || !REPRESENTATIVE_API_SECRET) return res.status(503).json({ error: "База данных не настроена." });
   if (!representativePasswordEncryptionKey()) return res.status(503).json({ error: "Ключ защищённого хранилища не настроен." });
   try {
