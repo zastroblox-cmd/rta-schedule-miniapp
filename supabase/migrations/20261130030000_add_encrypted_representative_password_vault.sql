@@ -74,6 +74,7 @@ begin
   if p_group_id is null or p_group_id < 1 or p_enabled is null or p_password_hash is null
      or p_password_hash !~ '^scrypt\$[a-fA-F0-9]{32}\$[a-fA-F0-9]{128}$'
      or p_ciphertext is null or length(p_ciphertext) not between 16 and 512
+     or p_iv is null or p_auth_tag is null
      or p_iv !~ '^[A-Za-z0-9+/]{16}={0,2}$'
      or p_auth_tag !~ '^[A-Za-z0-9+/]{22}==$' then
     raise exception 'invalid_input' using errcode = '22023';
