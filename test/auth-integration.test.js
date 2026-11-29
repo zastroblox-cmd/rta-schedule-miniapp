@@ -21,6 +21,7 @@ const state = {
   rejectMutation: false,
   rejectOwnerStats: false,
   tableResults: {},
+  rejectTableQuery: false,
   rpcCalls: []
 };
 
@@ -39,6 +40,7 @@ const fakeSupabase = {
       },
       single() { return Promise.resolve(state.groupLookup); },
       then(resolve, reject) {
+        if (state.rejectTableQuery) return Promise.reject(new Error("MOCK_TABLE_QUERY_TIMEOUT_SECRET")).then(resolve, reject);
         return Promise.resolve(state.tableResults[table] || { data: [], error: null }).then(resolve, reject);
       }
     };
@@ -90,6 +92,7 @@ function resetState() {
   state.rejectMutation = false;
   state.rejectOwnerStats = false;
   state.tableResults = {};
+  state.rejectTableQuery = false;
   state.rpcCalls = [];
 }
 async function request(path, { method = "GET", body, ip = "198.51.100.10", authorization } = {}) {
@@ -100,6 +103,11 @@ async function request(path, { method = "GET", body, ip = "198.51.100.10", autho
 }
 function representativeToken(groupId = 2503, exp = Date.now() + 60_000) {
   const body = Buffer.from(JSON.stringify({ role: "representative", groupId, groupCode: "Ю603", iat: Date.now(), exp })).toString("base64url");
+  const sig = crypto.createHmac("sha256", process.env.REPRESENTATIVE_SESSION_SECRET).update(body).digest("base64url");
+  return body + "." + sig;
+}
+function ownerRepresentativeToken(exp = Date.now() + 60_000) {
+  const body = Buffer.from(JSON.stringify({ role: "owner", iat: Date.now(), exp })).toString("base64url");
   const sig = crypto.createHmac("sha256", process.env.REPRESENTATIVE_SESSION_SECRET).update(body).digest("base64url");
   return body + "." + sig;
 }
@@ -244,4 +252,17 @@ test("representative schedule returns a generic 503 when access-validation RPC r
   assert.equal(response.status, 503);
   assert.match(body, /Не удалось проверить актуальность доступа/);
   assert.doesNotMatch(body, /MOCK_ACCESS_LOOKUP_TIMEOUT_SECRET/);
+});
+
+
+test("owner feature route converts rejected Supabase queries to a generic 503", async () => {
+  resetState();
+  state.rejectTableQuery = true;
+  const response = await request("/api/owner/features", {
+    method: "POST", ip: "198.51.100.61", authorization: "Bearer " + ownerRepresentativeToken(), body: { action: "list" }
+  });
+  const body = await response.text();
+  assert.equal(response.status, 503);
+  assert.match(body, /Service temporarily unavailable/);
+  assert.doesNotMatch(body, /MOCK_TABLE_QUERY_TIMEOUT_SECRET|stack|node_modules/);
 });
