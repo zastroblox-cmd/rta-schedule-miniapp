@@ -3015,8 +3015,8 @@
           const data=await response.json();if(!response.ok||data.ok!==true||!Array.isArray(data.data)||data.count!==data.data.length)throw new Error(data.error||"Не удалось подтвердить замену паролей.");
           output.value=data.data.map(item=>item.display_name+" ["+item.group_code+"]\t"+item.password+"\t"+(item.enabled?"доступ включён":"доступ выключен")).join("\n");
           output.style.display="block";copy.style.display="block";
-          status.textContent="Подтверждённо обновлено паролей: "+data.count+". Скопируй и сохрани список в надёжном месте — после закрытия панели он не сохранится.";status.classList.remove("warn");
           await loadOwnerRepAccess();
+          status.textContent="Подтверждённо обновлено паролей: "+data.count+". Скопируй и сохрани список в надёжном месте — после закрытия панели он не сохранится.";status.classList.remove("warn");
         }catch(error){status.textContent="Ошибка: "+error.message;status.classList.add("warn");}
         finally{button.disabled=false;button.textContent="⚠️ Перевыпустить пароли всех групп";}
       }
