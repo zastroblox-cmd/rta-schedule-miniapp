@@ -1050,6 +1050,190 @@
       body.public-redesign .group-name {font-size:12px;padding:6px 7px;}
     }
 
+
+    /* Owner profile and control center: match the public blue-glass redesign. */
+    body.owner-redesign .owner-entry {
+      border-color:rgba(111,166,255,.62)!important;
+      color:#e7f1ff!important;
+      background:linear-gradient(145deg,rgba(43,91,163,.96),rgba(17,34,59,.97))!important;
+      box-shadow:0 10px 28px rgba(20,86,190,.28),inset 0 1px rgba(255,255,255,.2)!important;
+    }
+    body.owner-redesign .owner-modal {
+      background:rgba(3,8,17,.78);
+      backdrop-filter:blur(18px) saturate(1.15);
+    }
+    body.owner-redesign .owner-sheet {
+      max-width:680px;
+      padding:20px;
+      border:1px solid rgba(111,164,255,.34);
+      border-radius:28px;
+      background:
+        radial-gradient(ellipse at 100% 0,rgba(64,126,230,.2),transparent 38%),
+        radial-gradient(ellipse at 0 0,rgba(86,166,255,.11),transparent 42%),
+        linear-gradient(150deg,#17263b 0%,#101824 48%,#0b111b 100%);
+      box-shadow:0 32px 100px rgba(0,0,0,.62),0 0 0 1px rgba(98,153,255,.08),inset 0 1px rgba(255,255,255,.09);
+    }
+    body.owner-redesign .owner-sheet:before {
+      content:"РТА  •  ЦЕНТР УПРАВЛЕНИЯ";
+      margin:0 0 16px;
+      color:#8dbaff;
+      font-size:9px;
+      letter-spacing:.2em;
+      opacity:1;
+    }
+    body.owner-redesign .owner-head {
+      gap:13px;
+      margin-bottom:16px;
+      padding:0 0 17px;
+      border-bottom:1px solid rgba(155,185,230,.13);
+    }
+    body.owner-redesign .owner-head-icon {
+      flex:0 0 50px;
+      width:50px;
+      height:50px;
+      border:1px solid rgba(143,187,255,.42);
+      border-radius:17px;
+      background:linear-gradient(145deg,#4c8ef5,#214a88 75%);
+      color:#fff;
+      font-size:25px;
+      box-shadow:0 8px 24px rgba(36,105,218,.3),inset 0 1px rgba(255,255,255,.35);
+    }
+    body.owner-redesign .owner-head h2 {
+      margin:0 0 5px;
+      background:linear-gradient(100deg,#fff,#bcd8ff 75%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      font-size:23px;
+      letter-spacing:-.045em;
+    }
+    body.owner-redesign .owner-sub {color:#9eafc8;font-size:11px;line-height:1.45;}
+    body.owner-redesign .owner-close {
+      border-color:rgba(151,177,219,.2);
+      border-radius:12px;
+      background:rgba(255,255,255,.045);
+      color:#c8d8ef;
+    }
+    body.owner-redesign .owner-warning {
+      margin-bottom:15px;
+      padding:12px 13px;
+      border:1px solid rgba(101,158,255,.2);
+      border-radius:15px;
+      background:linear-gradient(110deg,rgba(51,105,190,.16),rgba(255,255,255,.025));
+      color:#b9cce7;
+      line-height:1.55;
+    }
+    body.owner-redesign .owner-tabs {gap:9px;margin-bottom:19px;}
+    body.owner-redesign .owner-tab {
+      min-height:76px;
+      gap:7px;
+      padding:11px 6px;
+      border-color:rgba(143,171,213,.14);
+      border-radius:17px;
+      background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+      color:#b4c3d9;
+      box-shadow:inset 0 1px rgba(255,255,255,.045);
+    }
+    body.owner-redesign .owner-tab .owner-tab-icon {
+      width:38px;height:38px;border-radius:13px;
+      box-shadow:inset 0 1px rgba(255,255,255,.14);
+    }
+    body.owner-redesign .owner-tab.active {
+      border-color:rgba(112,169,255,.7);
+      background:linear-gradient(145deg,rgba(49,105,192,.35),rgba(25,48,81,.86));
+      color:#f4f8ff;
+      box-shadow:0 9px 24px rgba(18,76,166,.18),inset 0 1px rgba(255,255,255,.11);
+    }
+    body.owner-redesign .owner-tab.active .owner-tab-icon {
+      background:linear-gradient(145deg,#78b4ff,#2d68e5);
+      border-color:#a9d0ff;
+      box-shadow:0 0 22px rgba(66,133,255,.4),inset 0 1px rgba(255,255,255,.4);
+    }
+    body.owner-redesign .owner-card {
+      margin:0 0 13px;
+      padding:16px;
+      border:1px solid rgba(140,170,215,.15);
+      border-radius:20px;
+      background:linear-gradient(145deg,rgba(30,44,64,.9),rgba(17,25,37,.96));
+      box-shadow:0 12px 28px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.045);
+    }
+    body.owner-redesign .owner-card h3 {
+      color:#edf4ff;
+      font-size:15px;
+      font-weight:850;
+      letter-spacing:-.02em;
+    }
+    body.owner-redesign .owner-muted {color:#9cacc3;line-height:1.6;}
+    body.owner-redesign .owner-action {
+      min-height:42px;
+      border:1px solid rgba(112,166,255,.27);
+      border-radius:13px;
+      background:linear-gradient(135deg,rgba(61,119,210,.25),rgba(36,62,99,.24));
+      color:#dceaff;
+      font-weight:750;
+      box-shadow:inset 0 1px rgba(255,255,255,.055);
+      transition:transform .16s,border-color .16s,background .16s;
+    }
+    body.owner-redesign .owner-action:active {transform:scale(.985);}
+    body.owner-redesign .owner-result {
+      border-color:rgba(136,169,218,.14);
+      border-radius:13px;
+      background:rgba(5,12,22,.34);
+      color:#b7c8e0;
+    }
+    body.owner-redesign .owner-line {border-color:rgba(148,174,214,.12);}
+    body.owner-redesign .owner-admin-metrics>div,
+    body.owner-redesign .owner-admin-item {
+      border-color:rgba(143,171,213,.14);
+      border-radius:15px;
+      background:rgba(7,14,24,.34);
+    }
+    body.owner-redesign .owner-admin-metrics strong {color:#d8e8ff;}
+    body.owner-redesign .owner-admin-item-top strong,
+    body.owner-redesign .owner-admin-item>strong {color:#b9d5ff;}
+    body.owner-redesign .owner-profile-banner {
+      position:relative;
+      overflow:hidden;
+      gap:14px;
+      margin:0 0 16px;
+      padding:17px;
+      border:1px solid rgba(111,164,255,.3);
+      border-radius:21px;
+      background:
+        radial-gradient(ellipse at 100% 0,rgba(76,139,255,.19),transparent 55%),
+        linear-gradient(125deg,rgba(33,65,108,.8),rgba(17,25,38,.98));
+      box-shadow:0 14px 32px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.07);
+    }
+    body.owner-redesign .owner-profile-banner:after {
+      content:"";position:absolute;inset:0 auto 0 0;width:3px;
+      background:linear-gradient(#8fc3ff,#3978ed);
+    }
+    body.owner-redesign .owner-profile-crown {
+      flex-basis:48px;width:48px;height:48px;border-radius:16px;
+      border:1px solid rgba(166,203,255,.48);
+      background:linear-gradient(145deg,#75b4ff,#2e65d6);
+      color:#fff;font-size:25px;
+      box-shadow:0 7px 19px rgba(47,113,225,.3),inset 0 1px rgba(255,255,255,.35);
+    }
+    body.owner-redesign .owner-profile-banner strong {
+      color:#edf5ff;font-size:15px;letter-spacing:-.02em;
+    }
+    body.owner-redesign .owner-profile-banner small {color:#a9bfdf;font-size:11px;}
+    body.owner-redesign .owner-profile-card {
+      border-color:rgba(112,164,255,.28);
+      background:linear-gradient(120deg,rgba(45,91,158,.18),rgba(22,31,45,.84));
+    }
+    body.owner-redesign .owner-profile-card.visible {box-shadow:0 10px 26px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.05);}
+    @media(max-width:420px) {
+      body.owner-redesign .owner-sheet {padding:15px;border-radius:23px;}
+      body.owner-redesign .owner-head-icon {flex-basis:44px;width:44px;height:44px;border-radius:14px;}
+      body.owner-redesign .owner-head h2 {font-size:20px;}
+      body.owner-redesign .owner-tab {min-height:70px;border-radius:14px;font-size:10px;}
+      body.owner-redesign .owner-tab .owner-tab-icon {width:34px;height:34px;border-radius:11px;}
+      body.owner-redesign .owner-card {padding:13px;border-radius:17px;}
+      body.owner-redesign .owner-profile-banner {padding:14px;border-radius:18px;}
+    }
+
   </style>
   <!-- schedule-build: 2026-10-21-course3-integration-v1 -->
 </head>
@@ -1197,8 +1381,8 @@
   <button class="owner-entry" id="ownerEntry" aria-label="Панель создателя" title="Панель создателя">♛</button>
   <div class="owner-modal" id="ownerModal" role="dialog" aria-modal="true" aria-label="Owner Lounge">
     <section class="owner-sheet">
-      <header class="owner-head"><div class="owner-head-icon">♛</div><div class="owner-head-copy"><h2>Owner Lounge</h2><div class="owner-sub">Личная панель создателя · локальный режим</div></div><button class="owner-close" id="ownerClose">Закрыть</button></header>
-      <div class="owner-warning">Закрытая консоль создателя · доступ подтверждается сервером через Telegram. Оформление и эффекты персональные для этого устройства; проверки не редактируют расписание без отдельной команды.</div>
+      <header class="owner-head"><div class="owner-head-icon">♛</div><div class="owner-head-copy"><h2>Центр управления</h2><div class="owner-sub">Панель владельца · РТА – Расписание</div></div><button class="owner-close" id="ownerClose">Закрыть</button></header>
+      <div class="owner-warning">Защищённая панель владельца. Доступ подтверждается сервером через Telegram; диагностические действия не меняют расписание без отдельного подтверждения.</div>
       <nav class="owner-tabs" aria-label="Разделы панели">
         <button class="owner-tab active" data-owner-tab="scanner"><span class="owner-tab-icon" aria-hidden="true">⌕</span><span>Сканер</span></button><button class="owner-tab" data-owner-tab="studio"><span class="owner-tab-icon" aria-hidden="true">✦</span><span>Студия</span></button><button class="owner-tab" data-owner-tab="stats"><span class="owner-tab-icon" aria-hidden="true">▥</span><span>Статистика</span></button><button class="owner-tab" data-owner-tab="admin"><span class="owner-tab-icon" aria-hidden="true">⚙</span><span>Управление</span></button><button class="owner-tab" data-owner-tab="users"><span class="owner-tab-icon" aria-hidden="true">👥</span><span>Пользователи</span></button><button class="owner-tab" data-owner-tab="subscriptions"><span class="owner-tab-icon" aria-hidden="true">💎</span><span>Подписки</span></button><button class="owner-tab" data-owner-tab="broadcast"><span class="owner-tab-icon" aria-hidden="true">📣</span><span>Рассылка</span></button><button class="owner-tab" data-owner-tab="features"><span class="owner-tab-icon" aria-hidden="true">🛠️</span><span>Функции</span></button><button class="owner-tab" data-owner-tab="finance"><span class="owner-tab-icon" aria-hidden="true">💰</span><span>Финансы</span></button><button class="owner-tab" data-owner-tab="map"><span class="owner-tab-icon" aria-hidden="true">⌘</span><span>Карта</span></button>
       </nav>
@@ -2498,8 +2682,8 @@
         ownerAuthorized = true;
         const ownerLabel=document.getElementById("ownerLabel");if(ownerLabel)ownerLabel.classList.toggle("visible",selectedTab==="schedule");
         entry.classList.add("visible");
-        const subtitle=ownerQuery(".owner-sub");if(subtitle)subtitle.textContent="Личная панель создателя · доступ подтверждён сервером";
-        const warning=ownerQuery(".owner-warning");if(warning)warning.textContent="Доступ владельца подтверждён серверной проверкой Telegram ID. Локальные темы и эффекты действуют только на этом устройстве.";
+        const subtitle=ownerQuery(".owner-sub");if(subtitle)subtitle.textContent="Панель владельца · доступ подтверждён сервером";
+        const warning=ownerQuery(".owner-warning");if(warning)warning.textContent="Доступ подтверждён серверной проверкой Telegram ID. Персональные настройки интерфейса действуют только на этом устройстве.";
         applyPrefs();
         // Premium redesign is enabled only after a fresh successful server verification.
         // The localStorage fast path above may reveal the existing owner entry, but never this UI class.
