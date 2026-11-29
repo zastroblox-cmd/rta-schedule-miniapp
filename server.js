@@ -1272,10 +1272,16 @@ app.get("/api/representative/schedule", async (req, res) => {
   const weekday = date.getUTCDay() || 7;
   const weekType = getWeekType(dateString);
   const fields = "id,group_id,entry_kind,weekday,week_type,schedule_date,starts_at,ends_at,subject,teacher,room,lesson_type,notes,excluded_dates,valid_from,valid_to";
-  const [overridesResult, recurringResult] = await Promise.all([
-    supabase.from("schedule_entries").select(fields).eq("group_id", groupId).eq("entry_kind", "date_override").eq("schedule_date", dateString).order("starts_at"),
-    supabase.from("schedule_entries").select(fields).eq("group_id", groupId).eq("entry_kind", "recurring").eq("weekday", weekday).or("week_type.is.null,week_type.eq." + weekType).order("starts_at")
-  ]);
+  let overridesResult, recurringResult;
+  try {
+    [overridesResult, recurringResult] = await Promise.all([
+      supabase.from("schedule_entries").select(fields).eq("group_id", groupId).eq("entry_kind", "date_override").eq("schedule_date", dateString).order("starts_at"),
+      supabase.from("schedule_entries").select(fields).eq("group_id", groupId).eq("entry_kind", "recurring").eq("weekday", weekday).or("week_type.is.null,week_type.eq." + weekType).order("starts_at")
+    ]);
+  } catch (error) {
+    console.error("Representative schedule query rejected:", error && error.name ? error.name : "Error");
+    return res.status(503).json({ error: "Не удалось загрузить пары." });
+  }
   if (overridesResult.error || recurringResult.error) return res.status(503).json({ error: "Не удалось загрузить пары." });
   const overrides = overridesResult.data || [];
   const overrideSlots = new Set(overrides.map(x => x.starts_at + "|" + x.ends_at));
@@ -1341,12 +1347,17 @@ app.get("/api/representative/history", async (req, res) => {
   const access = await getRepresentativeAccess(req, groupId);
   if (!access.ok) return res.status(access.status).json({ error: access.error });
   if (!Number.isSafeInteger(groupId) || groupId < 1) return res.status(400).json({ error: "Неверная группа." });
-  const { data, error } = await supabaseRpc.rpc("representative_get_history", { p_secret: REPRESENTATIVE_API_SECRET, p_group_id: groupId, p_limit: 30 });
-  if (error) {
-    console.error("Representative history failed:", error.message);
+  try {
+    const { data, error } = await supabaseRpc.rpc("representative_get_history", { p_secret: REPRESENTATIVE_API_SECRET, p_group_id: groupId, p_limit: 30 });
+    if (error) {
+      console.error("Representative history failed:", error && error.name ? error.name : "SupabaseError");
+      return res.status(503).json({ error: "Не удалось загрузить историю." });
+    }
+    return res.json({ data });
+  } catch (error) {
+    console.error("Representative history rejected:", error && error.name ? error.name : "Error");
     return res.status(503).json({ error: "Не удалось загрузить историю." });
   }
-  return res.json({ data });
 });
 
 
@@ -1387,15 +1398,22 @@ app.post("/api/representative/restore", async (req, res) => {
   const access = await getRepresentativeAccess(req, groupId);
   if (!access.ok) return res.status(access.status).json({ error: access.error });
   if (!Number.isSafeInteger(groupId) || groupId < 1 || !Number.isSafeInteger(historyId) || historyId < 1) return res.status(400).json({ error: "Неверная запись истории." });
-  const { data, error } = await supabaseRpc.rpc("representative_restore_history", {
-    p_secret: REPRESENTATIVE_API_SECRET,
-    p_group_id: groupId,
-    p_history_id: historyId,
-    p_actor: access.actor
-  });
+  let restoreResult;
+  try {
+    restoreResult = await supabaseRpc.rpc("representative_restore_history", {
+      p_secret: REPRESENTATIVE_API_SECRET,
+      p_group_id: groupId,
+      p_history_id: historyId,
+      p_actor: access.actor
+    });
+  } catch (error) {
+    console.error("Representative restore rejected:", error && error.name ? error.name : "Error");
+    return res.status(503).json({ error: "Не удалось отменить изменение. Попробуй позже." });
+  }
+  const { data, error } = restoreResult;
   if (error) {
-    console.error("Representative restore failed:", error.message);
-    return res.status(400).json({ error: "Не удалось отменить изменение. Возможно, запись уже изменена." });
+    console.error("Representative restore failed:", error && error.name ? error.name : "SupabaseError");
+    return res.status(503).json({ error: "Не удалось отменить изменение. Попробуй позже." });
   }
   const actorUser = verifyTelegramInitData(body.initData, false);
   void notifyGroupScheduleChange({ groupId, event: "restore", scope: "date", excludeTelegramUserId: actorUser && actorUser.id })
@@ -1620,16 +1638,21 @@ app.post("/api/owner/subscriptions", async (req, res) => {
   if (!Number.isFinite(startsAt.getTime()) || (expiresAt && !Number.isFinite(expiresAt.getTime()))) {
     return res.status(400).json({ error: "Некорректная дата подписки" });
   }
-  const { data, error } = await supabaseRpc.from("app_subscriptions").upsert({
-    telegram_user_id: userId, plan_code: plan, status, starts_at: startsAt.toISOString(),
-    expires_at: expiresAt ? expiresAt.toISOString() : null, note: String(req.body.note || "").slice(0, 500) || null,
-    updated_at: new Date().toISOString(), updated_by: actor
-  }, { onConflict: "telegram_user_id" }).select().single();
-  if (error) {
-    console.error("Owner subscription update failed:", error.message);
+  try {
+    const { data, error } = await supabaseRpc.from("app_subscriptions").upsert({
+      telegram_user_id: userId, plan_code: plan, status, starts_at: startsAt.toISOString(),
+      expires_at: expiresAt ? expiresAt.toISOString() : null, note: String(req.body.note || "").slice(0, 500) || null,
+      updated_at: new Date().toISOString(), updated_by: actor
+    }, { onConflict: "telegram_user_id" }).select().single();
+    if (error) {
+      console.error("Owner subscription update failed:", error && error.name ? error.name : "SupabaseError");
+      return res.status(503).json({ error: "Не удалось сохранить подписку" });
+    }
+    return res.json({ ok: true, subscription: data });
+  } catch (error) {
+    console.error("Owner subscription update rejected:", error && error.name ? error.name : "Error");
     return res.status(503).json({ error: "Не удалось сохранить подписку" });
   }
-  return res.json({ ok: true, subscription: data });
 });
 app.post("/api/owner/features", async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
@@ -1637,20 +1660,30 @@ app.post("/api/owner/features", async (req, res) => {
   if (!actor) return res.status(403).json({ authorized: false, error: "Owner access denied" });
   if (!supabaseRpc) return res.status(503).json({ error: "Database is not configured" });
   if (req.body.action === "list") {
-    const { data, error } = await supabaseRpc.from("app_feature_flags").select("flag_key,enabled,message,updated_at").order("flag_key");
-    if (error) return res.status(503).json({ error: "Не удалось загрузить настройки функций" });
-    return res.json({ ok: true, flags: data || [] });
+    try {
+      const { data, error } = await supabaseRpc.from("app_feature_flags").select("flag_key,enabled,message,updated_at").order("flag_key");
+      if (error) return res.status(503).json({ error: "Не удалось загрузить настройки функций" });
+      return res.json({ ok: true, flags: data || [] });
+    } catch (error) {
+      console.error("Owner feature list rejected:", error && error.name ? error.name : "Error");
+      return res.status(503).json({ error: "Не удалось загрузить настройки функций" });
+    }
   }
   const key = String(req.body.flag_key || "");
   if (!/^[a-z][a-z0-9_]{1,63}$/.test(key) || typeof req.body.enabled !== "boolean") {
     return res.status(400).json({ error: "Некорректный ключ или состояние функции" });
   }
-  const { data, error } = await supabaseRpc.from("app_feature_flags").upsert({
-    flag_key: key, enabled: req.body.enabled, message: String(req.body.message || "").slice(0, 500) || null,
-    updated_at: new Date().toISOString(), updated_by: actor
-  }, { onConflict: "flag_key" }).select().single();
-  if (error) return res.status(503).json({ error: "Не удалось сохранить настройку" });
-  return res.json({ ok: true, flag: data });
+  try {
+    const { data, error } = await supabaseRpc.from("app_feature_flags").upsert({
+      flag_key: key, enabled: req.body.enabled, message: String(req.body.message || "").slice(0, 500) || null,
+      updated_at: new Date().toISOString(), updated_by: actor
+    }, { onConflict: "flag_key" }).select().single();
+    if (error) return res.status(503).json({ error: "Не удалось сохранить настройку" });
+    return res.json({ ok: true, flag: data });
+  } catch (error) {
+    console.error("Owner feature update rejected:", error && error.name ? error.name : "Error");
+    return res.status(503).json({ error: "Не удалось сохранить настройку" });
+  }
 });
 app.post("/api/owner/broadcast", async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
