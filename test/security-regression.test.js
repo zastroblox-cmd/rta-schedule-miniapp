@@ -107,3 +107,12 @@ test("bulk password rotation is owner-only, random, scrypt-hashed and atomic", (
   assert.match(block, /Cache-Control.*no-store/);
   assert.doesNotMatch(block, /p_password_plaintext/);
 });
+
+test("Telegram password command is private-chat owner-only and protected from forwarding", () => {
+  const block = routeBlock("post", "/telegram/webhook");
+  assert.match(block, /command === "\/password" \|\| command === "\/пароль"/);
+  assert.match(block, /message\.chat\.type !== "private"/);
+  assert.match(block, /userId !== OWNER_TELEGRAM_ID/);
+  assert.match(block, /representative_password_vault_list/);
+  assert.match(block, /protect_content:\s*true/);
+});
