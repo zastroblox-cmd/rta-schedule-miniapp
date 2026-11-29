@@ -1503,6 +1503,13 @@
             <label for="ownerRepPassword">Новый пароль (не менее 10 символов)</label><input id="ownerRepPassword" class="owner-access-input" type="password" minlength="10" maxlength="128" autocomplete="new-password" placeholder="Оставь пустым, чтобы не менять">
             <label class="owner-access-toggle"><input id="ownerRepEnabled" type="checkbox" checked><span>Доступ старосты включён</span></label>
             <button class="owner-action" id="ownerSaveRepAccess" style="width:100%">Сохранить настройки группы</button>
+            <div style="display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px">
+              <button class="owner-action" id="ownerShowRepPassword" style="width:100%">🔐 Получить пароль выбранной группы</button>
+              <button class="owner-action" id="ownerRotateAllRepPasswords" style="width:100%;border-color:#e9c77865;background:#3a3020;color:#ffe4a8">⚠️ Перевыпустить пароли всех групп</button>
+            </div>
+            <p class="owner-muted" style="margin-top:8px">Пароли хранятся зашифрованно. Получение пароля доступно только владельцу. Перевыпуск заменит пароли всех групп и завершит действующие сессии старост.</p>
+            <textarea id="ownerRepPasswordOutput" class="owner-access-input" rows="8" readonly spellcheck="false" style="display:none;width:100%;margin-top:10px;resize:vertical;font-family:ui-monospace,monospace;font-size:12px;line-height:1.6"></textarea>
+            <button class="owner-action" id="ownerCopyRepPasswords" style="display:none;width:100%;margin-top:8px">Скопировать результат</button>
           </div>
         </div>
         </section>
@@ -2810,7 +2817,7 @@
       // account gets the owner UI before the rest of the owner panel wires its controls.
       void verifyOwner();
       function openOwner(){if(!entry.classList.contains("visible"))return;modal.classList.add("open");document.body.style.overflow="hidden";applyPrefs();refreshStatuses();}
-      function closeOwner(){modal.classList.remove("open");document.body.style.overflow="";}
+      function closeOwner(){modal.classList.remove("open");document.body.style.overflow="";const secretOutput=ownerQuery("#ownerRepPasswordOutput"),secretCopy=ownerQuery("#ownerCopyRepPasswords");if(secretOutput){secretOutput.value="";secretOutput.style.display="none";}if(secretCopy)secretCopy.style.display="none";}
       entry.addEventListener("click",openOwner);ownerQuery("#ownerClose").addEventListener("click",closeOwner);
       modal.addEventListener("click",e=>{if(e.target===modal)closeOwner();});
       document.addEventListener("keydown",e=>{if(e.key==="Escape")closeOwner();});
@@ -2940,8 +2947,11 @@
         if(typeof window.confirm==="function"&&window.confirm("Сформировать предварительный план исправлений? Данные расписания не будут изменены."))ownerQuery("#ownerScanPlanResult").textContent=lines.join("\n");
       });
       ownerQuery("#ownerLoadRepAccess").addEventListener("click",()=>void loadOwnerRepAccess());
-      ownerQuery("#ownerRepGroup").addEventListener("change",()=>{const select=ownerQuery("#ownerRepGroup"),item=ownerRepAccessCache.find(x=>String(x.id)===select.value);if(item){ownerQuery("#ownerRepEnabled").checked=Boolean(item.enabled);ownerQuery("#ownerRepPassword").value="";}});
+      ownerQuery("#ownerRepGroup").addEventListener("change",()=>{const select=ownerQuery("#ownerRepGroup"),item=ownerRepAccessCache.find(x=>String(x.id)===select.value),output=ownerQuery("#ownerRepPasswordOutput"),copy=ownerQuery("#ownerCopyRepPasswords");if(item){ownerQuery("#ownerRepEnabled").checked=Boolean(item.enabled);ownerQuery("#ownerRepPassword").value="";}if(output){output.value="";output.style.display="none";}if(copy)copy.style.display="none";});
       ownerQuery("#ownerSaveRepAccess").addEventListener("click",()=>void saveOwnerRepAccess());
+      ownerQuery("#ownerShowRepPassword").addEventListener("click",()=>void showOwnerRepPassword());
+      ownerQuery("#ownerRotateAllRepPasswords").addEventListener("click",()=>void rotateAllOwnerRepPasswords());
+      ownerQuery("#ownerCopyRepPasswords").addEventListener("click",()=>void copyOwnerRepPasswords());
       ownerQuery("#ownerLoadAdmin").addEventListener("click",()=>void loadOwnerAdminHistory());
       ownerQuery("#ownerOpenProfile").addEventListener("click",()=>{closeOwner();const profile=document.querySelector('.nav-item[data-tab="profile"]');if(profile)profile.click();const rep=document.getElementById("repOpen");if(rep)setTimeout(()=>rep.scrollIntoView({behavior:"smooth",block:"center"}),220);});
       let ownerRepAccessCache=[];
@@ -2960,7 +2970,7 @@
           const response=await fetch("https://rta-schedule-api.onrender.com/api/owner/representative-access",{headers:{Authorization:"Bearer "+token},cache:"no-store"});
           const data=await response.json();if(!response.ok||!Array.isArray(data.data))throw new Error(data.error||"Не удалось загрузить настройки.");
           ownerRepAccessCache=data.data;select.innerHTML='<option value="">Выбери группу</option>'+ownerRepAccessCache.map(g=>'<option value="'+String(g.id).replace(/[^0-9]/g,"")+'">'+String(g.display_name||g.group_code).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))+' · '+(g.enabled?"доступ включён":"доступ выключен")+'</option>').join("");
-          status.textContent="Загружено групп: "+ownerRepAccessCache.length+". Пароли не отображаются; можно задать новый.";status.classList.remove("warn");
+          status.textContent="Загружено групп: "+ownerRepAccessCache.length+". Пароли зашифрованы; выбери группу, чтобы получить пароль.";status.classList.remove("warn");
           const current=ownerRepAccessCache.find(g=>String(g.id)===select.value);if(current)ownerQuery("#ownerRepEnabled").checked=Boolean(current.enabled);
         }catch(error){status.textContent="Ошибка: "+error.message;status.classList.add("warn");}
         finally{button.disabled=false;button.textContent="↻ Обновить список групп";}
@@ -2980,6 +2990,44 @@
           const item=ownerRepAccessCache.find(g=>Number(g.id)===groupId);if(item){ownerQuery("#ownerRepGroup").value=String(groupId);ownerQuery("#ownerRepEnabled").checked=Boolean(item.enabled);}
         }catch(error){status.textContent="Ошибка: "+error.message;status.classList.add("warn");}
         finally{button.disabled=false;button.textContent="Сохранить настройки группы";}
+      }
+      async function showOwnerRepPassword(){
+        const status=ownerQuery("#ownerRepAccessStatus"),button=ownerQuery("#ownerShowRepPassword"),output=ownerQuery("#ownerRepPasswordOutput"),copy=ownerQuery("#ownerCopyRepPasswords"),groupId=Number(ownerQuery("#ownerRepGroup").value);
+        if(!Number.isSafeInteger(groupId)||groupId<1){status.textContent="Сначала выбери группу.";status.classList.add("warn");return;}
+        button.disabled=true;button.textContent="Получаем пароль…";status.textContent="Проверяем права владельца и расшифровываем пароль выбранной группы…";status.classList.remove("warn");
+        try{
+          const token=await getOwnerAdminToken();
+          const response=await fetch("https://rta-schedule-api.onrender.com/api/owner/representative-passwords?group_id="+encodeURIComponent(String(groupId)),{headers:{Authorization:"Bearer "+token},cache:"no-store"});
+          const data=await response.json();if(!response.ok||!data.data||typeof data.data.password!=="string")throw new Error(data.error||"Не удалось получить пароль.");
+          output.value="Группа: "+data.data.display_name+"\nКод группы: "+data.data.group_code+"\nДоступ: "+(data.data.enabled?"включён":"выключен")+"\nПароль: "+data.data.password;
+          output.style.display="block";copy.style.display="block";
+          status.textContent="Пароль получен для "+data.data.group_code+". Не пересылай его в общие чаты.";status.classList.remove("warn");
+        }catch(error){status.textContent="Ошибка: "+error.message;status.classList.add("warn");}
+        finally{button.disabled=false;button.textContent="🔐 Получить пароль выбранной группы";}
+      }
+      async function rotateAllOwnerRepPasswords(){
+        const status=ownerQuery("#ownerRepAccessStatus"),button=ownerQuery("#ownerRotateAllRepPasswords"),output=ownerQuery("#ownerRepPasswordOutput"),copy=ownerQuery("#ownerCopyRepPasswords");
+        if(typeof window.confirm==="function"&&!window.confirm("ВНИМАНИЕ: будут заменены пароли всех групп. Старые пароли перестанут работать, действующие сессии старост завершатся. Продолжить?"))return;
+        button.disabled=true;button.textContent="Создаём и шифруем пароли…";status.textContent="Генерируем уникальные пароли, хешируем и атомарно сохраняем их…";status.classList.remove("warn");
+        try{
+          const token=await getOwnerAdminToken();
+          const response=await fetch("https://rta-schedule-api.onrender.com/api/owner/representative-passwords/rotate-all",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({confirm:"ROTATE_ALL",initData:window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp.initData:""}),cache:"no-store"});
+          const data=await response.json();if(!response.ok||data.ok!==true||!Array.isArray(data.data)||data.count!==data.data.length)throw new Error(data.error||"Не удалось подтвердить замену паролей.");
+          output.value=data.data.map(item=>item.display_name+" ["+item.group_code+"]\t"+item.password+"\t"+(item.enabled?"доступ включён":"доступ выключен")).join("\n");
+          output.style.display="block";copy.style.display="block";
+          await loadOwnerRepAccess();
+          status.textContent="Подтверждённо обновлено паролей: "+data.count+". Скопируй и сохрани список в надёжном месте — после закрытия панели он не сохранится.";status.classList.remove("warn");
+        }catch(error){status.textContent="Ошибка: "+error.message;status.classList.add("warn");}
+        finally{button.disabled=false;button.textContent="⚠️ Перевыпустить пароли всех групп";}
+      }
+      async function copyOwnerRepPasswords(){
+        const output=ownerQuery("#ownerRepPasswordOutput"),status=ownerQuery("#ownerRepAccessStatus");
+        if(!output||!output.value)return;
+        try{
+          if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(output.value);
+          else{output.focus();output.select();if(!document.execCommand("copy"))throw new Error("Скопируй выделенный текст вручную.");}
+          status.textContent="Результат скопирован в буфер обмена.";status.classList.remove("warn");
+        }catch(error){output.focus();output.select();status.textContent="Не удалось скопировать автоматически. Текст выделен — скопируй вручную.";status.classList.add("warn");}
       }
       async function loadOwnerAdminHistory(){
         const status=ownerQuery("#ownerAdminStatus"),list=ownerQuery("#ownerAdminHistory"),groupsCount=ownerQuery("#ownerAdminGroups"),changesCount=ownerQuery("#ownerAdminChanges"),button=ownerQuery("#ownerLoadAdmin");
