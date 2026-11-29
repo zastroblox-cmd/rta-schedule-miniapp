@@ -921,6 +921,63 @@ app.post("/telegram/webhook", async (req, res) => {
   const text = message.text.trim();
   const command = text.split(/\s+/, 1)[0].split("@", 1)[0];
   const startParam = command === "/start" ? text.split(/\s+/, 2)[1] || "" : "";
+  if (command === "/password" || command === "/пароль") {
+    if (message.chat.type !== "private" || !OWNER_TELEGRAM_ID || userId !== OWNER_TELEGRAM_ID) {
+      await telegramApi("sendMessage", { chat_id: chatId, text: "Эта команда доступна только владельцу в личном чате с ботом." }).catch(() => {});
+      return;
+    }
+    const target = text.split(/\s+/).slice(1).join(" ").trim();
+    if (!target || target.length > 120) {
+      await telegramApi("sendMessage", { chat_id: chatId, text: "Укажи код или название группы: /пароль 2503\nЕсли код повторяется, используй ID группы из панели владельца." }).catch(() => {});
+      return;
+    }
+    if (!supabaseRpc || !REPRESENTATIVE_API_SECRET || !representativePasswordEncryptionKey()) {
+      await telegramApi("sendMessage", { chat_id: chatId, text: "Защищённое хранилище паролей пока не настроено." }).catch(() => {});
+      return;
+    }
+    try {
+      const { data: groups, error: groupsError } = await supabaseRpc.rpc("representative_access_list", { p_secret: REPRESENTATIVE_API_SECRET });
+      if (groupsError || !Array.isArray(groups)) throw new Error("group_lookup_failed");
+      const normalizedTarget = target.toLocaleLowerCase("ru-RU");
+      const matches = groups.filter(group =>
+        String(group.id) === target ||
+        String(group.group_code || "").toLocaleLowerCase("ru-RU") === normalizedTarget ||
+        String(group.display_name || "").toLocaleLowerCase("ru-RU") === normalizedTarget
+      );
+      if (matches.length === 0) {
+        await telegramApi("sendMessage", { chat_id: chatId, text: "Группа не найдена. Укажи точный код или название из панели владельца." });
+        return;
+      }
+      if (matches.length > 1) {
+        const choices = matches.slice(0, 20).map(group => String(group.id) + " — " + String(group.display_name || group.group_code)).join("\n");
+        await telegramApi("sendMessage", { chat_id: chatId, text: "Нашлось несколько групп. Повтори команду с ID нужной группы:\n" + choices });
+        return;
+      }
+      const group = matches[0];
+      const { data: vault, error: vaultError } = await supabaseRpc.rpc("representative_password_vault_list", { p_secret: REPRESENTATIVE_API_SECRET });
+      if (vaultError || !Array.isArray(vault)) throw new Error("password_vault_lookup_failed");
+      const stored = vault.find(row => Number(row.id) === Number(group.id));
+      if (!stored) {
+        await telegramApi("sendMessage", { chat_id: chatId, text: "Для этой группы ещё нет сохранённого пароля. Открой панель владельца и выполни перевыпуск всех паролей." });
+        return;
+      }
+      const password = decryptRepresentativePassword(stored);
+      await telegramApi("sendMessage", {
+        chat_id: chatId,
+        text: "🔐 Пароль старосты\nГруппа: " + String(group.display_name || group.group_code) +
+          "\nКод: " + String(group.group_code) +
+          "\nДоступ: " + (group.enabled ? "включён" : "выключен") +
+          "\n\nПароль: " + password +
+          "\n\nНе пересылай это сообщение. Для получения другого пароля используй /пароль КОД.",
+        protect_content: true
+      });
+    } catch (error) {
+      console.error("Owner representative password command failed:", error.message);
+      await telegramApi("sendMessage", { chat_id: chatId, text: "Не удалось получить пароль. Проверь конфигурацию сервера и базы." }).catch(() => {});
+    }
+    return;
+  }
+
 
   if (command === "/start" && startParam === "support") {
     try {
@@ -1061,6 +1118,7 @@ async function configureTelegramWebhook() {
 
 const REPRESENTATIVE_API_SECRET = String(process.env.REPRESENTATIVE_API_SECRET || "");
 const REPRESENTATIVE_SESSION_SECRET = String(process.env.REPRESENTATIVE_SESSION_SECRET || "");
+const REPRESENTATIVE_PASSWORD_ENCRYPTION_KEY_B64 = String(process.env.REPRESENTATIVE_PASSWORD_ENCRYPTION_KEY || "");
 let REPRESENTATIVE_PASSWORDS = {};
 try { REPRESENTATIVE_PASSWORDS = JSON.parse(process.env.REPRESENTATIVE_PASSWORDS_JSON || "{}"); } catch { REPRESENTATIVE_PASSWORDS = {}; }
 const representativeAttempts = new Map();
@@ -1114,6 +1172,42 @@ async function verifyRepresentativePassword(password, storedHash) {
   }
   return false;
 }
+
+function representativePasswordEncryptionKey() {
+  if (!REPRESENTATIVE_PASSWORD_ENCRYPTION_KEY_B64) return null;
+  let key;
+  try { key = Buffer.from(REPRESENTATIVE_PASSWORD_ENCRYPTION_KEY_B64, "base64"); } catch { return null; }
+  return key.length === 32 ? key : null;
+}
+function encryptRepresentativePassword(password) {
+  const key = representativePasswordEncryptionKey();
+  if (!key) throw new Error("representative_password_encryption_not_configured");
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
+  const ciphertext = Buffer.concat([cipher.update(password, "utf8"), cipher.final()]);
+  return {
+    ciphertext: ciphertext.toString("base64"),
+    iv: iv.toString("base64"),
+    auth_tag: cipher.getAuthTag().toString("base64")
+  };
+}
+function decryptRepresentativePassword(record) {
+  const key = representativePasswordEncryptionKey();
+  if (!key) throw new Error("representative_password_encryption_not_configured");
+  if (!record || typeof record.ciphertext !== "string" || typeof record.iv !== "string" || typeof record.auth_tag !== "string") {
+    throw new Error("invalid_encrypted_representative_password");
+  }
+  const iv = Buffer.from(record.iv, "base64");
+  const authTag = Buffer.from(record.auth_tag, "base64");
+  const ciphertext = Buffer.from(record.ciphertext, "base64");
+  if (iv.length !== 12 || authTag.length !== 16 || ciphertext.length < 10 || ciphertext.length > 256) {
+    throw new Error("invalid_encrypted_representative_password");
+  }
+  const decipher = crypto.createDecipheriv("aes-256-gcm", key, iv);
+  decipher.setAuthTag(authTag);
+  return Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString("utf8");
+}
+
 async function getRepresentativeAccess(req, groupId) {
   const token = verifyRepresentativeToken(req);
   if (!token) return { ok: false, status: 401, error: "Сессия старосты истекла. Войди снова." };
@@ -1158,21 +1252,117 @@ app.post("/api/owner/representative-access", async (req, res) => {
   const password = req.body && req.body.password != null ? String(req.body.password) : "";
   if (!Number.isSafeInteger(groupId) || groupId < 1 || typeof enabled !== "boolean") return res.status(400).json({ error: "Укажи группу и состояние доступа." });
   if (password && (password.length < 10 || password.length > 128)) return res.status(400).json({ error: "Пароль должен содержать от 10 до 128 символов." });
-  const passwordHash = password ? await hashRepresentativePassword(password) : null;
-  // Update the verifier hash and the owner-only password vault in one database transaction.
-  // Otherwise the owner panel can show a stale password while login checks the new hash.
-  const { data, error } = await supabaseRpc.rpc("representative_access_set_with_password", {
-    p_secret: REPRESENTATIVE_API_SECRET,
-    p_group_id: groupId,
-    p_password_hash: passwordHash,
-    p_enabled: enabled,
-    p_password_plaintext: null
-  });
+  let data;
+  let error;
+  if (password) {
+    if (!representativePasswordEncryptionKey()) return res.status(503).json({ error: "Защищённое хранилище паролей не настроено." });
+    const passwordHash = await hashRepresentativePassword(password);
+    const encrypted = encryptRepresentativePassword(password);
+    ({ data, error } = await supabaseRpc.rpc("representative_access_set_encrypted", {
+      p_secret: REPRESENTATIVE_API_SECRET,
+      p_group_id: groupId,
+      p_password_hash: passwordHash,
+      p_enabled: enabled,
+      p_ciphertext: encrypted.ciphertext,
+      p_iv: encrypted.iv,
+      p_auth_tag: encrypted.auth_tag
+    }));
+  } else {
+    ({ data, error } = await supabaseRpc.rpc("representative_access_set_with_password", {
+      p_secret: REPRESENTATIVE_API_SECRET,
+      p_group_id: groupId,
+      p_password_hash: null,
+      p_enabled: enabled,
+      p_password_plaintext: null
+    }));
+  }
   if (error || !data) {
     console.error("Owner representative access update failed:", error && error.message);
     return res.status(503).json({ error: "Не удалось сохранить настройки доступа." });
   }
   return res.json({ ok: true, group_code: data.group_code, enabled: data.enabled, password_changed: Boolean(password) });
+});
+
+
+app.get("/api/owner/representative-passwords", async (req, res) => {
+  res.setHeader("Cache-Control", "no-store, private, max-age=0");
+  res.setHeader("Pragma", "no-cache");
+  if (!ownerTokenFromRequest(req)) return res.status(403).json({ error: "Доступ только владельцу." });
+  if (!supabaseRpc || !REPRESENTATIVE_API_SECRET) return res.status(503).json({ error: "База данных не настроена." });
+  if (!representativePasswordEncryptionKey()) return res.status(503).json({ error: "Ключ защищённого хранилища не настроен." });
+  try {
+    const { data, error } = await supabaseRpc.rpc("representative_password_vault_list", { p_secret: REPRESENTATIVE_API_SECRET });
+    if (error || !Array.isArray(data)) {
+      console.error("Owner representative password retrieval failed:", error && error.message);
+      return res.status(503).json({ error: "Не удалось получить пароли старост." });
+    }
+    const groupId = Number(req.query.group_id);
+    if (!Number.isSafeInteger(groupId) || groupId < 1) return res.status(400).json({ error: "Укажи группу, для которой нужен пароль." });
+    const row = data.find(item => Number(item.id) === groupId);
+    if (!row) return res.status(404).json({ error: "Для этой группы пока нет сохранённого пароля. Перевыпусти пароль или проверь список групп." });
+    const password = {
+      id: Number(row.id),
+      group_code: String(row.group_code || ""),
+      display_name: String(row.display_name || row.group_code || ""),
+      enabled: Boolean(row.enabled),
+      updated_at: row.updated_at || null,
+      password: decryptRepresentativePassword(row)
+    };
+    return res.json({ data: password, count: 1 });
+  } catch (error) {
+    console.error("Owner representative password retrieval failed:", error.message);
+    return res.status(503).json({ error: "Не удалось расшифровать хранилище паролей. Проверьте ключ сервера." });
+  }
+});
+
+app.post("/api/owner/representative-passwords/rotate-all", async (req, res) => {
+  res.setHeader("Cache-Control", "no-store, private, max-age=0");
+  res.setHeader("Pragma", "no-cache");
+  if (!ownerTokenFromRequest(req) || !verifyTelegramInitData(req.body && req.body.initData)) return res.status(403).json({ error: "Повторно подтверди права владельца в Telegram." });
+  if (!req.body || req.body.confirm !== "ROTATE_ALL") return res.status(400).json({ error: "Для массового перевыпуска требуется явное подтверждение." });
+  if (!supabaseRpc || !REPRESENTATIVE_API_SECRET) return res.status(503).json({ error: "База данных не настроена." });
+  if (!representativePasswordEncryptionKey()) return res.status(503).json({ error: "Ключ защищённого хранилища не настроен." });
+  try {
+    const { data: groups, error: groupsError } = await supabaseRpc.rpc("representative_access_list", { p_secret: REPRESENTATIVE_API_SECRET });
+    if (groupsError || !Array.isArray(groups) || groups.length < 1) {
+      console.error("Bulk representative password rotation group lookup failed:", groupsError && groupsError.message);
+      return res.status(503).json({ error: "Не удалось загрузить полный список групп. Пароли не изменены." });
+    }
+    const items = [];
+    const display = [];
+    // Deliberately sequential: scrypt is memory-intensive, so avoid 79 parallel derivations.
+    for (const group of groups) {
+      const password = "RTA-" + crypto.randomBytes(18).toString("base64url");
+      const passwordHash = await hashRepresentativePassword(password);
+      const encrypted = encryptRepresentativePassword(password);
+      items.push({
+        group_id: Number(group.id),
+        password_hash: passwordHash,
+        ciphertext: encrypted.ciphertext,
+        iv: encrypted.iv,
+        auth_tag: encrypted.auth_tag
+      });
+      display.push({
+        id: Number(group.id),
+        group_code: String(group.group_code || ""),
+        display_name: String(group.display_name || group.group_code || ""),
+        enabled: Boolean(group.enabled),
+        password
+      });
+    }
+    const { data: result, error } = await supabaseRpc.rpc("representative_access_rotate_all_encrypted", {
+      p_secret: REPRESENTATIVE_API_SECRET,
+      p_items: items
+    });
+    if (error || !result || result.ok !== true || Number(result.count) !== groups.length) {
+      console.error("Bulk representative password rotation failed:", error && error.message);
+      return res.status(503).json({ error: "Не удалось атомарно обновить все пароли. Изменения не подтверждены." });
+    }
+    return res.json({ ok: true, count: display.length, data: display });
+  } catch (error) {
+    console.error("Bulk representative password rotation failed:", error.message);
+    return res.status(503).json({ error: "Не удалось подготовить пароли. Проверьте конфигурацию сервера." });
+  }
 });
 
 app.post("/api/representative/login", async (req, res) => {

@@ -80,3 +80,41 @@ test("representative password verification uses salted scrypt for new hashes", (
   assert.match(block, /scryptAsync\(password, salt, 64/);
   assert.match(block, /crypto\.timingSafeEqual/);
 });
+
+test("owner password retrieval decrypts only an encrypted server-side vault", () => {
+  const block = routeBlock("get", "/api/owner/representative-passwords");
+  assert.match(block, /ownerTokenFromRequest\(req\)/);
+  assert.match(block, /Cache-Control.*no-store/);
+  assert.match(block, /representative_password_vault_list/);
+  assert.match(block, /decryptRepresentativePassword/);
+  assert.doesNotMatch(block, /console\.log\([^)]*password/i);
+});
+
+test("representative password encryption uses AES-256-GCM and a Render-only key", () => {
+  assert.match(server, /REPRESENTATIVE_PASSWORD_ENCRYPTION_KEY_B64\s*=\s*String\(process\.env\.REPRESENTATIVE_PASSWORD_ENCRYPTION_KEY/);
+  assert.match(server, /createCipheriv\("aes-256-gcm"/);
+  assert.match(server, /createDecipheriv\("aes-256-gcm"/);
+  assert.match(server, /cipher\.getAuthTag\(\)/);
+  assert.match(server, /representativePasswordEncryptionKey\(\)/);
+});
+
+test("bulk password rotation is owner-only, random, scrypt-hashed and atomic", () => {
+  const block = routeBlock("post", "/api/owner/representative-passwords/rotate-all");
+  assert.match(block, /ownerTokenFromRequest\(req\)/);
+  assert.match(block, /verifyTelegramInitData\(req\.body && req\.body\.initData\)/);
+  assert.match(block, /confirm !== "ROTATE_ALL"/);
+  assert.match(block, /crypto\.randomBytes\(18\)/);
+  assert.match(block, /hashRepresentativePassword\(password\)/);
+  assert.match(block, /representative_access_rotate_all_encrypted/);
+  assert.match(block, /Cache-Control.*no-store/);
+  assert.doesNotMatch(block, /p_password_plaintext/);
+});
+
+test("Telegram password command is private-chat owner-only and protected from forwarding", () => {
+  const block = routeBlock("post", "/telegram/webhook");
+  assert.match(block, /command === "\/password" \|\| command === "\/пароль"/);
+  assert.match(block, /message\.chat\.type !== "private"/);
+  assert.match(block, /userId !== OWNER_TELEGRAM_ID/);
+  assert.match(block, /representative_password_vault_list/);
+  assert.match(block, /protect_content:\s*true/);
+});
