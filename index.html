@@ -1312,6 +1312,52 @@
     body .owner-profile-crown { background:linear-gradient(145deg,#f5d77b,#b98727) !important; color:#241b09 !important; }
     body .owner-profile-banner strong { color:#ffe7a0 !important; }
 
+  
+    /* Extend the selected owner theme to the welcome, beta notice, profile and week controls. */
+    body[class*="owner-theme-"] .welcome h2 { text-decoration-color:var(--theme-accent); }
+    body[class*="owner-theme-"] .logo {
+      background:linear-gradient(145deg,var(--theme-accent),var(--theme-accent-strong));
+      box-shadow:0 8px 26px rgba(var(--theme-accent-rgb),.28);
+      color:#11151d;
+    }
+    body[class*="owner-theme-"] .beta-notice {
+      border-color:var(--theme-border);
+      background:linear-gradient(110deg,var(--theme-tint),rgba(var(--theme-accent-rgb),.035));
+      color:var(--theme-ink);
+    }
+    body[class*="owner-theme-"] .beta-notice .beta-dot {
+      background:var(--theme-accent);
+      box-shadow:0 0 10px rgba(var(--theme-accent-rgb),.55);
+    }
+    body[class*="owner-theme-"] .beta-notice strong { color:var(--theme-ink); }
+    body[class*="owner-theme-"] .profile-card {
+      border-color:var(--theme-border);
+      background:linear-gradient(145deg,rgba(var(--theme-accent-rgb),.13),var(--panel) 76%);
+    }
+    body[class*="owner-theme-"] .profile-card:before {
+      background:linear-gradient(90deg,var(--theme-accent-strong),var(--theme-accent),rgba(var(--theme-accent-rgb),.65));
+    }
+    body[class*="owner-theme-"] .profile-card .profile-title {
+      background:linear-gradient(95deg,var(--text),var(--theme-ink));
+      -webkit-background-clip:text;background-clip:text;
+    }
+    body[class*="owner-theme-"] .profile-card .profile-row { border-color:rgba(var(--theme-accent-rgb),.14); }
+    body[class*="owner-theme-"] .profile-card .profile-row:has(#profileGroupName) {
+      background:linear-gradient(100deg,var(--theme-tint),transparent);
+    }
+    body[class*="owner-theme-"] .profile-card .profile-row:has(#profileGroupName) small { color:var(--theme-ink); }
+    body[class*="owner-theme-"] .week-parity {
+      width:max-content;max-width:100%;margin:7px auto 0;padding:5px 12px;
+      border:1px solid var(--theme-border);border-radius:999px;
+      background:var(--theme-tint);color:var(--theme-ink);
+    }
+    body[class*="owner-theme-"] #todayWeek {
+      border-color:var(--theme-border)!important;
+      background:linear-gradient(135deg,var(--theme-accent),var(--theme-accent-strong))!important;
+      color:#11151d!important;
+      box-shadow:0 5px 16px rgba(var(--theme-accent-rgb),.25);
+    }
+
   </style>
   <!-- schedule-build: 2026-10-21-course3-integration-v1 -->
 </head>
