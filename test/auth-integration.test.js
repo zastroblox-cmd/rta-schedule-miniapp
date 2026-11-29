@@ -19,6 +19,7 @@ const state = {
   accessResult: { data: { enabled: true, password_hash: crypto.createHash("sha256").update("correct-test-password").digest("hex") }, error: null },
   mutationResult: { data: { ok: true }, error: null },
   rejectMutation: false,
+  rejectOwnerStats: false,
   tableResults: {},
   rpcCalls: []
 };
@@ -48,6 +49,10 @@ const fakeSupabase = {
     if (name === "representative_access_get") {
       if (state.rejectAccessLookup) throw new Error("MOCK_ACCESS_LOOKUP_TIMEOUT_SECRET");
       return state.accessResult;
+    }
+    if (name === "get_app_user_stats") {
+      if (state.rejectOwnerStats) throw new Error("MOCK_OWNER_STATS_TIMEOUT_SECRET");
+      return { data: { total_users: 7 }, error: null };
     }
     if (state.rejectMutation) throw new Error("MOCK_MUTATION_TIMEOUT_SECRET");
     return state.mutationResult;
@@ -83,6 +88,7 @@ function resetState() {
   state.accessResult = { data: { enabled: true, password_hash: crypto.createHash("sha256").update("correct-test-password").digest("hex") }, error: null };
   state.mutationResult = { data: { ok: true }, error: null };
   state.rejectMutation = false;
+  state.rejectOwnerStats = false;
   state.tableResults = {};
   state.rpcCalls = [];
 }
@@ -213,4 +219,29 @@ test("public status returns a generic 503 if the mocked Supabase query fails", a
   const body = await response.text();
   assert.equal(response.status, 503);
   assert.doesNotMatch(body, /MOCK_STATUS_SECRET_DETAIL/);
+});
+
+
+test("owner analytics returns a generic 503 when Supabase RPC rejects on timeout", async () => {
+  resetState();
+  state.rejectOwnerStats = true;
+  const response = await request("/api/owner/analytics", {
+    method: "POST", ip: "198.51.100.51", body: { initData: telegramInitData() }
+  });
+  const body = await response.text();
+  assert.equal(response.status, 503);
+  assert.match(body, /Unable to load analytics/);
+  assert.doesNotMatch(body, /MOCK_OWNER_STATS_TIMEOUT_SECRET/);
+});
+
+test("representative schedule returns a generic 503 when access-validation RPC rejects", async () => {
+  resetState();
+  state.rejectAccessLookup = true;
+  const response = await request("/api/representative/schedule?group_id=2503&date=2026-11-30", {
+    ip: "198.51.100.52", authorization: "Bearer " + representativeToken(2503)
+  });
+  const body = await response.text();
+  assert.equal(response.status, 503);
+  assert.match(body, /Не удалось проверить актуальность доступа/);
+  assert.doesNotMatch(body, /MOCK_ACCESS_LOOKUP_TIMEOUT_SECRET/);
 });
