@@ -2817,7 +2817,7 @@
       // account gets the owner UI before the rest of the owner panel wires its controls.
       void verifyOwner();
       function openOwner(){if(!entry.classList.contains("visible"))return;modal.classList.add("open");document.body.style.overflow="hidden";applyPrefs();refreshStatuses();}
-      function closeOwner(){modal.classList.remove("open");document.body.style.overflow="";}
+      function closeOwner(){modal.classList.remove("open");document.body.style.overflow="";const secretOutput=ownerQuery("#ownerRepPasswordOutput"),secretCopy=ownerQuery("#ownerCopyRepPasswords");if(secretOutput){secretOutput.value="";secretOutput.style.display="none";}if(secretCopy)secretCopy.style.display="none";}
       entry.addEventListener("click",openOwner);ownerQuery("#ownerClose").addEventListener("click",closeOwner);
       modal.addEventListener("click",e=>{if(e.target===modal)closeOwner();});
       document.addEventListener("keydown",e=>{if(e.key==="Escape")closeOwner();});
@@ -2947,7 +2947,7 @@
         if(typeof window.confirm==="function"&&window.confirm("Сформировать предварительный план исправлений? Данные расписания не будут изменены."))ownerQuery("#ownerScanPlanResult").textContent=lines.join("\n");
       });
       ownerQuery("#ownerLoadRepAccess").addEventListener("click",()=>void loadOwnerRepAccess());
-      ownerQuery("#ownerRepGroup").addEventListener("change",()=>{const select=ownerQuery("#ownerRepGroup"),item=ownerRepAccessCache.find(x=>String(x.id)===select.value);if(item){ownerQuery("#ownerRepEnabled").checked=Boolean(item.enabled);ownerQuery("#ownerRepPassword").value="";}});
+      ownerQuery("#ownerRepGroup").addEventListener("change",()=>{const select=ownerQuery("#ownerRepGroup"),item=ownerRepAccessCache.find(x=>String(x.id)===select.value),output=ownerQuery("#ownerRepPasswordOutput"),copy=ownerQuery("#ownerCopyRepPasswords");if(item){ownerQuery("#ownerRepEnabled").checked=Boolean(item.enabled);ownerQuery("#ownerRepPassword").value="";}if(output){output.value="";output.style.display="none";}if(copy)copy.style.display="none";});
       ownerQuery("#ownerSaveRepAccess").addEventListener("click",()=>void saveOwnerRepAccess());
       ownerQuery("#ownerShowRepPassword").addEventListener("click",()=>void showOwnerRepPassword());
       ownerQuery("#ownerRotateAllRepPasswords").addEventListener("click",()=>void rotateAllOwnerRepPasswords());
