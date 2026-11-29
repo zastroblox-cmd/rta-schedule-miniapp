@@ -921,6 +921,63 @@ app.post("/telegram/webhook", async (req, res) => {
   const text = message.text.trim();
   const command = text.split(/\s+/, 1)[0].split("@", 1)[0];
   const startParam = command === "/start" ? text.split(/\s+/, 2)[1] || "" : "";
+  if (command === "/password" || command === "/пароль") {
+    if (message.chat.type !== "private" || !OWNER_TELEGRAM_ID || userId !== OWNER_TELEGRAM_ID) {
+      await telegramApi("sendMessage", { chat_id: chatId, text: "Эта команда доступна только владельцу в личном чате с ботом." }).catch(() => {});
+      return;
+    }
+    const target = text.split(/\s+/).slice(1).join(" ").trim();
+    if (!target || target.length > 120) {
+      await telegramApi("sendMessage", { chat_id: chatId, text: "Укажи код или название группы: /пароль 2503\nЕсли код повторяется, используй ID группы из панели владельца." }).catch(() => {});
+      return;
+    }
+    if (!supabaseRpc || !REPRESENTATIVE_API_SECRET || !representativePasswordEncryptionKey()) {
+      await telegramApi("sendMessage", { chat_id: chatId, text: "Защищённое хранилище паролей пока не настроено." }).catch(() => {});
+      return;
+    }
+    try {
+      const { data: groups, error: groupsError } = await supabaseRpc.rpc("representative_access_list", { p_secret: REPRESENTATIVE_API_SECRET });
+      if (groupsError || !Array.isArray(groups)) throw new Error("group_lookup_failed");
+      const normalizedTarget = target.toLocaleLowerCase("ru-RU");
+      const matches = groups.filter(group =>
+        String(group.id) === target ||
+        String(group.group_code || "").toLocaleLowerCase("ru-RU") === normalizedTarget ||
+        String(group.display_name || "").toLocaleLowerCase("ru-RU") === normalizedTarget
+      );
+      if (matches.length === 0) {
+        await telegramApi("sendMessage", { chat_id: chatId, text: "Группа не найдена. Укажи точный код или название из панели владельца." });
+        return;
+      }
+      if (matches.length > 1) {
+        const choices = matches.slice(0, 20).map(group => String(group.id) + " — " + String(group.display_name || group.group_code)).join("\n");
+        await telegramApi("sendMessage", { chat_id: chatId, text: "Нашлось несколько групп. Повтори команду с ID нужной группы:\n" + choices });
+        return;
+      }
+      const group = matches[0];
+      const { data: vault, error: vaultError } = await supabaseRpc.rpc("representative_password_vault_list", { p_secret: REPRESENTATIVE_API_SECRET });
+      if (vaultError || !Array.isArray(vault)) throw new Error("password_vault_lookup_failed");
+      const stored = vault.find(row => Number(row.id) === Number(group.id));
+      if (!stored) {
+        await telegramApi("sendMessage", { chat_id: chatId, text: "Для этой группы ещё нет сохранённого пароля. Открой панель владельца и выполни перевыпуск всех паролей." });
+        return;
+      }
+      const password = decryptRepresentativePassword(stored);
+      await telegramApi("sendMessage", {
+        chat_id: chatId,
+        text: "🔐 Пароль старосты\nГруппа: " + String(group.display_name || group.group_code) +
+          "\nКод: " + String(group.group_code) +
+          "\nДоступ: " + (group.enabled ? "включён" : "выключен") +
+          "\n\nПароль: " + password +
+          "\n\nНе пересылай это сообщение. Для получения другого пароля используй /пароль КОД.",
+        protect_content: true
+      });
+    } catch (error) {
+      console.error("Owner representative password command failed:", error.message);
+      await telegramApi("sendMessage", { chat_id: chatId, text: "Не удалось получить пароль. Проверь конфигурацию сервера и базы." }).catch(() => {});
+    }
+    return;
+  }
+
 
   if (command === "/start" && startParam === "support") {
     try {
