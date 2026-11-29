@@ -58,3 +58,8 @@ No migration or infrastructure change is authorized by this proposal.
 ## Decision required before implementation
 
 Choose the shared limiter backend and approve any required migration/infrastructure. Until then, this PR records the design and test contract only. It must not be interpreted as production protection being implemented.
+
+
+## Executable contract tests added in this PR
+
+`test/auth-contracts.test.js` exercises the adapter contract with an in-memory atomic-store fake: opaque HMAC-derived keys, fixed-window allowance and expiry, fail-closed store errors, and server-session record validation using a digest instead of a raw session ID. These tests are deliberately isolated and do not claim that a shared backend has been provisioned or that production login is now distributed-rate-limited. The runtime remains unchanged until the backend and migration decision is explicitly approved.
