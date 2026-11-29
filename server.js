@@ -1224,12 +1224,12 @@ app.post("/api/representative/login", async (req, res) => {
   try {
     groupLookup = await supabase.from("student_groups").select("id,group_code").eq("group_code", groupCode).maybeSingle();
   } catch (error) {
-    console.error("Representative group lookup failed:", error.message);
+    console.error("Representative group lookup rejected:", error && error.name ? error.name : "Error");
     return res.status(503).json({ error: "Не удалось проверить доступ старосты. Попробуй позже." });
   }
   const { data: group, error: groupError } = groupLookup;
   if (groupError) {
-    console.error("Representative group lookup failed:", groupError.message);
+    console.error("Representative group lookup failed:", groupError && groupError.name ? groupError.name : "SupabaseError");
     return res.status(503).json({ error: "Не удалось проверить доступ старосты. Попробуй позже." });
   }
   if (!group) return res.status(403).json({ error: "Неверный пароль для этой группы." });
@@ -1237,7 +1237,7 @@ app.post("/api/representative/login", async (req, res) => {
   try {
     accessLookup = await supabaseRpc.rpc("representative_access_get", { p_secret: REPRESENTATIVE_API_SECRET, p_group_id: group.id });
   } catch (error) {
-    console.error("Representative access lookup failed:", error.message);
+    console.error("Representative access lookup rejected:", error && error.name ? error.name : "Error");
     return res.status(503).json({ error: "Не удалось проверить доступ старосты. Попробуй позже." });
   }
   const { data: accessRow, error: accessError } = accessLookup;
@@ -1315,12 +1315,12 @@ app.post("/api/representative/change", async (req, res) => {
       p_actor: access.actor
     });
   } catch (error) {
-    console.error("Representative change failed:", error.message);
+    console.error("Representative change rejected:", error && error.name ? error.name : "Error");
     return res.status(503).json({ error: "Не удалось сохранить изменение из-за временной ошибки сервера. Попробуй позже." });
   }
   const { data, error } = mutationResult;
   if (error) {
-    console.error("Representative change failed:", error.message);
+    console.error("Representative change failed:", error && error.name ? error.name : "SupabaseError");
     const message = String(error.message || "");
     if (message.includes("one_off_cannot_delete_all_weeks")) {
       return res.status(400).json({ error: "Это разовая пара. Чтобы убрать её только на выбранную дату, переключи область действия на «Только на дату»." });
@@ -1384,7 +1384,7 @@ app.get("/api/owner/history", async (req, res) => {
     const items = histories.flat().sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
     return res.json({ groups_count: (groups || []).length, items: items.slice(0, 60), changes_count: items.filter(x => !x.adminError).length });
   } catch (error) {
-    console.error("Owner history load failed:", error.message);
+    console.error("Owner history load failed:", error && error.name ? error.name : "Error");
     return res.status(503).json({ error: "Не удалось загрузить журнал изменений." });
   }
 });
@@ -1618,7 +1618,7 @@ app.post("/api/owner/users", async (req, res) => {
     }));
     return res.json({ authorized: true, total: users.length, truncated: users.length >= 500, users: filtered.slice(0, 200) });
   } catch (error) {
-    console.error("Owner users load failed:", error.message);
+    console.error("Owner users load failed:", error && error.name ? error.name : "Error");
     return res.status(503).json({ error: "Не удалось загрузить пользователей" });
   }
 });
@@ -1719,7 +1719,7 @@ app.post("/api/owner/broadcast", async (req, res) => {
     if (logError) console.error("Owner broadcast log failed:", logError.message);
     return res.json({ ok: true, audience, recipient_count: recipients.length, sent_count: sent, failed_count: failed, status, truncated: users.length >= 500 });
   } catch (error) {
-    console.error("Owner broadcast failed:", error.message);
+    console.error("Owner broadcast failed:", error && error.name ? error.name : "Error");
     return res.status(503).json({ error: "Не удалось выполнить рассылку" });
   }
 });
@@ -1741,7 +1741,7 @@ app.post("/api/owner/finance", async (req, res) => {
       ledger: rows, broadcasts: broadcasts.data || [], payments_integrated: false
     });
   } catch (error) {
-    console.error("Owner finance load failed:", error.message);
+    console.error("Owner finance load failed:", error && error.name ? error.name : "Error");
     return res.status(503).json({ error: "Не удалось загрузить финансовые показатели" });
   }
 });
