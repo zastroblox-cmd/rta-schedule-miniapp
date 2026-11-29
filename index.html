@@ -715,6 +715,49 @@
       body.owner-redesign .profile-card .profile-action {padding:6px 8px;font-size:9px;}
     }
 
+  
+    /* Week tab v3: a compact weekly dashboard instead of a plain list of dates. */
+    body.owner-redesign #weekOverview {display:grid;gap:17px;}
+    body.owner-redesign .week-dashboard {position:relative;overflow:hidden;padding:20px;border:1px solid rgba(115,165,255,.28);border-radius:25px;background:radial-gradient(ellipse at 100% 0,rgba(71,131,238,.23),transparent 46%),linear-gradient(145deg,#1d304b,#111923 78%);box-shadow:0 16px 38px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.07);}
+    body.owner-redesign .week-dashboard-top {display:flex;align-items:flex-start;justify-content:space-between;gap:14px;}
+    body.owner-redesign .week-eyebrow {font-size:9px;font-weight:900;letter-spacing:.18em;color:#8db9ff;}
+    body.owner-redesign .week-dashboard-top h2 {margin:7px 0 0;font-size:23px;letter-spacing:-.045em;line-height:1.15;color:#f2f7ff;}
+    body.owner-redesign .week-dashboard-mark {display:grid;place-items:center;flex:0 0 43px;height:43px;border:1px solid #8bb8ff35;border-radius:15px;background:#629aff18;color:#a8cbff;font-size:23px;}
+    body.owner-redesign .week-dashboard-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px;}
+    body.owner-redesign .week-stat {min-width:0;padding:12px 10px;border:1px solid rgba(161,185,224,.13);border-radius:15px;background:rgba(7,13,22,.29);}
+    body.owner-redesign .week-stat.primary {background:linear-gradient(145deg,rgba(65,125,230,.25),rgba(17,28,44,.5));border-color:#78aaff45;}
+    body.owner-redesign .week-stat span,.week-stat small {display:block;color:#a9bad1;font-size:10px;line-height:1.35;}
+    body.owner-redesign .week-stat strong {display:block;margin:7px 0 3px;color:#f4f8ff;font-size:27px;font-weight:900;letter-spacing:-.05em;line-height:1;}
+    body.owner-redesign .week-stat.primary strong {color:#a9ccff;}
+    body.owner-redesign .week-dashboard-footer {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:15px;padding-top:13px;border-top:1px solid #ffffff12;}
+    body.owner-redesign .week-dashboard-range {font-size:11px;font-weight:800;color:#e0eaff;}
+    body.owner-redesign .week-dashboard-parity {padding:5px 9px;border:1px solid #80afff30;border-radius:999px;background:#659dff12;color:#a9cbff;font-size:9px;font-weight:850;}
+    body.owner-redesign .week-agenda {display:grid;gap:9px;}
+    body.owner-redesign .week-agenda-heading {display:flex;justify-content:space-between;gap:8px;padding:0 3px 3px;color:#7890b0;font-size:8px;font-weight:900;letter-spacing:.14em;}
+    body.owner-redesign .week-day-card {grid-template-columns:47px minmax(0,1fr);align-items:center;gap:12px;padding:13px;border-radius:18px;border-color:#a6bad017;background:linear-gradient(125deg,rgba(25,34,48,.96),rgba(17,23,33,.98));}
+    body.owner-redesign .week-day-date {grid-row:1;align-self:stretch;justify-content:center;min-height:60px;border:1px solid #8db7ff1c;border-radius:13px;background:linear-gradient(160deg,#31517a66,#24344b30);color:#9fc4ff;}
+    body.owner-redesign .week-day-date strong {font-size:22px;font-weight:900;}
+    body.owner-redesign .week-day-main {display:block;}
+    body.owner-redesign .week-day-name {display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 5px;color:#edf3fd;font-size:13px;font-weight:850;}
+    body.owner-redesign .week-day-name i {padding:3px 6px;border-radius:5px;background:#4b88ef25;color:#9bc2ff;font-size:8px;font-style:normal;font-weight:900;letter-spacing:.06em;}
+    body.owner-redesign .week-day-summary {font-size:10px;line-height:1.45;color:#9eafc6;}
+    body.owner-redesign .week-day-count {grid-column:2;justify-self:start;margin-top:1px;padding:4px 7px;border-radius:7px;background:#ffffff08;color:#b8cce8;font-size:9px;}
+    body.owner-redesign .week-mini-timeline {display:flex;gap:4px;margin-top:10px;}
+    body.owner-redesign .week-mini-tick {display:block;flex:0 0 18px;height:4px;border-radius:99px;background:linear-gradient(90deg,#3979ed,#79baff);box-shadow:0 0 8px #3979ed26;}
+    body.owner-redesign .week-day-card.is-free .week-day-date {background:#ffffff04;border-color:#ffffff0b;color:#7f91a9;}
+    body.owner-redesign .week-rest-label {color:#7890a8;font-size:9px;}
+    body.owner-redesign .week-day-card.today {border-color:#659cff8a;background:linear-gradient(115deg,#20395b,#141e2d);box-shadow:inset 3px 0 #6fa7ff,0 8px 20px #00000014;}
+    body.owner-redesign .week-day-card.selected {border-color:#83b4ff9c;background:linear-gradient(115deg,#243f64,#172336);}
+    body.owner-redesign .week-day-card:active {transform:scale(.99);}
+    @media (max-width:380px) {
+      body.owner-redesign .week-dashboard {padding:16px;border-radius:21px;}
+      body.owner-redesign .week-dashboard-top h2 {font-size:21px;}
+      body.owner-redesign .week-stat {padding:10px 7px;}
+      body.owner-redesign .week-stat span,body.owner-redesign .week-stat small {font-size:9px;}
+      body.owner-redesign .week-stat strong {font-size:24px;}
+      body.owner-redesign .week-day-card {grid-template-columns:43px minmax(0,1fr);gap:10px;padding:11px;}
+    }
+
   </style>
   <!-- schedule-build: 2026-10-21-course3-integration-v1 -->
 </head>
@@ -1845,25 +1888,63 @@
       const container=document.getElementById("weekOverview");
       if(!container) return;
       container.innerHTML="";
+      const weekDays=[];
+      let totalLessons=0, busyDays=0;
       for(let i=0;i<7;i++) {
         const d=dateForDay(i);
         const previous=selectedDay;
         selectedDay=i;
         const lessons=lessonsForSelectedDate();
         selectedDay=previous;
-        const card=document.createElement("button");
-        const isToday=d.toDateString()===realNow.toDateString();
-        card.type="button";
-        card.className="week-day-card"+(isToday?" today":"")+(i===selectedDay?" selected":"");
-        const dateLabel=d.toLocaleDateString("ru-RU",{month:"short"});
-        const summary=lessons.length
-          ? lessons.slice(0,3).map(l=>l.start+" "+l.title).join(" · ")+(lessons.length>3?" · ещё "+(lessons.length-3):"")
-          : "Занятий не запланировано";
-        card.innerHTML='<span class="week-day-date"><span>'+daysShort[i]+'</span><strong>'+d.getDate()+'</strong><span>'+dateLabel+'</span></span><span class="week-day-main"><span class="week-day-name">'+daysFull[i]+(isToday?' · Сегодня':'')+'</span><span class="week-day-summary"></span></span><span class="week-day-count">'+(lessons.length?lessons.length+' '+(lessons.length===1?'пара':lessons.length<5?'пары':'пар'):'Свободно')+'</span>';
-        card.querySelector(".week-day-summary").textContent=summary;
-        card.onclick=()=>{const direction=i===selectedDay?0:(i>selectedDay?1:-1);showTab("schedule");animateScheduleChange(direction||1,()=>{selectedDay=i;render();});};
-        container.appendChild(card);
+        weekDays.push({d,lessons,i});
+        totalLessons+=lessons.length;
+        if(lessons.length) busyDays++;
       }
+      const freeDays=7-busyDays;
+      const summary=document.createElement("section");
+      summary.className="week-dashboard";
+      const range=document.getElementById("weekRange");
+      const parity=document.getElementById("weekParity");
+      summary.innerHTML='<div class="week-dashboard-top"><div><span class="week-eyebrow">ТВОЯ НЕДЕЛЯ</span><h2>План на 7 дней</h2><p></p></div><span class="week-dashboard-mark" aria-hidden="true">▦</span></div><div class="week-dashboard-stats"><div class="week-stat primary"><span>Всего пар</span><strong>'+totalLessons+'</strong><small>за неделю</small></div><div class="week-stat"><span>Учебных дней</span><strong>'+busyDays+'</strong><small>из 7 дней</small></div><div class="week-stat"><span>Свободных</span><strong>'+freeDays+'</strong><small>дней отдыха</small></div></div><div class="week-dashboard-footer"><span class="week-dashboard-range"></span><span class="week-dashboard-parity"></span></div>';
+      summary.querySelector(".week-dashboard-range").textContent=range?range.textContent:"Текущая неделя";
+      summary.querySelector(".week-dashboard-parity").textContent=parity?parity.textContent:"";
+      container.appendChild(summary);
+      const list=document.createElement("div");
+      list.className="week-agenda";
+      const heading=document.createElement("div");
+      heading.className="week-agenda-heading";
+      heading.innerHTML='<span>ПО ДНЯМ</span><span>НАЖМИ, ЧТОБЫ ОТКРЫТЬ</span>';
+      list.appendChild(heading);
+      for(const entry of weekDays) {
+        const {d,lessons,i}=entry;
+        const isToday=d.toDateString()===realNow.toDateString();
+        const card=document.createElement("button");
+        card.type="button";
+        card.className="week-day-card"+(isToday?" today":"")+(i===selectedDay?" selected":"")+(lessons.length?" has-lessons":" is-free");
+        const dateLabel=d.toLocaleDateString("ru-RU",{month:"short"});
+        const label=lessons.length===1?"пара":lessons.length<5?"пары":"пар";
+        card.innerHTML='<span class="week-day-date"><span>'+daysShort[i]+'</span><strong>'+d.getDate()+'</strong><span>'+dateLabel+'</span></span><span class="week-day-main"><span class="week-day-name">'+daysFull[i]+(isToday?' <i>СЕГОДНЯ</i>':'')+'</span><span class="week-day-summary"></span><span class="week-mini-timeline" aria-hidden="true"></span></span><span class="week-day-count">'+(lessons.length?lessons.length+' '+label:'Отдых')+'</span>';
+        const summaryText=lessons.length?lessons.slice(0,2).map(l=>l.title).join(" · ")+(lessons.length>2?" · +"+(lessons.length-2):""):"Никаких занятий — можно выдохнуть";
+        card.querySelector(".week-day-summary").textContent=summaryText;
+        const timeline=card.querySelector(".week-mini-timeline");
+        if(lessons.length) {
+          lessons.slice(0,6).forEach((lesson,index)=>{
+            const tick=document.createElement("span");
+            tick.className="week-mini-tick";
+            tick.title=lesson.start+" "+lesson.title;
+            tick.style.setProperty("--tick-index",String(index));
+            timeline.appendChild(tick);
+          });
+        } else {
+          const rest=document.createElement("span");
+          rest.className="week-rest-label";
+          rest.textContent="Свободный день";
+          timeline.appendChild(rest);
+        }
+        card.onclick=()=>{showTab("schedule");selectedDay=i;render();};
+        list.appendChild(card);
+      }
+      container.appendChild(list);
     }
     function render() { updateCalendarWeek(); renderDays(); renderLessons(); renderNext(); if(selectedTab==="week") renderWeekOverview(); }
     // Единая анимация для стрелок, выбора дня и кнопки «Сегодня».
