@@ -190,18 +190,20 @@ jobs:
           const weekB = await get('/api/schedule?group_id=13&date=2026-10-13');
           assert.equal(weekB.week_type, 'B', '12–18 Oct 2026 is week B');
 
-          // Regression: representative recurring edits must replace the global course-hour slot
-          // both in the student-facing schedule API and in the Mini App change overlay.
+          // Regression: a representative cancellation of the recurring course-hour slot
+          // on 2026-11-23 must suppress that slot without shifting OVP into its time.
           const law2504 = groups.data.find(g => g.group_code === 'Ю604/О-2504');
           assert.ok(law2504, 'law group Ю604/О-2504 must be present');
           const law2504Schedule = await get('/api/schedule?group_id=' + law2504.id + '&date=2026-11-23');
-          assert.ok(law2504Schedule.data.some(x => x.subject === 'Основы военной подготовки' && x.starts_at.startsWith('10:10')),
-            'representative recurring edit must be visible in the schedule');
           assert.ok(!law2504Schedule.data.some(x => x.subject === 'Курсовой час' && x.starts_at.startsWith('10:10')),
-            'global course hour must yield to the representative recurring edit');
+            'representative cancellation must suppress course hour on 2026-11-23');
+          assert.ok(law2504Schedule.data.some(x => x.subject === 'Основы военной подготовки' && x.starts_at.startsWith('12:20')),
+            'the recurring OVP lecture remains at its configured 12:20 slot');
           const law2504Changes = await get('/api/schedule-changes?group_code=' + encodeURIComponent('Ю604/О-2504') + '&date=2026-11-23');
-          assert.ok(law2504Changes.recurring_changes.some(x => x.subject === 'Основы военной подготовки'),
-            'representative recurring edit must be included in the Mini App overlay');
+          assert.ok(law2504Changes.excluded.some(x => x.starts_at.startsWith('10:10')),
+            'representative cancellation must be included in the schedule-change overlay');
+          assert.ok(!law2504Changes.recurring_changes.some(x => x.subject === 'Основы военной подготовки' && x.starts_at.startsWith('10:10')),
+            'the overlay must not invent an OVP change at the cancelled course-hour slot');
 
           // Regression: the fifth-course Monday schedule uses the distinct 16.11 PDF override,
           // not the obsolete recurring technical-controls row.
