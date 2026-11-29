@@ -259,7 +259,7 @@ test("owner feature route converts rejected Supabase queries to a generic 503", 
   resetState();
   state.rejectTableQuery = true;
   const response = await request("/api/owner/features", {
-    method: "POST", ip: "198.51.100.61", authorization: "Bearer " + ownerRepresentativeToken(), body: { action: "list" }
+    method: "POST", ip: "198.51.100.61", body: { initData: telegramInitData(), action: "list" }
   });
   const body = await response.text();
   assert.equal(response.status, 503);
