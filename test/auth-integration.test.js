@@ -20,6 +20,7 @@ const state = {
   mutationResult: { data: { ok: true }, error: null },
   rejectMutation: false,
   rejectOwnerStats: false,
+  rejectRepresentativeHistory: false,
   tableResults: {},
   rejectTableQuery: false,
   rpcCalls: []
@@ -56,6 +57,10 @@ const fakeSupabase = {
       if (state.rejectOwnerStats) throw new Error("MOCK_OWNER_STATS_TIMEOUT_SECRET");
       return { data: { total_users: 7 }, error: null };
     }
+    if (name === "representative_get_history") {
+      if (state.rejectRepresentativeHistory) throw new Error("MOCK_HISTORY_TIMEOUT_SECRET");
+      return { data: [], error: null };
+    }
     if (state.rejectMutation) throw new Error("MOCK_MUTATION_TIMEOUT_SECRET");
     return state.mutationResult;
   }
@@ -91,6 +96,7 @@ function resetState() {
   state.mutationResult = { data: { ok: true }, error: null };
   state.rejectMutation = false;
   state.rejectOwnerStats = false;
+  state.rejectRepresentativeHistory = false;
   state.tableResults = {};
   state.rejectTableQuery = false;
   state.rpcCalls = [];
@@ -265,4 +271,29 @@ test("owner feature route converts rejected Supabase queries to a generic 503", 
   assert.equal(response.status, 503);
   assert.match(body, /Service temporarily unavailable/);
   assert.doesNotMatch(body, /MOCK_TABLE_QUERY_TIMEOUT_SECRET|stack|node_modules/);
+});
+
+
+test("representative schedule returns a generic 503 when schedule queries reject", async () => {
+  resetState();
+  state.rejectTableQuery = true;
+  const response = await request("/api/representative/schedule?group_id=2503&date=2026-11-30", {
+    ip: "198.51.100.62", authorization: "Bearer " + representativeToken(2503)
+  });
+  const body = await response.text();
+  assert.equal(response.status, 503);
+  assert.match(body, /Не удалось загрузить пары/);
+  assert.doesNotMatch(body, /MOCK_TABLE_QUERY_TIMEOUT_SECRET|stack|node_modules/);
+});
+
+test("representative history returns a generic 503 when history RPC rejects", async () => {
+  resetState();
+  state.rejectRepresentativeHistory = true;
+  const response = await request("/api/representative/history?group_id=2503", {
+    ip: "198.51.100.63", authorization: "Bearer " + representativeToken(2503)
+  });
+  const body = await response.text();
+  assert.equal(response.status, 503);
+  assert.match(body, /Не удалось загрузить историю/);
+  assert.doesNotMatch(body, /MOCK_HISTORY_TIMEOUT_SECRET|stack|node_modules/);
 });
