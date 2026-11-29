@@ -516,6 +516,150 @@
       outline-offset: 3px;
     }
 
+
+    /* Owner-only premium UI. The class is added only after the owner verifier accepts Telegram initData. */
+    body.owner-redesign {
+      --owner-blue:#6da4ff;
+      --owner-blue-soft:rgba(79,140,255,.18);
+      --owner-border:rgba(111,160,245,.24);
+      background:
+        radial-gradient(ellipse at 8% 12%,rgba(54,111,225,.10),transparent 35%),
+        radial-gradient(ellipse at 92% 38%,rgba(40,91,180,.08),transparent 34%),
+        var(--bg);
+    }
+    body.owner-redesign .welcome h2 {
+      background:linear-gradient(100deg,#f7faff 8%,#b9d4ff 58%,#7eafff);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    body.owner-redesign .owner-label {
+      border-color:rgba(246,211,113,.65);
+      box-shadow:0 6px 24px rgba(220,174,54,.22),inset 0 1px rgba(255,255,255,.45);
+    }
+    body.owner-redesign .group-card {
+      border-color:var(--owner-border);
+      box-shadow:0 12px 30px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.04);
+    }
+    body.owner-redesign #weekRange {font-size:14px!important;letter-spacing:-.02em;}
+    body.owner-redesign .week-parity {
+      width:max-content;max-width:100%;margin:5px auto 0;padding:4px 9px;
+      border:1px solid var(--owner-border);border-radius:999px;
+      color:#bcd4ff;background:rgba(79,140,255,.09);
+    }
+    body.owner-redesign #prevWeek,
+    body.owner-redesign #nextWeek,
+    body.owner-redesign #todayWeek {
+      min-height:42px;border-color:var(--owner-border)!important;
+      background:linear-gradient(145deg,rgba(34,49,73,.96),rgba(21,27,39,.96))!important;
+      box-shadow:inset 0 1px rgba(255,255,255,.05);
+      transition:transform .18s,border-color .18s,background .18s;
+    }
+    body.owner-redesign #todayWeek {background:linear-gradient(135deg,#3679ef,#245ac0)!important;border-color:#6298ff!important;}
+    body.owner-redesign .days {gap:5px;margin-bottom:19px;}
+    body.owner-redesign .day {position:relative;padding:9px 0 10px;border-color:transparent;transition:background .18s,border-color .18s,transform .18s;}
+    body.owner-redesign .day.active {background:linear-gradient(155deg,#243d61,#182a43);border-color:#4f8cff80;box-shadow:0 7px 18px rgba(0,0,0,.14),inset 0 1px rgba(255,255,255,.07);}
+    body.owner-redesign .day.active .num {box-shadow:0 4px 15px rgba(79,140,255,.45);}
+    body.owner-redesign .day.has-class .num::after {width:5px;height:5px;top:-2px;box-shadow:0 0 7px rgba(79,209,161,.45);}
+    body.owner-redesign .next-card {
+      display:grid;grid-template-columns:43px minmax(0,1fr) auto;align-items:center;
+      gap:12px;padding:17px 16px 14px;position:relative;overflow:hidden;
+      border-color:rgba(91,148,244,.30);
+      background:linear-gradient(120deg,rgba(31,53,84,.98),rgba(19,27,41,.98) 72%);
+      box-shadow:0 12px 28px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.07);
+    }
+    body.owner-redesign .next-card:before {content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(#83b5ff,#3979ed);opacity:.95;}
+    body.owner-redesign .next-icon {width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,rgba(93,151,255,.25),rgba(49,92,159,.14));border-color:rgba(135,180,255,.28);color:#c3dbff;}
+    body.owner-redesign .next-copy .label {color:#9fc4ff;letter-spacing:.1em;}
+    body.owner-redesign .next-copy strong {font-size:15px;line-height:1.35;letter-spacing:-.015em;}
+    body.owner-redesign .next-copy small {display:block;line-height:1.5;}
+    body.owner-redesign .countdown {max-width:82px;white-space:normal;text-align:right;line-height:1.35;color:#c7dcff;font-size:11px;font-weight:700;}
+    .owner-next-progress {grid-column:1/-1;height:4px;margin-top:1px;overflow:hidden;border-radius:999px;background:rgba(185,207,242,.12);}
+    .owner-next-progress span {display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#4f8cff,#7fc7ff);box-shadow:0 0 10px rgba(79,140,255,.42);transition:width .35s ease;}
+    body.owner-redesign .lesson-list {gap:11px;}
+    body.owner-redesign .lesson {
+      position:relative;padding:16px 14px;border-color:rgba(255,255,255,.075);
+      background:linear-gradient(125deg,rgba(25,34,49,.98),rgba(19,25,36,.98));
+      box-shadow:0 5px 16px rgba(0,0,0,.08),inset 0 1px rgba(255,255,255,.025);
+      transition:transform .18s,border-color .18s,background .18s;
+    }
+    body.owner-redesign .lesson.owner-current {
+      border-color:rgba(79,209,161,.48);
+      background:linear-gradient(120deg,rgba(24,56,57,.76),rgba(20,30,40,.98) 68%);
+      box-shadow:0 8px 24px rgba(0,0,0,.12),inset 0 0 0 1px rgba(79,209,161,.06);
+    }
+    body.owner-redesign .lesson.owner-current .stripe {box-shadow:0 0 12px rgba(79,209,161,.32);}
+    body.owner-redesign .lesson.owner-next {border-color:rgba(79,140,255,.28);}
+    body.owner-redesign .time {font-size:13px;letter-spacing:-.02em;}
+    body.owner-redesign .lesson-title {font-size:14px;line-height:1.4;}
+    body.owner-redesign .lesson-meta {gap:6px;}
+    body.owner-redesign .lesson-meta .tag {padding:6px 8px;border-radius:9px;}
+    body.owner-redesign .week-overview {gap:11px;}
+    body.owner-redesign .week-day-card {
+      padding:14px;border-color:rgba(255,255,255,.08);
+      background:linear-gradient(120deg,rgba(27,41,62,.94),rgba(19,26,38,.98));
+      box-shadow:inset 0 1px rgba(255,255,255,.035);
+      transition:transform .18s,border-color .18s,background .18s;
+    }
+    body.owner-redesign .week-day-card.today {border-color:rgba(79,140,255,.60);box-shadow:inset 0 0 0 1px rgba(79,140,255,.13),0 6px 20px rgba(0,0,0,.10);}
+    body.owner-redesign .week-day-card.selected {background:linear-gradient(120deg,#223d64,#172336);border-color:#4f8cff80;}
+    body.owner-redesign .week-day-date {min-height:75px;justify-content:center;border:1px solid rgba(115,166,255,.13);background:linear-gradient(145deg,rgba(79,140,255,.16),rgba(79,140,255,.055));}
+    body.owner-redesign .week-day-summary {line-height:1.55;}
+    body.owner-redesign .profile-card {
+      border-color:var(--owner-border);
+      background:linear-gradient(145deg,rgba(25,35,51,.98),rgba(19,25,36,.98));
+      box-shadow:0 12px 28px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.035);
+    }
+    body.owner-redesign .profile-title {letter-spacing:-.035em;font-size:23px;}
+    body.owner-redesign .profile-row {padding:14px 0;border-color:rgba(255,255,255,.065);}
+    body.owner-redesign .profile-row strong {font-size:13px;letter-spacing:.005em;}
+    body.owner-redesign .profile-action {
+      border-color:rgba(111,160,245,.28);
+      background:linear-gradient(145deg,rgba(49,82,130,.32),rgba(255,255,255,.025));
+      color:#d5e5ff;font-weight:700;min-height:38px;
+    }
+    body.owner-redesign .profile-feature-row {padding:15px 0;border-color:rgba(255,255,255,.065);}
+    body.owner-redesign .profile-feature-icon {flex-basis:44px;width:44px;height:44px;border:1px solid rgba(255,255,255,.07);box-shadow:inset 0 1px rgba(255,255,255,.10);}
+    body.owner-redesign .profile-feature-icon svg {width:23px;height:23px;}
+    body.owner-redesign .profile-feature-copy strong {font-size:14px;}
+    body.owner-redesign .profile-feature-link {color:#9dbfff;font-size:28px;}
+    .owner-profile-banner {
+      display:flex;align-items:center;gap:13px;margin:0 0 13px;padding:15px;
+      border:1px solid rgba(235,197,91,.38);border-radius:18px;
+      background:linear-gradient(120deg,rgba(81,63,26,.42),rgba(28,32,42,.96) 74%);
+      box-shadow:0 10px 24px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.07);
+    }
+    .owner-profile-crown {display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#f5d77b,#b98727);color:#241b09;font-size:24px;box-shadow:0 5px 16px rgba(220,174,54,.18);}
+    .owner-profile-banner strong {display:block;margin-bottom:4px;color:#ffe7a0;font-size:14px;}
+    .owner-profile-banner small {display:block;color:#c7c3b4;font-size:11px;line-height:1.45;}
+    body.owner-redesign .empty {
+      border-color:rgba(111,160,245,.20);
+      background:radial-gradient(ellipse at 50% 0,rgba(79,140,255,.12),transparent 70%),linear-gradient(145deg,rgba(28,43,65,.92),rgba(18,24,35,.98));
+    }
+    body.owner-redesign .empty .emoji {border-color:rgba(111,160,245,.24);background:linear-gradient(145deg,rgba(79,140,255,.18),rgba(79,140,255,.055));}
+    body.owner-redesign .empty strong {font-size:16px;}
+    body.owner-redesign .empty span {font-size:12px;line-height:1.65;}
+    body.owner-redesign #profilePanel.owner-profile-loading #reminderStatus,
+    body.owner-redesign #profilePanel.owner-profile-loading #scheduleChangeNotificationStatus {
+      color:transparent!important;border-radius:5px;
+      background:linear-gradient(90deg,rgba(132,157,195,.10) 25%,rgba(165,193,236,.28) 50%,rgba(132,157,195,.10) 75%);
+      background-size:200% 100%;animation:ownerProfileShimmer 1.2s ease-in-out infinite;
+    }
+    @keyframes ownerProfileShimmer {to{background-position:-200% 0;}}
+    @media (hover:hover) {
+      body.owner-redesign .day:not(.active):hover,
+      body.owner-redesign .week-day-card:hover,
+      body.owner-redesign .profile-action:hover {border-color:rgba(111,160,245,.42);}
+      body.owner-redesign .week-day-card:hover {transform:translateY(-1px);}
+    }
+    @media (max-width:380px) {
+      body.owner-redesign .next-card {grid-template-columns:38px minmax(0,1fr) auto;gap:9px;padding:14px 12px 12px;}
+      body.owner-redesign .next-icon {width:38px;height:38px;flex-basis:38px;}
+      body.owner-redesign .countdown {max-width:68px;font-size:10px;}
+      body.owner-redesign .week-day-card {grid-template-columns:42px minmax(0,1fr) auto;gap:9px;padding:11px;}
+    }
+    @media (prefers-reduced-motion:reduce) {
+      body.owner-redesign *, .owner-next-progress span {transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+    }
+
   </style>
   <!-- schedule-build: 2026-10-21-course3-integration-v1 -->
 </head>
@@ -1528,7 +1672,7 @@
       const currentLesson= isToday ? lessons.find(l=>{const [h,m]=l.start.split(":").map(Number),[eh,em]=l.end.split(":").map(Number);return currentMinutes>=h*60+m && currentMinutes<eh*60+em;}) : null;
       const nextLesson= isToday ? lessons.find(l=>{const [h,m]=l.start.split(":").map(Number);return h*60+m>currentMinutes;}) : null;
       lessons.forEach((l,index) => {
-        const card = document.createElement("article"); card.className="lesson";
+        const card = document.createElement("article"); card.className="lesson"+(document.body.classList.contains("owner-redesign")&&currentLesson===l?" owner-current":"")+(document.body.classList.contains("owner-redesign")&&nextLesson===l?" owner-next":"");
         const badge=currentLesson===l?'<span class="status-badge">Сейчас</span>':(nextLesson===l?'<span class="status-badge next">Далее</span>':'');
         card.innerHTML = `<div class="time">${l.start}<small>до ${l.end}</small></div><div class="stripe ${l.color}"></div><div class="lesson-main">${badge}<div class="lesson-head"><div class="lesson-title">${l.title}</div></div><div class="lesson-meta"><span class="tag">▣ Ауд. ${l.room}</span><span class="tag">${l.type}</span>${l.teacher ? `<span class="tag">♙ ${l.teacher}</span>` : ``}</div></div>`;
         const reportRow = document.createElement("div");
@@ -1604,15 +1748,43 @@
       const isToday = selectedDate.toDateString() === realNow.toDateString();
       const currentMins = realNow.getHours()*60 + realNow.getMinutes();
       const lessons = lessonsForSelectedDate();
-      const next = isToday
+      const ownerMode = document.body.classList.contains("owner-redesign");
+      const activeLesson = ownerMode && isToday ? lessons.find(l => {
+        const [sh,sm]=String(l.start||"").split(":").map(Number);
+        const [eh,em]=String(l.end||"").split(":").map(Number);
+        return currentMins >= sh*60+sm && currentMins < eh*60+em;
+      }) : null;
+      const next = activeLesson || (isToday
         ? lessons.find(l => {
             const [h,m] = l.start.split(":").map(Number);
             return h*60+m >= currentMins;
           })
-        : lessons[0];
-      document.getElementById("nextTitle").textContent = next ? next.title : "Пары не запланированы";
-      document.getElementById("nextMeta").textContent = next ? `${next.start} · ауд. ${next.room}` : "Можно немного выдохнуть";
-      document.getElementById("nextStatus").textContent = next ? (isToday ? "Сегодня" : "В этот день") : "Свободно";
+        : lessons[0]);
+      const title=document.getElementById("nextTitle");
+      const meta=document.getElementById("nextMeta");
+      const status=document.getElementById("nextStatus");
+      const label=document.querySelector("#nextCard .next-copy .label");
+      title.textContent = next ? next.title : (ownerMode && isToday ? "На сегодня пары закончились" : "Пары не запланированы");
+      meta.textContent = next ? [next.start + "–" + (next.end||""), "ауд. " + (next.room||"не указана"), next.teacher||""].filter(Boolean).join(" · ") : "Можно немного выдохнуть";
+      if(ownerMode) {
+        if(label) label.textContent=activeLesson ? "Сейчас идёт" : "Следующая пара";
+        if(activeLesson) {
+          const [sh,sm]=activeLesson.start.split(":").map(Number),[eh,em]=activeLesson.end.split(":").map(Number);
+          const duration=Math.max(1,eh*60+em-(sh*60+sm));
+          const progress=Math.max(0,Math.min(100,((currentMins-(sh*60+sm))/duration)*100));
+          status.textContent=Math.max(0,eh*60+em-currentMins)+" мин осталось";
+          let bar=document.querySelector("#nextCard .owner-next-progress");
+          if(!bar){bar=document.createElement("div");bar.className="owner-next-progress";bar.innerHTML="<span></span>";document.getElementById("nextCard").appendChild(bar);}
+          bar.hidden=false;bar.querySelector("span").style.width=progress+"%";
+        } else {
+          status.textContent = next ? (isToday ? (function(){const [h,m]=next.start.split(":").map(Number);const delta=h*60+m-currentMins;return delta>0?"Через "+delta+" мин":"Сегодня";})() : "В этот день") : "Свободно";
+          const bar=document.querySelector("#nextCard .owner-next-progress");if(bar){bar.hidden=true;bar.querySelector("span").style.width="0%";}
+        }
+      } else {
+        if(label) label.textContent="Ближайшая пара";
+        status.textContent = next ? (isToday ? "Сегодня" : "В этот день") : "Свободно";
+        const bar=document.querySelector("#nextCard .owner-next-progress");if(bar)bar.remove();
+      }
     }
     function renderWeekOverview() {
       const container=document.getElementById("weekOverview");
@@ -1835,8 +2007,14 @@
       const ownerLabel=document.getElementById("ownerLabel");
       if(ownerLabel) ownerLabel.classList.toggle("visible",tab==="schedule" && ownerAuthorized);
       if(week) renderWeekOverview();
-      if(profile) void loadReminderStatus();
-      if(profile) void loadScheduleChangeNotificationStatus();
+      if(profile && document.body.classList.contains("owner-redesign")) {
+        const panel=document.getElementById("profilePanel");
+        if(panel)panel.classList.add("owner-profile-loading");
+        Promise.allSettled([loadReminderStatus(),loadScheduleChangeNotificationStatus()]).finally(()=>{if(panel)panel.classList.remove("owner-profile-loading");});
+      } else {
+        if(profile) void loadReminderStatus();
+        if(profile) void loadScheduleChangeNotificationStatus();
+      }
     }
     document.getElementById("profileBtn").onclick = () => showTab("profile");
     document.getElementById("profileChangeFaculty").onclick = () => openGroupModal("faculty");
@@ -1890,11 +2068,20 @@
       }
       function enableOwnerEntrance(){
         ownerAuthorized = true;
+        document.body.classList.add("owner-redesign");
+        const profile=document.getElementById("profilePanel");
+        if(profile&&!document.getElementById("ownerProfileBanner")){
+          const banner=document.createElement("div");
+          banner.id="ownerProfileBanner";banner.className="owner-profile-banner";
+          banner.innerHTML='<span class="owner-profile-crown" aria-hidden="true">♛</span><span><strong>Владелец приложения</strong><small>Ваш личный интерфейс · доступ подтверждён сервером</small></span>';
+          profile.insertBefore(banner,profile.firstElementChild);
+        }
         const ownerLabel=document.getElementById("ownerLabel");if(ownerLabel)ownerLabel.classList.toggle("visible",selectedTab==="schedule");
         entry.classList.add("visible");
         const subtitle=ownerQuery(".owner-sub");if(subtitle)subtitle.textContent="Личная панель создателя · доступ подтверждён сервером";
         const warning=ownerQuery(".owner-warning");if(warning)warning.textContent="Доступ владельца подтверждён серверной проверкой Telegram ID. Локальные темы и эффекты действуют только на этом устройстве.";
         applyPrefs();
+        try { renderNext(); renderLessons(); if(selectedTab==="week")renderWeekOverview(); } catch(error) {}
       }
       async function verifyOwner(){
         const webApp=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;
