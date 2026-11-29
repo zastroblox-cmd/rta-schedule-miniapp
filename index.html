@@ -660,6 +660,104 @@
       body.owner-redesign *, .owner-next-progress span {transition:none!important;animation:none!important;scroll-behavior:auto!important;}
     }
 
+  
+    
+    /* Deeper owner redesign v2: materially change the week, lesson cards and profile. */
+    body.owner-redesign .week-header,
+    body.owner-redesign .week-controls { gap:10px; }
+    body.owner-redesign #weekRange {font-size:16px!important;font-weight:850;line-height:1.35;}
+    body.owner-redesign .week-parity {margin:8px auto 0;padding:6px 12px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(120deg,rgba(56,112,210,.22),rgba(55,83,133,.10));}
+    body.owner-redesign .days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:18px 0 20px;}
+    body.owner-redesign .day {min-height:77px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 2px;border:1px solid rgba(145,164,193,.12);border-radius:17px;background:linear-gradient(160deg,rgba(28,36,49,.92),rgba(18,24,34,.88));}
+    body.owner-redesign .day .name {font-size:10px;font-weight:800;letter-spacing:.04em;color:#9eacc1;}
+    body.owner-redesign .day .num {width:31px;height:31px;display:grid;place-items:center;border-radius:11px;font-size:13px;font-weight:850;background:rgba(255,255,255,.045);}
+    body.owner-redesign .day.active {transform:translateY(-2px);background:linear-gradient(155deg,#2c4e7e,#1b2e4a);border-color:#6da4ff88;box-shadow:0 10px 24px rgba(27,91,190,.18),inset 0 1px rgba(255,255,255,.12);}
+    body.owner-redesign .day.active .name {color:#d7e6ff;}
+    body.owner-redesign .day.active .num {background:linear-gradient(145deg,#79adff,#3978ed);color:white;box-shadow:0 5px 15px #3978ed55;}
+    body.owner-redesign .day.has-class:after {content:"";width:5px;height:5px;border-radius:50%;background:#56d8ad;box-shadow:0 0 9px #56d8ad77;}
+    body.owner-redesign .lesson-list {gap:13px;}
+    body.owner-redesign .lesson {position:relative;display:grid;grid-template-columns:57px 3px minmax(0,1fr);gap:0;overflow:hidden;padding:0;border:1px solid rgba(143,165,199,.16);border-radius:20px;background:linear-gradient(145deg,rgba(28,36,49,.98),rgba(17,23,33,.98));box-shadow:0 10px 26px rgba(0,0,0,.14),inset 0 1px rgba(255,255,255,.035);transition:transform .18s,border-color .18s;}
+    body.owner-redesign .lesson:active {transform:scale(.99);}
+    body.owner-redesign .lesson .time {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:13px 4px;background:rgba(255,255,255,.025);font-size:13px;font-weight:850;letter-spacing:-.03em;}
+    body.owner-redesign .lesson .time small {font-size:10px;font-weight:650;color:#8795aa;letter-spacing:0;}
+    body.owner-redesign .lesson .stripe {width:3px;min-height:100%;border-radius:0;}
+    body.owner-redesign .lesson .lesson-main {min-width:0;padding:15px 14px 14px;}
+    body.owner-redesign .lesson .lesson-title {font-size:14px;line-height:1.4;font-weight:850;letter-spacing:-.015em;color:#f1f5fb;}
+    body.owner-redesign .lesson .lesson-meta {display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;}
+    body.owner-redesign .lesson .tag {padding:5px 8px;border:1px solid rgba(154,177,211,.13);border-radius:9px;background:rgba(141,166,205,.07);font-size:10px;line-height:1.2;color:#b8c5d8;}
+    body.owner-redesign .lesson.current,
+    body.owner-redesign .lesson.active {border-color:rgba(91,151,255,.62);background:linear-gradient(135deg,rgba(36,65,104,.98),rgba(20,30,46,.98));box-shadow:0 12px 30px rgba(24,89,190,.16),inset 0 0 0 1px rgba(109,164,255,.09);}
+    body.owner-redesign .lesson.current .time,
+    body.owner-redesign .lesson.active .time {background:rgba(76,132,221,.12);color:#cfe1ff;}
+    body.owner-redesign .lesson .badge {border-radius:999px;font-weight:850;letter-spacing:.03em;}
+    body.owner-redesign .profile-panel {padding-bottom:18px;}
+    body.owner-redesign .profile-card {position:relative;overflow:hidden;padding:0;margin:12px 0 16px;border:1px solid rgba(112,159,240,.25);border-radius:23px;background:linear-gradient(145deg,rgba(31,47,70,.97),rgba(17,23,34,.98));box-shadow:0 16px 36px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.06);}
+    body.owner-redesign .profile-card:before {content:"";display:block;height:4px;background:linear-gradient(90deg,#3978ed,#8ac5ff 55%,#7c83ff);}
+    body.owner-redesign .profile-card .profile-title {margin:0;padding:20px 18px 5px;font-size:23px;font-weight:900;letter-spacing:-.04em;background:linear-gradient(95deg,#fff,#bdd8ff);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    body.owner-redesign .profile-card > .profile-muted {margin:0;padding:0 18px 17px;color:#a8b8ce;font-size:12px;line-height:1.5;}
+    body.owner-redesign .profile-card .profile-row {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;border-top:1px solid rgba(156,180,215,.12);background:rgba(255,255,255,.012);}
+    body.owner-redesign .profile-card .profile-row > div {min-width:0;}
+    body.owner-redesign .profile-card .profile-row strong {display:block;font-size:12px;line-height:1.4;font-weight:800;color:#eaf1fb;}
+    body.owner-redesign .profile-card .profile-row small {display:block;margin-top:5px;font-size:11px;line-height:1.45;color:#9eafc6;overflow-wrap:anywhere;}
+    body.owner-redesign .profile-card .profile-action {flex:0 0 auto;min-height:34px;padding:7px 10px;border:1px solid rgba(104,158,255,.28);border-radius:11px;background:linear-gradient(135deg,rgba(55,112,215,.25),rgba(39,70,120,.18));color:#c7ddff;font-size:10px;font-weight:850;}
+    body.owner-redesign .profile-card .profile-row:has(#profileGroupName) {background:linear-gradient(100deg,rgba(56,113,216,.13),transparent);}
+    body.owner-redesign .profile-card .profile-row:has(#profileGroupName) small {font-size:13px;font-weight:850;color:#c5dcff;}
+    body.owner-redesign .profile-section-label {margin:22px 4px 8px;color:#8da8d0;font-size:10px;letter-spacing:.16em;}
+    body.owner-redesign .owner-profile-card {margin:14px 0;padding:16px;border-radius:19px;border-color:rgba(237,201,112,.35);background:linear-gradient(120deg,rgba(105,79,31,.18),rgba(29,35,46,.82));}
+    body.owner-redesign .owner-profile-card.visible {box-shadow:0 10px 26px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.04);}
+    body.owner-redesign .profile-panel .profile-row {transition:background .18s;}
+    body.owner-redesign .profile-panel .profile-row:active {background:rgba(87,139,226,.10);}
+    @media (max-width:380px) {
+      body.owner-redesign .day {min-height:70px;border-radius:14px;}
+      body.owner-redesign .lesson {grid-template-columns:49px 3px minmax(0,1fr);}
+      body.owner-redesign .lesson .lesson-main {padding:13px 10px;}
+      body.owner-redesign .profile-card .profile-row {padding:13px 12px;gap:8px;}
+      body.owner-redesign .profile-card .profile-action {padding:6px 8px;font-size:9px;}
+    }
+
+  
+    /* Week tab v3: a compact weekly dashboard instead of a plain list of dates. */
+    body.owner-redesign #weekOverview {display:grid;gap:17px;}
+    body.owner-redesign .week-dashboard {position:relative;overflow:hidden;padding:20px;border:1px solid rgba(115,165,255,.28);border-radius:25px;background:radial-gradient(ellipse at 100% 0,rgba(71,131,238,.23),transparent 46%),linear-gradient(145deg,#1d304b,#111923 78%);box-shadow:0 16px 38px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.07);}
+    body.owner-redesign .week-dashboard-top {display:flex;align-items:flex-start;justify-content:space-between;gap:14px;}
+    body.owner-redesign .week-eyebrow {font-size:9px;font-weight:900;letter-spacing:.18em;color:#8db9ff;}
+    body.owner-redesign .week-dashboard-top h2 {margin:7px 0 0;font-size:23px;letter-spacing:-.045em;line-height:1.15;color:#f2f7ff;}
+    body.owner-redesign .week-dashboard-mark {display:grid;place-items:center;flex:0 0 43px;height:43px;border:1px solid #8bb8ff35;border-radius:15px;background:#629aff18;color:#a8cbff;font-size:23px;}
+    body.owner-redesign .week-dashboard-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px;}
+    body.owner-redesign .week-stat {min-width:0;padding:12px 10px;border:1px solid rgba(161,185,224,.13);border-radius:15px;background:rgba(7,13,22,.29);}
+    body.owner-redesign .week-stat.primary {background:linear-gradient(145deg,rgba(65,125,230,.25),rgba(17,28,44,.5));border-color:#78aaff45;}
+    body.owner-redesign .week-stat span,.week-stat small {display:block;color:#a9bad1;font-size:10px;line-height:1.35;}
+    body.owner-redesign .week-stat strong {display:block;margin:7px 0 3px;color:#f4f8ff;font-size:27px;font-weight:900;letter-spacing:-.05em;line-height:1;}
+    body.owner-redesign .week-stat.primary strong {color:#a9ccff;}
+    body.owner-redesign .week-dashboard-footer {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:15px;padding-top:13px;border-top:1px solid #ffffff12;}
+    body.owner-redesign .week-dashboard-range {font-size:11px;font-weight:800;color:#e0eaff;}
+    body.owner-redesign .week-dashboard-parity {padding:5px 9px;border:1px solid #80afff30;border-radius:999px;background:#659dff12;color:#a9cbff;font-size:9px;font-weight:850;}
+    body.owner-redesign .week-agenda {display:grid;gap:9px;}
+    body.owner-redesign .week-agenda-heading {display:flex;justify-content:space-between;gap:8px;padding:0 3px 3px;color:#7890b0;font-size:8px;font-weight:900;letter-spacing:.14em;}
+    body.owner-redesign .week-day-card {grid-template-columns:47px minmax(0,1fr);align-items:center;gap:12px;padding:13px;border-radius:18px;border-color:#a6bad017;background:linear-gradient(125deg,rgba(25,34,48,.96),rgba(17,23,33,.98));}
+    body.owner-redesign .week-day-date {grid-row:1;align-self:stretch;justify-content:center;min-height:60px;border:1px solid #8db7ff1c;border-radius:13px;background:linear-gradient(160deg,#31517a66,#24344b30);color:#9fc4ff;}
+    body.owner-redesign .week-day-date strong {font-size:22px;font-weight:900;}
+    body.owner-redesign .week-day-main {display:block;}
+    body.owner-redesign .week-day-name {display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 5px;color:#edf3fd;font-size:13px;font-weight:850;}
+    body.owner-redesign .week-day-name i {padding:3px 6px;border-radius:5px;background:#4b88ef25;color:#9bc2ff;font-size:8px;font-style:normal;font-weight:900;letter-spacing:.06em;}
+    body.owner-redesign .week-day-summary {font-size:10px;line-height:1.45;color:#9eafc6;}
+    body.owner-redesign .week-day-count {grid-column:2;justify-self:start;margin-top:1px;padding:4px 7px;border-radius:7px;background:#ffffff08;color:#b8cce8;font-size:9px;}
+    body.owner-redesign .week-mini-timeline {display:flex;gap:4px;margin-top:10px;}
+    body.owner-redesign .week-mini-tick {display:block;flex:0 0 18px;height:4px;border-radius:99px;background:linear-gradient(90deg,#3979ed,#79baff);box-shadow:0 0 8px #3979ed26;}
+    body.owner-redesign .week-day-card.is-free .week-day-date {background:#ffffff04;border-color:#ffffff0b;color:#7f91a9;}
+    body.owner-redesign .week-rest-label {color:#7890a8;font-size:9px;}
+    body.owner-redesign .week-day-card.today {border-color:#659cff8a;background:linear-gradient(115deg,#20395b,#141e2d);box-shadow:inset 3px 0 #6fa7ff,0 8px 20px #00000014;}
+    body.owner-redesign .week-day-card.selected {border-color:#83b4ff9c;background:linear-gradient(115deg,#243f64,#172336);}
+    body.owner-redesign .week-day-card:active {transform:scale(.99);}
+    @media (max-width:380px) {
+      body.owner-redesign .week-dashboard {padding:16px;border-radius:21px;}
+      body.owner-redesign .week-dashboard-top h2 {font-size:21px;}
+      body.owner-redesign .week-stat {padding:10px 7px;}
+      body.owner-redesign .week-stat span,body.owner-redesign .week-stat small {font-size:9px;}
+      body.owner-redesign .week-stat strong {font-size:24px;}
+      body.owner-redesign .week-day-card {grid-template-columns:43px minmax(0,1fr);gap:10px;padding:11px;}
+    }
+
   </style>
   <!-- schedule-build: 2026-10-21-course3-integration-v1 -->
 </head>
@@ -1790,25 +1888,63 @@
       const container=document.getElementById("weekOverview");
       if(!container) return;
       container.innerHTML="";
+      const weekDays=[];
+      let totalLessons=0, busyDays=0;
       for(let i=0;i<7;i++) {
         const d=dateForDay(i);
         const previous=selectedDay;
         selectedDay=i;
         const lessons=lessonsForSelectedDate();
         selectedDay=previous;
-        const card=document.createElement("button");
-        const isToday=d.toDateString()===realNow.toDateString();
-        card.type="button";
-        card.className="week-day-card"+(isToday?" today":"")+(i===selectedDay?" selected":"");
-        const dateLabel=d.toLocaleDateString("ru-RU",{month:"short"});
-        const summary=lessons.length
-          ? lessons.slice(0,3).map(l=>l.start+" "+l.title).join(" · ")+(lessons.length>3?" · ещё "+(lessons.length-3):"")
-          : "Занятий не запланировано";
-        card.innerHTML='<span class="week-day-date"><span>'+daysShort[i]+'</span><strong>'+d.getDate()+'</strong><span>'+dateLabel+'</span></span><span class="week-day-main"><span class="week-day-name">'+daysFull[i]+(isToday?' · Сегодня':'')+'</span><span class="week-day-summary"></span></span><span class="week-day-count">'+(lessons.length?lessons.length+' '+(lessons.length===1?'пара':lessons.length<5?'пары':'пар'):'Свободно')+'</span>';
-        card.querySelector(".week-day-summary").textContent=summary;
-        card.onclick=()=>{const direction=i===selectedDay?0:(i>selectedDay?1:-1);showTab("schedule");animateScheduleChange(direction||1,()=>{selectedDay=i;render();});};
-        container.appendChild(card);
+        weekDays.push({d,lessons,i});
+        totalLessons+=lessons.length;
+        if(lessons.length) busyDays++;
       }
+      const freeDays=7-busyDays;
+      const summary=document.createElement("section");
+      summary.className="week-dashboard";
+      const range=document.getElementById("weekRange");
+      const parity=document.getElementById("weekParity");
+      summary.innerHTML='<div class="week-dashboard-top"><div><span class="week-eyebrow">ТВОЯ НЕДЕЛЯ</span><h2>План на 7 дней</h2><p></p></div><span class="week-dashboard-mark" aria-hidden="true">▦</span></div><div class="week-dashboard-stats"><div class="week-stat primary"><span>Всего пар</span><strong>'+totalLessons+'</strong><small>за неделю</small></div><div class="week-stat"><span>Учебных дней</span><strong>'+busyDays+'</strong><small>из 7 дней</small></div><div class="week-stat"><span>Свободных</span><strong>'+freeDays+'</strong><small>дней отдыха</small></div></div><div class="week-dashboard-footer"><span class="week-dashboard-range"></span><span class="week-dashboard-parity"></span></div>';
+      summary.querySelector(".week-dashboard-range").textContent=range?range.textContent:"Текущая неделя";
+      summary.querySelector(".week-dashboard-parity").textContent=parity?parity.textContent:"";
+      container.appendChild(summary);
+      const list=document.createElement("div");
+      list.className="week-agenda";
+      const heading=document.createElement("div");
+      heading.className="week-agenda-heading";
+      heading.innerHTML='<span>ПО ДНЯМ</span><span>НАЖМИ, ЧТОБЫ ОТКРЫТЬ</span>';
+      list.appendChild(heading);
+      for(const entry of weekDays) {
+        const {d,lessons,i}=entry;
+        const isToday=d.toDateString()===realNow.toDateString();
+        const card=document.createElement("button");
+        card.type="button";
+        card.className="week-day-card"+(isToday?" today":"")+(i===selectedDay?" selected":"")+(lessons.length?" has-lessons":" is-free");
+        const dateLabel=d.toLocaleDateString("ru-RU",{month:"short"});
+        const label=lessons.length===1?"пара":lessons.length<5?"пары":"пар";
+        card.innerHTML='<span class="week-day-date"><span>'+daysShort[i]+'</span><strong>'+d.getDate()+'</strong><span>'+dateLabel+'</span></span><span class="week-day-main"><span class="week-day-name">'+daysFull[i]+(isToday?' <i>СЕГОДНЯ</i>':'')+'</span><span class="week-day-summary"></span><span class="week-mini-timeline" aria-hidden="true"></span></span><span class="week-day-count">'+(lessons.length?lessons.length+' '+label:'Отдых')+'</span>';
+        const summaryText=lessons.length?lessons.slice(0,2).map(l=>l.title).join(" · ")+(lessons.length>2?" · +"+(lessons.length-2):""):"Никаких занятий — можно выдохнуть";
+        card.querySelector(".week-day-summary").textContent=summaryText;
+        const timeline=card.querySelector(".week-mini-timeline");
+        if(lessons.length) {
+          lessons.slice(0,6).forEach((lesson,index)=>{
+            const tick=document.createElement("span");
+            tick.className="week-mini-tick";
+            tick.title=lesson.start+" "+lesson.title;
+            tick.style.setProperty("--tick-index",String(index));
+            timeline.appendChild(tick);
+          });
+        } else {
+          const rest=document.createElement("span");
+          rest.className="week-rest-label";
+          rest.textContent="Свободный день";
+          timeline.appendChild(rest);
+        }
+        card.onclick=()=>{showTab("schedule");selectedDay=i;render();};
+        list.appendChild(card);
+      }
+      container.appendChild(list);
     }
     function render() { updateCalendarWeek(); renderDays(); renderLessons(); renderNext(); if(selectedTab==="week") renderWeekOverview(); }
     // Единая анимация для стрелок, выбора дня и кнопки «Сегодня».
