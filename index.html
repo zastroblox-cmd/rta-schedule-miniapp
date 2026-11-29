@@ -1765,7 +1765,7 @@
       const status=document.getElementById("nextStatus");
       const label=document.querySelector("#nextCard .next-copy .label");
       title.textContent = next ? next.title : (ownerMode && isToday ? "На сегодня пары закончились" : "Пары не запланированы");
-      meta.textContent = next ? [next.start + "–" + (next.end||""), "ауд. " + (next.room||"не указана"), next.teacher||""].filter(Boolean).join(" · ") : "Можно немного выдохнуть";
+      meta.textContent = next ? (ownerMode ? [next.start + "–" + (next.end||""), "ауд. " + (next.room||"не указана"), next.teacher||""].filter(Boolean).join(" · ") : `${next.start} · ауд. ${next.room}`) : "Можно немного выдохнуть";
       if(ownerMode) {
         if(label) label.textContent=activeLesson ? "Сейчас идёт" : "Следующая пара";
         if(activeLesson) {
