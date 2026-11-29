@@ -101,6 +101,8 @@ test("representative password encryption uses AES-256-GCM and a Render-only key"
 test("bulk password rotation is owner-only, random, scrypt-hashed and atomic", () => {
   const block = routeBlock("post", "/api/owner/representative-passwords/rotate-all");
   assert.match(block, /ownerTokenFromRequest\(req\)/);
+  assert.match(block, /verifyTelegramInitData\(req\.body && req\.body\.initData\)/);
+  assert.match(block, /confirm !== "ROTATE_ALL"/);
   assert.match(block, /crypto\.randomBytes\(18\)/);
   assert.match(block, /hashRepresentativePassword\(password\)/);
   assert.match(block, /representative_access_rotate_all_encrypted/);
