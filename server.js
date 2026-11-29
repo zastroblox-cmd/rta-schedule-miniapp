@@ -107,12 +107,17 @@ app.post("/api/owner/analytics", async (req, res) => {
   const owner = verifyTelegramInitData(req.body && req.body.initData);
   if (!owner) return res.status(403).json({ authorized: false, error: "Owner access denied" });
   if (!supabase || !supabaseRpc || !ANALYTICS_SECRET) return res.status(503).json({ error: "Analytics is not configured" });
-  const { data, error } = await supabaseRpc.rpc("get_app_user_stats", { p_secret: ANALYTICS_SECRET });
-  if (error) {
-    console.error("Analytics stats query failed:", error.message);
+  try {
+    const { data, error } = await supabaseRpc.rpc("get_app_user_stats", { p_secret: ANALYTICS_SECRET });
+    if (error) {
+      console.error("Analytics stats query failed:", error && error.name ? error.name : "SupabaseError");
+      return res.status(503).json({ error: "Unable to load analytics" });
+    }
+    return res.json({ authorized: true, ...data });
+  } catch (error) {
+    console.error("Analytics stats query rejected:", error && error.name ? error.name : "Error");
     return res.status(503).json({ error: "Unable to load analytics" });
   }
-  return res.json({ authorized: true, ...data });
 });
 
 app.post("/api/owner/verify", (req, res) => {
@@ -1122,7 +1127,14 @@ async function getRepresentativeAccess(req, groupId) {
     return { ok: false, status: 403, error: "Этот пароль не даёт доступ к выбранной группе." };
   }
   if (!supabase || !supabaseRpc || !REPRESENTATIVE_API_SECRET) return { ok: false, status: 503, error: "Не удалось проверить актуальность доступа." };
-  const { data: accessRow, error } = await supabaseRpc.rpc("representative_access_get", { p_secret: REPRESENTATIVE_API_SECRET, p_group_id: groupId });
+  let accessLookup;
+  try {
+    accessLookup = await supabaseRpc.rpc("representative_access_get", { p_secret: REPRESENTATIVE_API_SECRET, p_group_id: groupId });
+  } catch (error) {
+    console.error("Representative access validation failed:", error && error.name ? error.name : "Error");
+    return { ok: false, status: 503, error: "Не удалось проверить актуальность доступа." };
+  }
+  const { data: accessRow, error } = accessLookup;
   if (error) return { ok: false, status: 503, error: "Не удалось проверить актуальность доступа." };
   if (accessRow && accessRow.enabled === false) return { ok: false, status: 403, error: "Доступ старосты отключён владельцем." };
   if (accessRow && accessRow.updated_at && (!Number.isFinite(Number(token.iat)) || Number(token.iat) < new Date(accessRow.updated_at).getTime())) {
@@ -1140,13 +1152,18 @@ app.get("/api/owner/representative-access", async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   if (!ownerTokenFromRequest(req)) return res.status(403).json({ error: "Доступ только владельцу." });
   if (!supabase || !supabaseRpc || !REPRESENTATIVE_API_SECRET) return res.status(503).json({ error: "База данных не настроена." });
-  const { data, error } = await supabaseRpc.rpc("representative_access_list", { p_secret: REPRESENTATIVE_API_SECRET });
-  if (error || !Array.isArray(data)) {
-    console.error("Owner representative access list failed:", error && error.message);
-    return res.status(503).json({ error: "Не удалось загрузить настройки доступа старост. Проверь миграцию базы." });
+  try {
+    const { data, error } = await supabaseRpc.rpc("representative_access_list", { p_secret: REPRESENTATIVE_API_SECRET });
+    if (error || !Array.isArray(data)) {
+      console.error("Owner representative access list failed:", error && error.name ? error.name : "SupabaseError");
+      return res.status(503).json({ error: "Не удалось загрузить настройки доступа старост." });
+    }
+    // Passwords are write-only: never read or return a plaintext password vault.
+    return res.json({ data });
+  } catch (error) {
+    console.error("Owner representative access list rejected:", error && error.name ? error.name : "Error");
+    return res.status(503).json({ error: "Не удалось загрузить настройки доступа старост." });
   }
-  // Passwords are write-only: never read or return a plaintext password vault.
-  return res.json({ data });
 });
 
 app.post("/api/owner/representative-access", async (req, res) => {
@@ -1161,18 +1178,23 @@ app.post("/api/owner/representative-access", async (req, res) => {
   const passwordHash = password ? await hashRepresentativePassword(password) : null;
   // Update the verifier hash and the owner-only password vault in one database transaction.
   // Otherwise the owner panel can show a stale password while login checks the new hash.
-  const { data, error } = await supabaseRpc.rpc("representative_access_set_with_password", {
-    p_secret: REPRESENTATIVE_API_SECRET,
-    p_group_id: groupId,
-    p_password_hash: passwordHash,
-    p_enabled: enabled,
-    p_password_plaintext: null
-  });
-  if (error || !data) {
-    console.error("Owner representative access update failed:", error && error.message);
+  try {
+    const { data, error } = await supabaseRpc.rpc("representative_access_set_with_password", {
+      p_secret: REPRESENTATIVE_API_SECRET,
+      p_group_id: groupId,
+      p_password_hash: passwordHash,
+      p_enabled: enabled,
+      p_password_plaintext: null
+    });
+    if (error || !data) {
+      console.error("Owner representative access update failed:", error && error.name ? error.name : "SupabaseError");
+      return res.status(503).json({ error: "Не удалось сохранить настройки доступа." });
+    }
+    return res.json({ ok: true, group_code: data.group_code, enabled: data.enabled, password_changed: Boolean(password) });
+  } catch (error) {
+    console.error("Owner representative access update rejected:", error && error.name ? error.name : "Error");
     return res.status(503).json({ error: "Не удалось сохранить настройки доступа." });
   }
-  return res.json({ ok: true, group_code: data.group_code, enabled: data.enabled, password_changed: Boolean(password) });
 });
 
 app.post("/api/representative/login", async (req, res) => {
