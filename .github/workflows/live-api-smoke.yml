@@ -4,6 +4,11 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "17 */6 * * *"
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/live-api-smoke.yml"
+      - "server.js"
   push:
     branches: [main]
 
