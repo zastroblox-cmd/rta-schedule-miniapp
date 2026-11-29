@@ -61,8 +61,8 @@ jobs:
 
           // Scripts appear in several places inside the document body. Remove them all
           // before scanning markup so IDs located after an inline script are still visible.
-          const markup = html.replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, '');
-          const ids = [...markup.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
+          const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+          const ids = [...markup.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
           const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
           if (duplicates.length) throw new Error('Duplicate DOM IDs: ' + duplicates.join(', '));
 
