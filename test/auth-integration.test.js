@@ -10,7 +10,7 @@ process.env.REPRESENTATIVE_SESSION_SECRET = "test-representative-session-secret"
 process.env.REPRESENTATIVE_API_SECRET = "test-representative-api-secret";
 process.env.TELEGRAM_BOT_TOKEN = "123456:test-telegram-bot-token";
 process.env.OWNER_TELEGRAM_ID = "123456789";
-process.env.ANALYTICS_SECRET = "";
+process.env.ANALYTICS_SECRET = "test-analytics-secret";
 
 const state = {
   groupLookup: { data: { id: 2503, group_code: "Ю603" }, error: null },
