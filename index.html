@@ -758,10 +758,255 @@
       body.owner-redesign .week-day-card {grid-template-columns:43px minmax(0,1fr);gap:10px;padding:11px;}
     }
 
+
+
+    /* Universal presentation layer; owner-only behavior still requires owner-redesign. */
+    /* Public premium UI. Presentation only; privileged owner behavior remains behind server verification. */
+    body.public-redesign {
+      --owner-blue:#6da4ff;
+      --owner-blue-soft:rgba(79,140,255,.18);
+      --owner-border:rgba(111,160,245,.24);
+      background:
+        radial-gradient(ellipse at 8% 12%,rgba(54,111,225,.10),transparent 35%),
+        radial-gradient(ellipse at 92% 38%,rgba(40,91,180,.08),transparent 34%),
+        var(--bg);
+    }
+    body.public-redesign .welcome h2 {
+      background:linear-gradient(100deg,#f7faff 8%,#b9d4ff 58%,#7eafff);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    body.public-redesign .owner-label {
+      border-color:rgba(246,211,113,.65);
+      box-shadow:0 6px 24px rgba(220,174,54,.22),inset 0 1px rgba(255,255,255,.45);
+    }
+    body.public-redesign .group-card {
+      border-color:var(--owner-border);
+      box-shadow:0 12px 30px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.04);
+    }
+    body.public-redesign #weekRange {font-size:14px!important;letter-spacing:-.02em;}
+    body.public-redesign .week-parity {
+      width:max-content;max-width:100%;margin:5px auto 0;padding:4px 9px;
+      border:1px solid var(--owner-border);border-radius:999px;
+      color:#bcd4ff;background:rgba(79,140,255,.09);
+    }
+    body.public-redesign #prevWeek,
+    body.public-redesign #nextWeek,
+    body.public-redesign #todayWeek {
+      min-height:42px;border-color:var(--owner-border)!important;
+      background:linear-gradient(145deg,rgba(34,49,73,.96),rgba(21,27,39,.96))!important;
+      box-shadow:inset 0 1px rgba(255,255,255,.05);
+      transition:transform .18s,border-color .18s,background .18s;
+    }
+    body.public-redesign #todayWeek {background:linear-gradient(135deg,#3679ef,#245ac0)!important;border-color:#6298ff!important;}
+    body.public-redesign .days {gap:5px;margin-bottom:19px;}
+    body.public-redesign .day {position:relative;padding:9px 0 10px;border-color:transparent;transition:background .18s,border-color .18s,transform .18s;}
+    body.public-redesign .day.active {background:linear-gradient(155deg,#243d61,#182a43);border-color:#4f8cff80;box-shadow:0 7px 18px rgba(0,0,0,.14),inset 0 1px rgba(255,255,255,.07);}
+    body.public-redesign .day.active .num {box-shadow:0 4px 15px rgba(79,140,255,.45);}
+    body.public-redesign .day.has-class .num::after {width:5px;height:5px;top:-2px;box-shadow:0 0 7px rgba(79,209,161,.45);}
+    body.public-redesign .next-card {
+      display:grid;grid-template-columns:43px minmax(0,1fr) auto;align-items:center;
+      gap:12px;padding:17px 16px 14px;position:relative;overflow:hidden;
+      border-color:rgba(91,148,244,.30);
+      background:linear-gradient(120deg,rgba(31,53,84,.98),rgba(19,27,41,.98) 72%);
+      box-shadow:0 12px 28px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.07);
+    }
+    body.public-redesign .next-card:before {content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(#83b5ff,#3979ed);opacity:.95;}
+    body.public-redesign .next-icon {width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,rgba(93,151,255,.25),rgba(49,92,159,.14));border-color:rgba(135,180,255,.28);color:#c3dbff;}
+    body.public-redesign .next-copy .label {color:#9fc4ff;letter-spacing:.1em;}
+    body.public-redesign .next-copy strong {font-size:15px;line-height:1.35;letter-spacing:-.015em;}
+    body.public-redesign .next-copy small {display:block;line-height:1.5;}
+    body.public-redesign .countdown {max-width:82px;white-space:normal;text-align:right;line-height:1.35;color:#c7dcff;font-size:11px;font-weight:700;}
+    .owner-next-progress {grid-column:1/-1;height:4px;margin-top:1px;overflow:hidden;border-radius:999px;background:rgba(185,207,242,.12);}
+    .owner-next-progress span {display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#4f8cff,#7fc7ff);box-shadow:0 0 10px rgba(79,140,255,.42);transition:width .35s ease;}
+    body.public-redesign .lesson-list {gap:11px;}
+    body.public-redesign .lesson {
+      position:relative;padding:16px 14px;border-color:rgba(255,255,255,.075);
+      background:linear-gradient(125deg,rgba(25,34,49,.98),rgba(19,25,36,.98));
+      box-shadow:0 5px 16px rgba(0,0,0,.08),inset 0 1px rgba(255,255,255,.025);
+      transition:transform .18s,border-color .18s,background .18s;
+    }
+    body.public-redesign .lesson.owner-current {
+      border-color:rgba(79,209,161,.48);
+      background:linear-gradient(120deg,rgba(24,56,57,.76),rgba(20,30,40,.98) 68%);
+      box-shadow:0 8px 24px rgba(0,0,0,.12),inset 0 0 0 1px rgba(79,209,161,.06);
+    }
+    body.public-redesign .lesson.owner-current .stripe {box-shadow:0 0 12px rgba(79,209,161,.32);}
+    body.public-redesign .lesson.owner-next {border-color:rgba(79,140,255,.28);}
+    body.public-redesign .time {font-size:13px;letter-spacing:-.02em;}
+    body.public-redesign .lesson-title {font-size:14px;line-height:1.4;}
+    body.public-redesign .lesson-meta {gap:6px;}
+    body.public-redesign .lesson-meta .tag {padding:6px 8px;border-radius:9px;}
+    body.public-redesign .week-overview {gap:11px;}
+    body.public-redesign .week-day-card {
+      padding:14px;border-color:rgba(255,255,255,.08);
+      background:linear-gradient(120deg,rgba(27,41,62,.94),rgba(19,26,38,.98));
+      box-shadow:inset 0 1px rgba(255,255,255,.035);
+      transition:transform .18s,border-color .18s,background .18s;
+    }
+    body.public-redesign .week-day-card.today {border-color:rgba(79,140,255,.60);box-shadow:inset 0 0 0 1px rgba(79,140,255,.13),0 6px 20px rgba(0,0,0,.10);}
+    body.public-redesign .week-day-card.selected {background:linear-gradient(120deg,#223d64,#172336);border-color:#4f8cff80;}
+    body.public-redesign .week-day-date {min-height:75px;justify-content:center;border:1px solid rgba(115,166,255,.13);background:linear-gradient(145deg,rgba(79,140,255,.16),rgba(79,140,255,.055));}
+    body.public-redesign .week-day-summary {line-height:1.55;}
+    body.public-redesign .profile-card {
+      border-color:var(--owner-border);
+      background:linear-gradient(145deg,rgba(25,35,51,.98),rgba(19,25,36,.98));
+      box-shadow:0 12px 28px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.035);
+    }
+    body.public-redesign .profile-title {letter-spacing:-.035em;font-size:23px;}
+    body.public-redesign .profile-row {padding:14px 0;border-color:rgba(255,255,255,.065);}
+    body.public-redesign .profile-row strong {font-size:13px;letter-spacing:.005em;}
+    body.public-redesign .profile-action {
+      border-color:rgba(111,160,245,.28);
+      background:linear-gradient(145deg,rgba(49,82,130,.32),rgba(255,255,255,.025));
+      color:#d5e5ff;font-weight:700;min-height:38px;
+    }
+    body.public-redesign .profile-feature-row {padding:15px 0;border-color:rgba(255,255,255,.065);}
+    body.public-redesign .profile-feature-icon {flex-basis:44px;width:44px;height:44px;border:1px solid rgba(255,255,255,.07);box-shadow:inset 0 1px rgba(255,255,255,.10);}
+    body.public-redesign .profile-feature-icon svg {width:23px;height:23px;}
+    body.public-redesign .profile-feature-copy strong {font-size:14px;}
+    body.public-redesign .profile-feature-link {color:#9dbfff;font-size:28px;}
+    .owner-profile-banner {
+      display:flex;align-items:center;gap:13px;margin:0 0 13px;padding:15px;
+      border:1px solid rgba(235,197,91,.38);border-radius:18px;
+      background:linear-gradient(120deg,rgba(81,63,26,.42),rgba(28,32,42,.96) 74%);
+      box-shadow:0 10px 24px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.07);
+    }
+    .owner-profile-crown {display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#f5d77b,#b98727);color:#241b09;font-size:24px;box-shadow:0 5px 16px rgba(220,174,54,.18);}
+    .owner-profile-banner strong {display:block;margin-bottom:4px;color:#ffe7a0;font-size:14px;}
+    .owner-profile-banner small {display:block;color:#c7c3b4;font-size:11px;line-height:1.45;}
+    body.public-redesign .empty {
+      border-color:rgba(111,160,245,.20);
+      background:radial-gradient(ellipse at 50% 0,rgba(79,140,255,.12),transparent 70%),linear-gradient(145deg,rgba(28,43,65,.92),rgba(18,24,35,.98));
+    }
+    body.public-redesign .empty .emoji {border-color:rgba(111,160,245,.24);background:linear-gradient(145deg,rgba(79,140,255,.18),rgba(79,140,255,.055));}
+    body.public-redesign .empty strong {font-size:16px;}
+    body.public-redesign .empty span {font-size:12px;line-height:1.65;}
+    body.public-redesign #profilePanel.owner-profile-loading #reminderStatus,
+    body.public-redesign #profilePanel.owner-profile-loading #scheduleChangeNotificationStatus {
+      color:transparent!important;border-radius:5px;
+      background:linear-gradient(90deg,rgba(132,157,195,.10) 25%,rgba(165,193,236,.28) 50%,rgba(132,157,195,.10) 75%);
+      background-size:200% 100%;animation:ownerProfileShimmer 1.2s ease-in-out infinite;
+    }
+    @keyframes ownerProfileShimmer {to{background-position:-200% 0;}}
+    @media (hover:hover) {
+      body.public-redesign .day:not(.active):hover,
+      body.public-redesign .week-day-card:hover,
+      body.public-redesign .profile-action:hover {border-color:rgba(111,160,245,.42);}
+      body.public-redesign .week-day-card:hover {transform:translateY(-1px);}
+    }
+    @media (max-width:380px) {
+      body.public-redesign .next-card {grid-template-columns:38px minmax(0,1fr) auto;gap:9px;padding:14px 12px 12px;}
+      body.public-redesign .next-icon {width:38px;height:38px;flex-basis:38px;}
+      body.public-redesign .countdown {max-width:68px;font-size:10px;}
+      body.public-redesign .week-day-card {grid-template-columns:42px minmax(0,1fr) auto;gap:9px;padding:11px;}
+    }
+    @media (prefers-reduced-motion:reduce) {
+      body.public-redesign *, .owner-next-progress span {transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+    }
+
+  
+    
+    /* Public redesign v2: materially change the week, lesson cards and profile for every user. */
+    body.public-redesign .week-header,
+    body.public-redesign .week-controls { gap:10px; }
+    body.public-redesign #weekRange {font-size:16px!important;font-weight:850;line-height:1.35;}
+    body.public-redesign .week-parity {margin:8px auto 0;padding:6px 12px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(120deg,rgba(56,112,210,.22),rgba(55,83,133,.10));}
+    body.public-redesign .days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:18px 0 20px;}
+    body.public-redesign .day {min-height:77px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 2px;border:1px solid rgba(145,164,193,.12);border-radius:17px;background:linear-gradient(160deg,rgba(28,36,49,.92),rgba(18,24,34,.88));}
+    body.public-redesign .day .name {font-size:10px;font-weight:800;letter-spacing:.04em;color:#9eacc1;}
+    body.public-redesign .day .num {width:31px;height:31px;display:grid;place-items:center;border-radius:11px;font-size:13px;font-weight:850;background:rgba(255,255,255,.045);}
+    body.public-redesign .day.active {transform:translateY(-2px);background:linear-gradient(155deg,#2c4e7e,#1b2e4a);border-color:#6da4ff88;box-shadow:0 10px 24px rgba(27,91,190,.18),inset 0 1px rgba(255,255,255,.12);}
+    body.public-redesign .day.active .name {color:#d7e6ff;}
+    body.public-redesign .day.active .num {background:linear-gradient(145deg,#79adff,#3978ed);color:white;box-shadow:0 5px 15px #3978ed55;}
+    body.public-redesign .day.has-class:after {content:"";width:5px;height:5px;border-radius:50%;background:#56d8ad;box-shadow:0 0 9px #56d8ad77;}
+    body.public-redesign .lesson-list {gap:13px;}
+    body.public-redesign .lesson {position:relative;display:grid;grid-template-columns:57px 3px minmax(0,1fr);gap:0;overflow:hidden;padding:0;border:1px solid rgba(143,165,199,.16);border-radius:20px;background:linear-gradient(145deg,rgba(28,36,49,.98),rgba(17,23,33,.98));box-shadow:0 10px 26px rgba(0,0,0,.14),inset 0 1px rgba(255,255,255,.035);transition:transform .18s,border-color .18s;}
+    body.public-redesign .lesson:active {transform:scale(.99);}
+    body.public-redesign .lesson .time {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:13px 4px;background:rgba(255,255,255,.025);font-size:13px;font-weight:850;letter-spacing:-.03em;}
+    body.public-redesign .lesson .time small {font-size:10px;font-weight:650;color:#8795aa;letter-spacing:0;}
+    body.public-redesign .lesson .stripe {width:3px;min-height:100%;border-radius:0;}
+    body.public-redesign .lesson .lesson-main {min-width:0;padding:15px 14px 14px;}
+    body.public-redesign .lesson .lesson-title {font-size:14px;line-height:1.4;font-weight:850;letter-spacing:-.015em;color:#f1f5fb;}
+    body.public-redesign .lesson .lesson-meta {display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;}
+    body.public-redesign .lesson .tag {padding:5px 8px;border:1px solid rgba(154,177,211,.13);border-radius:9px;background:rgba(141,166,205,.07);font-size:10px;line-height:1.2;color:#b8c5d8;}
+    body.public-redesign .lesson.current,
+    body.public-redesign .lesson.active {border-color:rgba(91,151,255,.62);background:linear-gradient(135deg,rgba(36,65,104,.98),rgba(20,30,46,.98));box-shadow:0 12px 30px rgba(24,89,190,.16),inset 0 0 0 1px rgba(109,164,255,.09);}
+    body.public-redesign .lesson.current .time,
+    body.public-redesign .lesson.active .time {background:rgba(76,132,221,.12);color:#cfe1ff;}
+    body.public-redesign .lesson .badge {border-radius:999px;font-weight:850;letter-spacing:.03em;}
+    body.public-redesign .profile-panel {padding-bottom:18px;}
+    body.public-redesign .profile-card {position:relative;overflow:hidden;padding:0;margin:12px 0 16px;border:1px solid rgba(112,159,240,.25);border-radius:23px;background:linear-gradient(145deg,rgba(31,47,70,.97),rgba(17,23,34,.98));box-shadow:0 16px 36px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.06);}
+    body.public-redesign .profile-card:before {content:"";display:block;height:4px;background:linear-gradient(90deg,#3978ed,#8ac5ff 55%,#7c83ff);}
+    body.public-redesign .profile-card .profile-title {margin:0;padding:20px 18px 5px;font-size:23px;font-weight:900;letter-spacing:-.04em;background:linear-gradient(95deg,#fff,#bdd8ff);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    body.public-redesign .profile-card > .profile-muted {margin:0;padding:0 18px 17px;color:#a8b8ce;font-size:12px;line-height:1.5;}
+    body.public-redesign .profile-card .profile-row {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;border-top:1px solid rgba(156,180,215,.12);background:rgba(255,255,255,.012);}
+    body.public-redesign .profile-card .profile-row > div {min-width:0;}
+    body.public-redesign .profile-card .profile-row strong {display:block;font-size:12px;line-height:1.4;font-weight:800;color:#eaf1fb;}
+    body.public-redesign .profile-card .profile-row small {display:block;margin-top:5px;font-size:11px;line-height:1.45;color:#9eafc6;overflow-wrap:anywhere;}
+    body.public-redesign .profile-card .profile-action {flex:0 0 auto;min-height:34px;padding:7px 10px;border:1px solid rgba(104,158,255,.28);border-radius:11px;background:linear-gradient(135deg,rgba(55,112,215,.25),rgba(39,70,120,.18));color:#c7ddff;font-size:10px;font-weight:850;}
+    body.public-redesign .profile-card .profile-row:has(#profileGroupName) {background:linear-gradient(100deg,rgba(56,113,216,.13),transparent);}
+    body.public-redesign .profile-card .profile-row:has(#profileGroupName) small {font-size:13px;font-weight:850;color:#c5dcff;}
+    body.public-redesign .profile-section-label {margin:22px 4px 8px;color:#8da8d0;font-size:10px;letter-spacing:.16em;}
+    body.public-redesign .owner-profile-card {margin:14px 0;padding:16px;border-radius:19px;border-color:rgba(237,201,112,.35);background:linear-gradient(120deg,rgba(105,79,31,.18),rgba(29,35,46,.82));}
+    body.public-redesign .owner-profile-card.visible {box-shadow:0 10px 26px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.04);}
+    body.public-redesign .profile-panel .profile-row {transition:background .18s;}
+    body.public-redesign .profile-panel .profile-row:active {background:rgba(87,139,226,.10);}
+    @media (max-width:380px) {
+      body.public-redesign .day {min-height:70px;border-radius:14px;}
+      body.public-redesign .lesson {grid-template-columns:49px 3px minmax(0,1fr);}
+      body.public-redesign .lesson .lesson-main {padding:13px 10px;}
+      body.public-redesign .profile-card .profile-row {padding:13px 12px;gap:8px;}
+      body.public-redesign .profile-card .profile-action {padding:6px 8px;font-size:9px;}
+    }
+
+  
+    /* Public Week tab: a compact weekly dashboard instead of a plain list of dates. */
+    body.public-redesign #weekOverview {display:grid;gap:17px;}
+    body.public-redesign .week-dashboard {position:relative;overflow:hidden;padding:20px;border:1px solid rgba(115,165,255,.28);border-radius:25px;background:radial-gradient(ellipse at 100% 0,rgba(71,131,238,.23),transparent 46%),linear-gradient(145deg,#1d304b,#111923 78%);box-shadow:0 16px 38px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.07);}
+    body.public-redesign .week-dashboard-top {display:flex;align-items:flex-start;justify-content:space-between;gap:14px;}
+    body.public-redesign .week-eyebrow {font-size:9px;font-weight:900;letter-spacing:.18em;color:#8db9ff;}
+    body.public-redesign .week-dashboard-top h2 {margin:7px 0 0;font-size:23px;letter-spacing:-.045em;line-height:1.15;color:#f2f7ff;}
+    body.public-redesign .week-dashboard-mark {display:grid;place-items:center;flex:0 0 43px;height:43px;border:1px solid #8bb8ff35;border-radius:15px;background:#629aff18;color:#a8cbff;font-size:23px;}
+    body.public-redesign .week-dashboard-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px;}
+    body.public-redesign .week-stat {min-width:0;padding:12px 10px;border:1px solid rgba(161,185,224,.13);border-radius:15px;background:rgba(7,13,22,.29);}
+    body.public-redesign .week-stat.primary {background:linear-gradient(145deg,rgba(65,125,230,.25),rgba(17,28,44,.5));border-color:#78aaff45;}
+    body.public-redesign .week-stat span,.week-stat small {display:block;color:#a9bad1;font-size:10px;line-height:1.35;}
+    body.public-redesign .week-stat strong {display:block;margin:7px 0 3px;color:#f4f8ff;font-size:27px;font-weight:900;letter-spacing:-.05em;line-height:1;}
+    body.public-redesign .week-stat.primary strong {color:#a9ccff;}
+    body.public-redesign .week-dashboard-footer {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:15px;padding-top:13px;border-top:1px solid #ffffff12;}
+    body.public-redesign .week-dashboard-range {font-size:11px;font-weight:800;color:#e0eaff;}
+    body.public-redesign .week-dashboard-parity {padding:5px 9px;border:1px solid #80afff30;border-radius:999px;background:#659dff12;color:#a9cbff;font-size:9px;font-weight:850;}
+    body.public-redesign .week-agenda {display:grid;gap:9px;}
+    body.public-redesign .week-agenda-heading {display:flex;justify-content:space-between;gap:8px;padding:0 3px 3px;color:#7890b0;font-size:8px;font-weight:900;letter-spacing:.14em;}
+    body.public-redesign .week-day-card {grid-template-columns:47px minmax(0,1fr);align-items:center;gap:12px;padding:13px;border-radius:18px;border-color:#a6bad017;background:linear-gradient(125deg,rgba(25,34,48,.96),rgba(17,23,33,.98));}
+    body.public-redesign .week-day-date {grid-row:1;align-self:stretch;justify-content:center;min-height:60px;border:1px solid #8db7ff1c;border-radius:13px;background:linear-gradient(160deg,#31517a66,#24344b30);color:#9fc4ff;}
+    body.public-redesign .week-day-date strong {font-size:22px;font-weight:900;}
+    body.public-redesign .week-day-main {display:block;}
+    body.public-redesign .week-day-name {display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 5px;color:#edf3fd;font-size:13px;font-weight:850;}
+    body.public-redesign .week-day-name i {padding:3px 6px;border-radius:5px;background:#4b88ef25;color:#9bc2ff;font-size:8px;font-style:normal;font-weight:900;letter-spacing:.06em;}
+    body.public-redesign .week-day-summary {font-size:10px;line-height:1.45;color:#9eafc6;}
+    body.public-redesign .week-day-count {grid-column:2;justify-self:start;margin-top:1px;padding:4px 7px;border-radius:7px;background:#ffffff08;color:#b8cce8;font-size:9px;}
+    body.public-redesign .week-mini-timeline {display:flex;gap:4px;margin-top:10px;}
+    body.public-redesign .week-mini-tick {display:block;flex:0 0 18px;height:4px;border-radius:99px;background:linear-gradient(90deg,#3979ed,#79baff);box-shadow:0 0 8px #3979ed26;}
+    body.public-redesign .week-day-card.is-free .week-day-date {background:#ffffff04;border-color:#ffffff0b;color:#7f91a9;}
+    body.public-redesign .week-rest-label {color:#7890a8;font-size:9px;}
+    body.public-redesign .week-day-card.today {border-color:#659cff8a;background:linear-gradient(115deg,#20395b,#141e2d);box-shadow:inset 3px 0 #6fa7ff,0 8px 20px #00000014;}
+    body.public-redesign .week-day-card.selected {border-color:#83b4ff9c;background:linear-gradient(115deg,#243f64,#172336);}
+    body.public-redesign .week-day-card:active {transform:scale(.99);}
+    @media (max-width:380px) {
+      body.public-redesign .week-dashboard {padding:16px;border-radius:21px;}
+      body.public-redesign .week-dashboard-top h2 {font-size:21px;}
+      body.public-redesign .week-stat {padding:10px 7px;}
+      body.public-redesign .week-stat span,body.public-redesign .week-stat small {font-size:9px;}
+      body.public-redesign .week-stat strong {font-size:24px;}
+      body.public-redesign .week-day-card {grid-template-columns:43px minmax(0,1fr);gap:10px;padding:11px;}
+    }
+
+
   </style>
   <!-- schedule-build: 2026-10-21-course3-integration-v1 -->
 </head>
-<body>
+<body class="public-redesign">
   <main class="app">
     <header class="top">
       <div class="brand">
