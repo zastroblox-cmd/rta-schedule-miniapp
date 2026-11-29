@@ -1211,8 +1211,15 @@ app.post("/api/representative/login", async (req, res) => {
     return res.status(503).json({ error: "Не удалось проверить доступ старосты. Попробуй позже." });
   }
   if (!group) return res.status(403).json({ error: "Неверный пароль для этой группы." });
-  const { data: accessRow, error: accessError } = await supabaseRpc.rpc("representative_access_get", { p_secret: REPRESENTATIVE_API_SECRET, p_group_id: group.id });
-  if (accessError) return res.status(503).json({ error: "Не удалось проверить доступ старосты." });
+  let accessLookup;
+  try {
+    accessLookup = await supabaseRpc.rpc("representative_access_get", { p_secret: REPRESENTATIVE_API_SECRET, p_group_id: group.id });
+  } catch (error) {
+    console.error("Representative access lookup failed:", error.message);
+    return res.status(503).json({ error: "Не удалось проверить доступ старосты. Попробуй позже." });
+  }
+  const { data: accessRow, error: accessError } = accessLookup;
+  if (accessError) return res.status(503).json({ error: "Не удалось проверить доступ старосты. Попробуй позже." });
   if (accessRow && accessRow.enabled === false) return res.status(403).json({ error: "Доступ старосты для этой группы отключён владельцем." });
   const storedHash = accessRow && accessRow.password_hash;
   const validPassword = storedHash
