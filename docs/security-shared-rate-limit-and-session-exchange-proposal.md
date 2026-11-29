@@ -63,3 +63,30 @@ Choose the shared limiter backend and approve any required migration/infrastruct
 ## Executable contract tests added in this PR
 
 `test/auth-contracts.test.js` exercises the adapter contract with an in-memory atomic-store fake: opaque HMAC-derived keys, fixed-window allowance and expiry, fail-closed store errors, and server-session record validation using a digest instead of a raw session ID. These tests are deliberately isolated and do not claim that a shared backend has been provisioned or that production login is now distributed-rate-limited. The runtime remains unchanged until the backend and migration decision is explicitly approved.
+
+
+## Backend comparison — cost, reliability, and migration
+
+This is a decision aid, not a provisioning decision. No provider has been connected and no exact price is asserted: free-tier limits, regional availability, and paid prices can change and must be checked in the chosen account before approval.
+
+| Option | Cost profile | Reliability / failure behavior | Schema migration | Operational trade-off |
+|---|---|---|---|---|
+| **Existing Supabase project + dedicated RPC/table** | Lowest likely incremental cash cost if current project quota has headroom; additional DB reads/writes and RPC execution consume quota. If usage pushes the project over its current plan limits, cost may rise. | Uses the existing database dependency; no new network provider. A database incident also disables the limiter, so representative login must fail closed with generic 503. Atomic SQL/RPC can coordinate requests across API instances. | **Yes** — new table and narrowly scoped RPC; RLS enabled, no client policies/grants, server-only execution. Requires reviewed migration and rollback plan. | Least new infrastructure, but increases schema/security surface and couples auth throttling to Supabase availability. |
+| **Already-provisioned Redis-compatible store** | Low incremental cost only if an appropriate shared store already exists and has spare capacity; otherwise the service/plan may add a recurring charge. | Good fit for atomic increments and TTL. Availability depends on store/network; choose fail-closed behavior and sensible connection/timeouts. Cross-instance coordination is straightforward. | **No Supabase schema migration** for the limiter itself. Requires secret/config wiring and deployment changes, both separately approved. | Strong technical fit, but only economical if a suitable store already exists. There is currently no verified provisioned store in this audit. |
+| **New managed Redis/Valkey service** | New recurring infrastructure cost; exact amount depends on provider, region, memory/plan and retention. Avoid selecting based on a claimed free tier without checking account eligibility and current pricing. | Dedicated shared backend with atomic operations/TTL; introduces another dependency and its own outage/credential/monitoring needs. | **No database migration** for the limiter; service provisioning, credentials and Render configuration are required. | Clean separation from business DB, but additional operational cost and infrastructure. |
+| **Keep current process-local Map temporarily** | No additional infrastructure cost. | Not shared across instances; counters reset on restart/redeploy and can be bypassed by instance distribution/IP rotation. Current Render service has one instance, but this is not a durable security guarantee. | No. | Acceptable only as a temporary baseline, not a complete release-grade solution. |
+
+### Practical recommendation
+
+1. First check whether an approved Redis-compatible service already exists; this audit did not verify one. Do not create one automatically.
+2. If no shared store exists and minimizing recurring cost is the priority, compare the Supabase RPC option against current database quota and operational ownership. It requires a migration and explicit approval.
+3. If an appropriate shared Redis/Valkey service is already available, prefer it for the atomic limiter to avoid adding auth-specific tables/RPCs to Supabase.
+4. Until a backend is selected, keep the current limiter behavior unchanged and describe its process-local limitation accurately. Do not claim distributed brute-force protection.
+5. Before approval, verify current provider pricing/quotas in the account, define timeout/availability targets, and test concurrent increments, expiry, and fail-closed responses with an isolated fake or disposable test instance.
+
+### Current confirmed project constraints
+
+- Render API service currently runs on the Free plan with one instance; its active configuration is unchanged.
+- No Redis/Valkey service was provisioned by this audit.
+- No Supabase table, RPC, or migration was created or applied.
+- No production configuration or secret was changed.
