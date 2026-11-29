@@ -59,9 +59,10 @@ jobs:
           if (!inlineScripts.length) throw new Error('No inline application script found');
           fs.writeFileSync('/tmp/rta-miniapp-inline.js', inlineScripts.join('\n;\n'));
 
-          const inlineStart = html.search(/<script\b(?![^>]*\bsrc\s*=)/i);
-          const markup = inlineStart >= 0 ? html.slice(0, inlineStart) : html;
-          const ids = [...markup.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
+          // Scripts appear in several places inside the document body. Remove them all
+          // before scanning markup so IDs located after an inline script are still visible.
+          const markup = html.replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, '');
+          const ids = [...markup.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
           const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
           if (duplicates.length) throw new Error('Duplicate DOM IDs: ' + duplicates.join(', '));
 
