@@ -269,7 +269,7 @@ test("owner feature route converts rejected Supabase queries to a generic 503", 
   });
   const body = await response.text();
   assert.equal(response.status, 503);
-  assert.match(body, /Service temporarily unavailable/);
+  assert.match(body, /Не удалось загрузить настройки функций/);
   assert.doesNotMatch(body, /MOCK_TABLE_QUERY_TIMEOUT_SECRET|stack|node_modules/);
 });
 
