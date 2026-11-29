@@ -660,6 +660,61 @@
       body.owner-redesign *, .owner-next-progress span {transition:none!important;animation:none!important;scroll-behavior:auto!important;}
     }
 
+  
+    
+    /* Deeper owner redesign v2: materially change the week, lesson cards and profile. */
+    body.owner-redesign .week-header,
+    body.owner-redesign .week-controls { gap:10px; }
+    body.owner-redesign #weekRange {font-size:16px!important;font-weight:850;line-height:1.35;}
+    body.owner-redesign .week-parity {margin:8px auto 0;padding:6px 12px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(120deg,rgba(56,112,210,.22),rgba(55,83,133,.10));}
+    body.owner-redesign .days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:18px 0 20px;}
+    body.owner-redesign .day {min-height:77px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 2px;border:1px solid rgba(145,164,193,.12);border-radius:17px;background:linear-gradient(160deg,rgba(28,36,49,.92),rgba(18,24,34,.88));}
+    body.owner-redesign .day .name {font-size:10px;font-weight:800;letter-spacing:.04em;color:#9eacc1;}
+    body.owner-redesign .day .num {width:31px;height:31px;display:grid;place-items:center;border-radius:11px;font-size:13px;font-weight:850;background:rgba(255,255,255,.045);}
+    body.owner-redesign .day.active {transform:translateY(-2px);background:linear-gradient(155deg,#2c4e7e,#1b2e4a);border-color:#6da4ff88;box-shadow:0 10px 24px rgba(27,91,190,.18),inset 0 1px rgba(255,255,255,.12);}
+    body.owner-redesign .day.active .name {color:#d7e6ff;}
+    body.owner-redesign .day.active .num {background:linear-gradient(145deg,#79adff,#3978ed);color:white;box-shadow:0 5px 15px #3978ed55;}
+    body.owner-redesign .day.has-class:after {content:"";width:5px;height:5px;border-radius:50%;background:#56d8ad;box-shadow:0 0 9px #56d8ad77;}
+    body.owner-redesign .lesson-list {gap:13px;}
+    body.owner-redesign .lesson {position:relative;display:grid;grid-template-columns:57px 3px minmax(0,1fr);gap:0;overflow:hidden;padding:0;border:1px solid rgba(143,165,199,.16);border-radius:20px;background:linear-gradient(145deg,rgba(28,36,49,.98),rgba(17,23,33,.98));box-shadow:0 10px 26px rgba(0,0,0,.14),inset 0 1px rgba(255,255,255,.035);transition:transform .18s,border-color .18s;}
+    body.owner-redesign .lesson:active {transform:scale(.99);}
+    body.owner-redesign .lesson .time {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:13px 4px;background:rgba(255,255,255,.025);font-size:13px;font-weight:850;letter-spacing:-.03em;}
+    body.owner-redesign .lesson .time small {font-size:10px;font-weight:650;color:#8795aa;letter-spacing:0;}
+    body.owner-redesign .lesson .stripe {width:3px;min-height:100%;border-radius:0;}
+    body.owner-redesign .lesson .lesson-main {min-width:0;padding:15px 14px 14px;}
+    body.owner-redesign .lesson .lesson-title {font-size:14px;line-height:1.4;font-weight:850;letter-spacing:-.015em;color:#f1f5fb;}
+    body.owner-redesign .lesson .lesson-meta {display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;}
+    body.owner-redesign .lesson .tag {padding:5px 8px;border:1px solid rgba(154,177,211,.13);border-radius:9px;background:rgba(141,166,205,.07);font-size:10px;line-height:1.2;color:#b8c5d8;}
+    body.owner-redesign .lesson.current,
+    body.owner-redesign .lesson.active {border-color:rgba(91,151,255,.62);background:linear-gradient(135deg,rgba(36,65,104,.98),rgba(20,30,46,.98));box-shadow:0 12px 30px rgba(24,89,190,.16),inset 0 0 0 1px rgba(109,164,255,.09);}
+    body.owner-redesign .lesson.current .time,
+    body.owner-redesign .lesson.active .time {background:rgba(76,132,221,.12);color:#cfe1ff;}
+    body.owner-redesign .lesson .badge {border-radius:999px;font-weight:850;letter-spacing:.03em;}
+    body.owner-redesign .profile-panel {padding-bottom:18px;}
+    body.owner-redesign .profile-card {position:relative;overflow:hidden;padding:0;margin:12px 0 16px;border:1px solid rgba(112,159,240,.25);border-radius:23px;background:linear-gradient(145deg,rgba(31,47,70,.97),rgba(17,23,34,.98));box-shadow:0 16px 36px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.06);}
+    body.owner-redesign .profile-card:before {content:"";display:block;height:4px;background:linear-gradient(90deg,#3978ed,#8ac5ff 55%,#7c83ff);}
+    body.owner-redesign .profile-card .profile-title {margin:0;padding:20px 18px 5px;font-size:23px;font-weight:900;letter-spacing:-.04em;background:linear-gradient(95deg,#fff,#bdd8ff);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    body.owner-redesign .profile-card > .profile-muted {margin:0;padding:0 18px 17px;color:#a8b8ce;font-size:12px;line-height:1.5;}
+    body.owner-redesign .profile-card .profile-row {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;border-top:1px solid rgba(156,180,215,.12);background:rgba(255,255,255,.012);}
+    body.owner-redesign .profile-card .profile-row > div {min-width:0;}
+    body.owner-redesign .profile-card .profile-row strong {display:block;font-size:12px;line-height:1.4;font-weight:800;color:#eaf1fb;}
+    body.owner-redesign .profile-card .profile-row small {display:block;margin-top:5px;font-size:11px;line-height:1.45;color:#9eafc6;overflow-wrap:anywhere;}
+    body.owner-redesign .profile-card .profile-action {flex:0 0 auto;min-height:34px;padding:7px 10px;border:1px solid rgba(104,158,255,.28);border-radius:11px;background:linear-gradient(135deg,rgba(55,112,215,.25),rgba(39,70,120,.18));color:#c7ddff;font-size:10px;font-weight:850;}
+    body.owner-redesign .profile-card .profile-row:has(#profileGroupName) {background:linear-gradient(100deg,rgba(56,113,216,.13),transparent);}
+    body.owner-redesign .profile-card .profile-row:has(#profileGroupName) small {font-size:13px;font-weight:850;color:#c5dcff;}
+    body.owner-redesign .profile-section-label {margin:22px 4px 8px;color:#8da8d0;font-size:10px;letter-spacing:.16em;}
+    body.owner-redesign .owner-profile-card {margin:14px 0;padding:16px;border-radius:19px;border-color:rgba(237,201,112,.35);background:linear-gradient(120deg,rgba(105,79,31,.18),rgba(29,35,46,.82));}
+    body.owner-redesign .owner-profile-card.visible {box-shadow:0 10px 26px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.04);}
+    body.owner-redesign .profile-panel .profile-row {transition:background .18s;}
+    body.owner-redesign .profile-panel .profile-row:active {background:rgba(87,139,226,.10);}
+    @media (max-width:380px) {
+      body.owner-redesign .day {min-height:70px;border-radius:14px;}
+      body.owner-redesign .lesson {grid-template-columns:49px 3px minmax(0,1fr);}
+      body.owner-redesign .lesson .lesson-main {padding:13px 10px;}
+      body.owner-redesign .profile-card .profile-row {padding:13px 12px;gap:8px;}
+      body.owner-redesign .profile-card .profile-action {padding:6px 8px;font-size:9px;}
+    }
+
   </style>
   <!-- schedule-build: 2026-10-21-course3-integration-v1 -->
 </head>
