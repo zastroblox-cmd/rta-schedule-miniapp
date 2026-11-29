@@ -15,6 +15,7 @@ process.env.ANALYTICS_SECRET = "";
 const state = {
   groupLookup: { data: { id: 2503, group_code: "Ю603" }, error: null },
   rejectGroupLookup: false,
+  rejectAccessLookup: false,
   accessResult: { data: { enabled: true, password_hash: crypto.createHash("sha256").update("correct-test-password").digest("hex") }, error: null },
   mutationResult: { data: { ok: true }, error: null },
   rejectMutation: false,
@@ -44,7 +45,10 @@ const fakeSupabase = {
   },
   async rpc(name, args) {
     state.rpcCalls.push({ name, args });
-    if (name === "representative_access_get") return state.accessResult;
+    if (name === "representative_access_get") {
+      if (state.rejectAccessLookup) throw new Error("MOCK_ACCESS_LOOKUP_TIMEOUT_SECRET");
+      return state.accessResult;
+    }
     if (state.rejectMutation) throw new Error("MOCK_MUTATION_TIMEOUT_SECRET");
     return state.mutationResult;
   }
@@ -75,6 +79,7 @@ test.after(async () => {
 function resetState() {
   state.groupLookup = { data: { id: 2503, group_code: "Ю603" }, error: null };
   state.rejectGroupLookup = false;
+  state.rejectAccessLookup = false;
   state.accessResult = { data: { enabled: true, password_hash: crypto.createHash("sha256").update("correct-test-password").digest("hex") }, error: null };
   state.mutationResult = { data: { ok: true }, error: null };
   state.rejectMutation = false;
@@ -142,6 +147,18 @@ test("representative login converts a rejected Supabase lookup (timeout) to a ge
   const body = await response.text();
   assert.equal(response.status, 503);
   assert.doesNotMatch(body, /MOCK_DATABASE_TIMEOUT_SECRET/);
+});
+
+test("representative login returns a safe 503 when access RPC rejects on timeout", async () => {
+  resetState();
+  state.rejectAccessLookup = true;
+  const response = await request("/api/representative/login", {
+    method: "POST", ip: "198.51.100.23", body: { group_code: "Ю603", password: "wrong-test-password" }
+  });
+  const body = await response.text();
+  assert.equal(response.status, 503);
+  assert.match(body, /Не удалось проверить доступ старосты/);
+  assert.doesNotMatch(body, /MOCK_ACCESS_LOOKUP_TIMEOUT_SECRET/);
 });
 
 test("six wrong representative passwords trigger a 429 lockout for that test IP", async () => {
