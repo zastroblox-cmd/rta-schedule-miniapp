@@ -1239,15 +1239,19 @@ app.get("/api/owner/representative-passwords", async (req, res) => {
       console.error("Owner representative password retrieval failed:", error && error.message);
       return res.status(503).json({ error: "Не удалось получить пароли старост." });
     }
-    const passwords = data.map(row => ({
+    const groupId = Number(req.query.group_id);
+    if (!Number.isSafeInteger(groupId) || groupId < 1) return res.status(400).json({ error: "Укажи группу, для которой нужен пароль." });
+    const row = data.find(item => Number(item.id) === groupId);
+    if (!row) return res.status(404).json({ error: "Для этой группы пока нет сохранённого пароля. Перевыпусти пароль или проверь список групп." });
+    const password = {
       id: Number(row.id),
       group_code: String(row.group_code || ""),
       display_name: String(row.display_name || row.group_code || ""),
       enabled: Boolean(row.enabled),
       updated_at: row.updated_at || null,
       password: decryptRepresentativePassword(row)
-    }));
-    return res.json({ data: passwords, count: passwords.length });
+    };
+    return res.json({ data: password, count: 1 });
   } catch (error) {
     console.error("Owner representative password retrieval failed:", error.message);
     return res.status(503).json({ error: "Не удалось расшифровать хранилище паролей. Проверьте ключ сервера." });
