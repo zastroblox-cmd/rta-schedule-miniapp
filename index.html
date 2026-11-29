@@ -3011,7 +3011,7 @@
         button.disabled=true;button.textContent="Создаём и шифруем пароли…";status.textContent="Генерируем уникальные пароли, хешируем и атомарно сохраняем их…";status.classList.remove("warn");
         try{
           const token=await getOwnerAdminToken();
-          const response=await fetch("https://rta-schedule-api.onrender.com/api/owner/representative-passwords/rotate-all",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:"{}",cache:"no-store"});
+          const response=await fetch("https://rta-schedule-api.onrender.com/api/owner/representative-passwords/rotate-all",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({confirm:"ROTATE_ALL",initData:window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp.initData:""}),cache:"no-store"});
           const data=await response.json();if(!response.ok||data.ok!==true||!Array.isArray(data.data)||data.count!==data.data.length)throw new Error(data.error||"Не удалось подтвердить замену паролей.");
           output.value=data.data.map(item=>item.display_name+" ["+item.group_code+"]\t"+item.password+"\t"+(item.enabled?"доступ включён":"доступ выключен")).join("\n");
           output.style.display="block";copy.style.display="block";
