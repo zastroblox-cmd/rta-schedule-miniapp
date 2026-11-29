@@ -65,6 +65,7 @@ jobs:
           const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
           if (duplicates.length) throw new Error('Duplicate DOM IDs: ' + duplicates.join(', '));
 
+          const idSet = new Set(ids);
           // Owner-panel controls are rendered dynamically after owner verification,
           // so they are not expected in the initial static markup. Validate critical
           // elements that must exist before scripts run.
