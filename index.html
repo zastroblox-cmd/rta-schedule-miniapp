@@ -2066,22 +2066,26 @@
         decor.classList.toggle("active",ownerAuthorized&&!!decorations[theme]);
         decor.dataset.theme=theme;
       }
-      function enableOwnerEntrance(){
+      function enableOwnerEntrance(serverVerified=false){
         ownerAuthorized = true;
-        document.body.classList.add("owner-redesign");
-        const profile=document.getElementById("profilePanel");
-        if(profile&&!document.getElementById("ownerProfileBanner")){
-          const banner=document.createElement("div");
-          banner.id="ownerProfileBanner";banner.className="owner-profile-banner";
-          banner.innerHTML='<span class="owner-profile-crown" aria-hidden="true">♛</span><span><strong>Владелец приложения</strong><small>Ваш личный интерфейс · доступ подтверждён сервером</small></span>';
-          profile.insertBefore(banner,profile.firstElementChild);
-        }
         const ownerLabel=document.getElementById("ownerLabel");if(ownerLabel)ownerLabel.classList.toggle("visible",selectedTab==="schedule");
         entry.classList.add("visible");
         const subtitle=ownerQuery(".owner-sub");if(subtitle)subtitle.textContent="Личная панель создателя · доступ подтверждён сервером";
         const warning=ownerQuery(".owner-warning");if(warning)warning.textContent="Доступ владельца подтверждён серверной проверкой Telegram ID. Локальные темы и эффекты действуют только на этом устройстве.";
         applyPrefs();
-        try { renderNext(); renderLessons(); if(selectedTab==="week")renderWeekOverview(); } catch(error) {}
+        // Premium redesign is enabled only after a fresh successful server verification.
+        // The localStorage fast path above may reveal the existing owner entry, but never this UI class.
+        if(serverVerified){
+          document.body.classList.add("owner-redesign");
+          const profile=document.getElementById("profilePanel");
+          if(profile&&!document.getElementById("ownerProfileBanner")){
+            const banner=document.createElement("div");
+            banner.id="ownerProfileBanner";banner.className="owner-profile-banner";
+            banner.innerHTML='<span class="owner-profile-crown" aria-hidden="true">♛</span><span><strong>Владелец приложения</strong><small>Ваш личный интерфейс · доступ подтверждён сервером</small></span>';
+            profile.insertBefore(banner,profile.firstElementChild);
+          }
+          try { renderNext(); renderLessons(); if(selectedTab==="week")renderWeekOverview(); } catch(error) {}
+        }
       }
       async function verifyOwner(){
         const webApp=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;
@@ -2106,7 +2110,7 @@
           const result=await response.json();
           if(result.authorized===true){
             if(telegramUserId){try{localStorage.setItem(ownerCacheKey,telegramUserId);}catch(error){}}
-            enableOwnerEntrance();
+            enableOwnerEntrance(true);
           }else if(cachedOwnerId===telegramUserId){
             try{localStorage.removeItem(ownerCacheKey);}catch(error){}
           }
