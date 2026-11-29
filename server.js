@@ -1714,6 +1714,15 @@ app.post("/api/owner/finance", async (req, res) => {
 });
 
 
+// Final safety net for rejected async handlers (including Supabase timeouts).
+// Keep API responses generic; do not serialize provider error messages or stack traces.
+app.use((error, req, res, next) => {
+  if (res.headersSent) return next(error);
+  console.error("Unhandled API request failure:", req.method, req.path, error && error.name ? error.name : "Error");
+  return res.status(503).json({ error: "Service temporarily unavailable" });
+});
+
+
 if (require.main === module) app.listen(PORT, "0.0.0.0", () => {
   console.log(`RTA schedule API listening on port ${PORT}`);
   console.log("Schedule cancellation alerts:", TELEGRAM_BOT_TOKEN && OWNER_TELEGRAM_ID && supabaseRpc ? "configured" : "disabled: missing required configuration");
