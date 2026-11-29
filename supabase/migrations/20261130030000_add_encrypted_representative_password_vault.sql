@@ -71,7 +71,7 @@ begin
   if v_hash <> 'dc2141d60bc16df6642a84e703fe103c5db0d8ca7ce1cc0b57a1f92e0b03e5aa' then
     raise exception 'not_authorized' using errcode = '42501';
   end if;
-  if p_group_id is null or p_group_id < 1 or p_enabled is null
+  if p_group_id is null or p_group_id < 1 or p_enabled is null or p_password_hash is null
      or p_password_hash !~ '^scrypt\$[a-fA-F0-9]{32}\$[a-fA-F0-9]{128}$'
      or p_ciphertext is null or length(p_ciphertext) not between 16 and 512
      or p_iv !~ '^[A-Za-z0-9+/]{16}={0,2}$'
