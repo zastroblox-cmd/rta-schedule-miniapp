@@ -130,6 +130,9 @@
     .status-badge.next { color:#b8d1ff; background:rgba(79,140,255,.12); border-color:rgba(79,140,255,.22); }
     .lesson-live-countdown { display:inline-flex; align-items:center; gap:5px; width:max-content; max-width:100%; margin:0 0 8px; padding:5px 8px; border:1px solid rgba(79,140,255,.28); border-radius:8px; background:rgba(79,140,255,.11); color:#c9dcff; font-size:11px; line-height:1.25; font-weight:750; font-variant-numeric:tabular-nums; }
     .lesson-live-countdown.active { border-color:rgba(79,209,161,.3); background:rgba(79,209,161,.12); color:#aaf0d7; }
+    .lesson-progress { width:100%; height:5px; margin:-1px 0 9px; overflow:hidden; border-radius:99px; background:rgba(79,209,161,.14); box-shadow:inset 0 0 0 1px rgba(79,209,161,.08); }
+    .lesson-progress span { display:block; height:100%; width:0; border-radius:inherit; background:linear-gradient(90deg,#35bd91,#79e2bd); box-shadow:0 0 10px rgba(79,209,161,.28); transition:width .5s linear; }
+    @media (prefers-reduced-motion: reduce) { .lesson-progress span { transition:none; } }
     .lesson-meta { display:flex; flex-wrap:wrap; gap:6px; }
     .lesson-meta .tag { background:rgba(154,180,220,.075); border:1px solid rgba(190,211,245,.11); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); color:rgba(222,231,246,.82); }
     /* Небольшие полупрозрачные метки не требуют отдельных blur-слоёв на мобильных GPU. */
@@ -2679,9 +2682,17 @@
         const card = document.createElement("article"); card.className="lesson"+(document.body.classList.contains("owner-redesign")&&currentLesson===l?" owner-current":"")+(document.body.classList.contains("owner-redesign")&&nextLesson===l?" owner-next":"");
         const badge=currentLesson===l?'<span class="status-badge">Сейчас</span>':(nextLesson===l?'<span class="status-badge next">Далее</span>':'');
         let liveCountdown="";
-        if(currentLesson===l){const [eh,em]=l.end.split(":").map(Number);const left=Math.max(0,eh*60+em-currentMinutes);liveCountdown=`<div class="lesson-live-countdown active" aria-live="polite">⏳ До конца пары: ${left} мин</div>`;}
+        let liveProgress="";
+        if(currentLesson===l){
+          const [sh,sm]=l.start.split(":").map(Number),[eh,em]=l.end.split(":").map(Number);
+          const startMinutes=sh*60+sm, endMinutes=eh*60+em;
+          const left=Math.max(0,endMinutes-currentMinutes);
+          const progress=Math.max(0,Math.min(100,((currentMinutes-startMinutes)/(endMinutes-startMinutes))*100));
+          liveCountdown=`<div class="lesson-live-countdown active" aria-live="polite">⏳ До конца пары: ${left} мин</div>`;
+          liveProgress=`<div class="lesson-progress" role="progressbar" aria-label="Ход пары" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(progress)}"><span style="width:${progress}%"></span></div>`;
+        }
         else if(nextLesson===l){const [sh,sm]=l.start.split(":").map(Number);const left=Math.max(0,sh*60+sm-currentMinutes);liveCountdown=`<div class="lesson-live-countdown" aria-live="polite">⌛ До начала пары: ${left} мин</div>`;}
-        card.innerHTML = `<div class="time">${l.start}<small>до ${l.end}</small></div><div class="stripe ${l.color}"></div><div class="lesson-main">${badge}${liveCountdown}<div class="lesson-head"><div class="lesson-title">${l.title}</div></div><div class="lesson-meta"><span class="tag">▣ Ауд. ${l.room}</span><span class="tag">${l.type}</span>${l.teacher ? `<span class="tag">♙ ${l.teacher}</span>` : ``}</div></div>`;
+        card.innerHTML = `<div class="time">${l.start}<small>до ${l.end}</small></div><div class="stripe ${l.color}"></div><div class="lesson-main">${badge}${liveCountdown}${liveProgress}<div class="lesson-head"><div class="lesson-title">${l.title}</div></div><div class="lesson-meta"><span class="tag">▣ Ауд. ${l.room}</span><span class="tag">${l.type}</span>${l.teacher ? `<span class="tag">♙ ${l.teacher}</span>` : ``}</div></div>`;
         const reportRow = document.createElement("div");
         reportRow.className = "lesson-report-row";
         const reportSelect = document.createElement("select");
