@@ -225,14 +225,14 @@
     body.owner-theme-halloween { --nav-accent:#ff9b45; --nav-glow:rgba(255,125,35,.9); --nav-glow-soft:rgba(255,91,25,.48); --nav-muted-glow:rgba(255,145,70,.25); }
     body.owner-theme-winter, body.owner-theme-arctic { --nav-accent:#8ee7ff; --nav-glow:rgba(89,205,255,.92); --nav-glow-soft:rgba(89,205,255,.48); --nav-muted-glow:rgba(180,235,255,.24); }
     body.owner-theme-royal { --nav-accent:#f0d17b; --nav-glow:rgba(233,199,120,.9); --nav-glow-soft:rgba(233,199,120,.48); --nav-muted-glow:rgba(233,199,120,.23); }
-    body.owner-theme-aurora { --nav-accent:#62e8c1; --nav-glow:rgba(66,217,176,.9); --nav-glow-soft:rgba(115,89,217,.55); --nav-muted-glow:rgba(115,220,210,.24); }
+    body.owner-theme-aurora { --nav-accent:#ffdf4f; --nav-glow:rgba(255,87,143,.9); --nav-glow-soft:rgba(139,92,246,.58); --nav-muted-glow:rgba(255,203,65,.25); }
     body.owner-theme-cyber { --nav-accent:#00e5ff; --nav-glow:rgba(0,229,255,.95); --nav-glow-soft:rgba(255,43,214,.5); --nav-muted-glow:rgba(0,229,255,.26); }
     body.owner-theme-christmas { --nav-accent:#ff7d8b; --nav-glow:rgba(225,75,92,.9); --nav-glow-soft:rgba(66,217,176,.48); --nav-muted-glow:rgba(120,235,180,.25); }
     body.owner-theme-midnight { --nav-accent:#a9a2ff; --nav-glow:rgba(130,115,255,.9); --nav-glow-soft:rgba(80,100,255,.48); --nav-muted-glow:rgba(160,160,255,.23); }
     body.owner-theme-halloween .nav-item .nav-icon { color:rgba(255,220,190,.94); }
     body.owner-theme-winter .nav-item .nav-icon, body.owner-theme-arctic .nav-item .nav-icon { color:rgba(211,245,255,.94); }
     body.owner-theme-royal .nav-item .nav-icon { color:rgba(255,239,190,.95); }
-    body.owner-theme-aurora .nav-item .nav-icon { color:rgba(204,255,239,.95); }
+    body.owner-theme-aurora .nav-item .nav-icon { color:#ffe86b; }
     body.owner-theme-cyber .nav-item .nav-icon { color:rgba(180,255,255,.95); }
     body.owner-theme-christmas .nav-item .nav-icon { color:rgba(225,255,235,.95); }
     body.owner-theme-midnight .nav-item .nav-icon { color:rgba(220,218,255,.95); }
@@ -1242,7 +1242,7 @@
     body.owner-theme-halloween { --theme-accent:#ff9b45; --theme-accent-strong:#d85e20; --theme-accent-rgb:255,155,69; --theme-tint:rgba(255,130,48,.15); --theme-border:rgba(255,155,69,.45); --theme-ink:#fff0df; }
     body.owner-theme-winter { --theme-accent:#9be9ff; --theme-accent-strong:#3e9bc9; --theme-accent-rgb:155,233,255; --theme-tint:rgba(92,202,240,.15); --theme-border:rgba(155,233,255,.45); --theme-ink:#eafaff; }
     body.owner-theme-royal { --theme-accent:#f0d17b; --theme-accent-strong:#b98727; --theme-accent-rgb:240,209,123; --theme-tint:rgba(233,199,120,.16); --theme-border:rgba(240,209,123,.48); --theme-ink:#fff2c7; }
-    body.owner-theme-aurora { --theme-accent:#70e8c5; --theme-accent-strong:#239d83; --theme-accent-rgb:112,232,197; --theme-tint:rgba(66,217,176,.15); --theme-border:rgba(112,232,197,.45); --theme-ink:#e4fff5; }
+    body.owner-theme-aurora { --theme-accent:#ffdf4f; --theme-accent-strong:#ff4e91; --theme-accent-rgb:255,87,143; --theme-tint:rgba(255,87,143,.17); --theme-border:rgba(255,223,79,.62); --theme-ink:#fff4b8; }
     body.owner-theme-cyber { --theme-accent:#00e5ff; --theme-accent-strong:#008fb5; --theme-accent-rgb:0,229,255; --theme-tint:rgba(0,229,255,.15); --theme-border:rgba(0,229,255,.48); --theme-ink:#e2fcff; }
     body.owner-theme-christmas { --theme-accent:#ff8997; --theme-accent-strong:#bf354d; --theme-accent-rgb:255,137,151; --theme-tint:rgba(225,75,92,.15); --theme-border:rgba(255,137,151,.44); --theme-ink:#fff0f2; }
 
@@ -1382,6 +1382,69 @@
     }
     body[class*="owner-theme-"] .brand-title-divider { color:rgba(var(--theme-accent-rgb),.6)!important; }
     body[class*="owner-theme-"] .brand .eyebrow { color:var(--theme-accent); }
+
+  
+    /* Owner-only cartoon themes: inked outlines, comic halftones, sticker-like controls. */
+    body.owner-theme-comic {
+      --theme-accent:#ffe34d;--theme-accent-strong:#ff4d8d;--theme-accent-rgb:255,77,141;
+      --theme-tint:rgba(255,77,141,.18);--theme-border:rgba(255,227,77,.78);--theme-ink:#fff3a6;
+      background-color:#21143b!important;
+      background-image:radial-gradient(circle,#ffffff15 1.4px,transparent 1.7px),linear-gradient(145deg,#21143b,#392052 58%,#17132f)!important;
+      background-size:13px 13px,auto;
+    }
+    body.owner-theme-comic .app { filter:none; }
+    body.owner-theme-comic .logo,body.owner-theme-comic .profile-action,
+    body.owner-theme-comic .change-group,body.owner-theme-comic #todayWeek,
+    body.owner-theme-comic .owner-action,body.owner-theme-comic .owner-tab.active {
+      border:2px solid #171126!important;border-radius:13px!important;
+      box-shadow:3px 4px 0 #100b20, inset 0 1px #ffffff65!important;
+    }
+    body.owner-theme-comic .logo { background:linear-gradient(135deg,#ffe34d,#ff9b35)!important;color:#261437!important;transform:rotate(-5deg); }
+    body.owner-theme-comic .profile-action { background:linear-gradient(135deg,#ffe34d,#ffb83d)!important;color:#261437!important;font-weight:900; }
+    body.owner-theme-comic .profile-action:active { transform:translate(2px,2px);box-shadow:1px 2px 0 #100b20!important; }
+    body.owner-theme-comic .welcome h2 { background:none!important;-webkit-text-fill-color:#fff5e8!important;color:#fff5e8!important;text-shadow:3px 3px 0 #ff4d8d,-1px -1px 0 #171126,2px -1px 0 #171126,-1px 2px 0 #171126; }
+    body.owner-theme-comic .brand h1 span:first-child { color:#ffe34d!important;text-shadow:2px 2px 0 #171126; }
+    body.owner-theme-comic .brand h1 span:last-child { color:#fff5e8!important;text-shadow:2px 2px 0 #171126; }
+    body.owner-theme-comic .brand-title-divider,body.owner-theme-comic .brand .eyebrow { color:#ff91bd!important; }
+    body.owner-theme-comic .group-card,body.owner-theme-comic .next-card,
+    body.owner-theme-comic .week-day-card,body.owner-theme-comic .profile-card,
+    body.owner-theme-comic .lesson,body.owner-theme-comic .owner-card {
+      border:2px solid rgba(255,227,77,.72);box-shadow:4px 4px 0 rgba(9,5,23,.65);
+      background-color:#32204e;
+    }
+    body.owner-theme-comic .profile-card:before { height:5px;background:repeating-linear-gradient(135deg,#ffe34d 0 8px,#ff4d8d 8px 16px,#38dff2 16px 24px); }
+    body.owner-theme-comic .nav-item.active { color:#ffe34d!important; }
+    body.owner-theme-comic .nav-item.active .nav-icon { filter:drop-shadow(2px 2px 0 #ff4d8d)!important; }
+    body.owner-theme-comic .week-parity,body.owner-theme-comic .week-dashboard-parity {
+      background:#ffe34d!important;color:#261437!important;border:2px solid #171126!important;
+      box-shadow:2px 3px 0 #100b20;font-weight:900;
+    }
+    body.owner-theme-comic .beta-notice { border:2px solid #ffe34d;background:#38204e;color:#fff5e8;box-shadow:3px 3px 0 #100b20; }
+    body.owner-theme-comic .beta-notice strong { color:#ffe34d; }
+    body.owner-theme-aurora {
+      background-image:radial-gradient(circle,#ffffff12 1px,transparent 1.6px),linear-gradient(155deg,#21143b,#3b205a 55%,#151b3d)!important;
+      background-size:16px 16px,auto;
+    }
+    body.owner-theme-aurora .logo,body.owner-theme-aurora .profile-action,
+    body.owner-theme-aurora .change-group,body.owner-theme-aurora #todayWeek {
+      border:2px solid #1a1030!important;box-shadow:3px 4px 0 #100b20!important;
+      background:linear-gradient(135deg,#ffe34d,#ff4d91)!important;color:#241332!important;
+    }
+    body.owner-theme-aurora .welcome h2 {
+      background:linear-gradient(100deg,#fff3a6,#ffdf4f 42%,#ff7cb4 78%,#9eeeff);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      filter:drop-shadow(2px 2px 0 #171126);
+    }
+    body.owner-theme-aurora .brand h1 span:first-child { color:#ffe34d!important; }
+    body.owner-theme-aurora .brand h1 span:last-child { color:#fff0ff!important; }
+    body.owner-theme-aurora .group-card,body.owner-theme-aurora .next-card,
+    body.owner-theme-aurora .week-day-card,body.owner-theme-aurora .profile-card,
+    body.owner-theme-aurora .lesson { border:2px solid rgba(255,223,79,.62);box-shadow:3px 4px 0 #100b20; }
+    body.owner-theme-aurora .profile-card:before { background:repeating-linear-gradient(135deg,#ffe34d 0 8px,#ff4d91 8px 16px,#8e72ff 16px 24px,#42e4ee 24px 32px); }
+    body.owner-theme-aurora .week-parity,body.owner-theme-aurora .week-dashboard-parity { background:#ffe34d;color:#261437;border:2px solid #171126;box-shadow:2px 3px 0 #100b20; }
+    @media (prefers-reduced-motion:reduce) {
+      body.owner-theme-comic *,body.owner-theme-aurora * { scroll-behavior:auto!important;transition:none!important; }
+    }
 
   </style>
   <!-- schedule-build: 2026-10-21-course3-integration-v1 -->
@@ -1540,7 +1603,7 @@
         <div class="owner-card"><h3>Контроль источников</h3><div class="owner-line"><div><strong>1-й курс</strong><small>Загрузка JSON и адаптера</small></div><span id="ownerC1">…</span></div><div class="owner-line"><div><strong>2-й курс</strong><small>Загрузка данных курса</small></div><span id="ownerC2">…</span></div><div class="owner-line"><div><strong>3-й курс</strong><small>Загрузка данных курса</small></div><span id="ownerC3">…</span></div><div class="owner-line"><div><strong>4-й курс</strong><small>Загрузка JSON и адаптера</small></div><span id="ownerC4">…</span></div><p class="owner-muted">Для встроенных расписаний 2-го курса диагностика проверяет данные выбранного дня. Статус загрузки не подтверждает официальную корректность источника.</p></div>
       </section>
       <section class="owner-page" id="owner-page-studio">
-        <div class="owner-card"><h3>Personal Studio</h3><p class="owner-muted">Персональное оформление только для этого устройства. Меняй настройки и сразу смотри результат; расписание и вид обычных пользователей не затрагиваются.</p><div class="owner-theme-grid"><button class="owner-theme active" data-owner-theme="default"><span style="background:linear-gradient(120deg,#0d1118,#273142)"></span>Obsidian</button><button class="owner-theme" data-owner-theme="arctic"><span style="background:linear-gradient(120deg,#10253d,#4f8cff)"></span>Arctic Blue</button><button class="owner-theme" data-owner-theme="midnight"><span style="background:linear-gradient(120deg,#1d1237,#633fa1)"></span>Midnight</button><button class="owner-theme" data-owner-theme="halloween"><span style="background:radial-gradient(circle at 75% 25%,#ff9b38,#27113e 55%,#080912)"></span>🎃 Halloween</button><button class="owner-theme" data-owner-theme="winter"><span style="background:linear-gradient(135deg,#071c35,#b9eaff 55%,#164c82)"></span>❄️ Winter</button><button class="owner-theme" data-owner-theme="royal"><span style="background:linear-gradient(135deg,#21102e,#b88a3d,#090b14)"></span>♛ Royal Gold</button><button class="owner-theme" data-owner-theme="aurora"><span style="background:linear-gradient(120deg,#081b2d,#24b89a,#7359d9)"></span>🌌 Aurora</button><button class="owner-theme" data-owner-theme="cyber"><span style="background:linear-gradient(120deg,#05070e,#00f0ff,#ff2bd6)"></span>Cyberpunk</button><button class="owner-theme" data-owner-theme="christmas"><span style="background:linear-gradient(120deg,#092c25,#d82f45,#d8c58a)"></span>🎄 Новый год</button></div>
+        <div class="owner-card"><h3>Personal Studio</h3><p class="owner-muted">Персональное оформление только для этого устройства. Меняй настройки и сразу смотри результат; расписание и вид обычных пользователей не затрагиваются.</p><div class="owner-theme-grid"><button class="owner-theme active" data-owner-theme="default"><span style="background:radial-gradient(circle at 25% 25%,#ffe65c 0 8%,transparent 9%),linear-gradient(135deg,#ff4e8a,#8b5cf6 55%,#27d8f2)"></span>💥 Comic Pop</button><button class="owner-theme" data-owner-theme="arctic"><span style="background:linear-gradient(120deg,#10253d,#4f8cff)"></span>Arctic Blue</button><button class="owner-theme" data-owner-theme="midnight"><span style="background:linear-gradient(120deg,#1d1237,#633fa1)"></span>Midnight</button><button class="owner-theme" data-owner-theme="halloween"><span style="background:radial-gradient(circle at 75% 25%,#ff9b38,#27113e 55%,#080912)"></span>🎃 Halloween</button><button class="owner-theme" data-owner-theme="winter"><span style="background:linear-gradient(135deg,#071c35,#b9eaff 55%,#164c82)"></span>❄️ Winter</button><button class="owner-theme" data-owner-theme="royal"><span style="background:linear-gradient(135deg,#21102e,#b88a3d,#090b14)"></span>♛ Royal Gold</button><button class="owner-theme" data-owner-theme="aurora"><span style="background:repeating-linear-gradient(135deg,#ffdd4a 0 7px,#ff6b35 7px 14px,#ff4e91 14px 21px,#845bff 21px 28px)"></span>🎨 Tooniverse</button><button class="owner-theme" data-owner-theme="cyber"><span style="background:linear-gradient(120deg,#05070e,#00f0ff,#ff2bd6)"></span>Cyberpunk</button><button class="owner-theme" data-owner-theme="christmas"><span style="background:linear-gradient(120deg,#092c25,#d82f45,#d8c58a)"></span>🎄 Новый год</button></div>
       <div class="owner-line"><div><strong>Акцентный цвет</strong><small>Цвет кнопок и выделений</small></div><select id="ownerAccent" class="owner-select"><option value="blue">Электрик-синий</option><option value="cyan">Ледяной бирюзовый</option><option value="violet">Фиолетовый</option><option value="gold">Золотой</option><option value="mint">Мятный</option></select></div>
       <div class="owner-line"><div><strong>Прозрачность карточек</strong><small>От плотных до стеклянных</small></div><input id="ownerOpacity" type="range" min="45" max="100" step="5" value="76" class="owner-range"></div>
       <div class="owner-line"><div><strong>Скругление карточек</strong><small>Углы интерфейса</small></div><input id="ownerRadius" type="range" min="8" max="26" step="2" value="15" class="owner-range"></div>
@@ -2894,8 +2957,8 @@
       document.addEventListener("keydown",e=>{if(e.key==="Escape")closeOwner();});
       ownerAll(".owner-tab").forEach(b=>b.addEventListener("click",()=>{ownerAll(".owner-tab").forEach(x=>x.classList.toggle("active",x===b));ownerAll(".owner-page").forEach(x=>x.classList.toggle("active",x.id==="owner-page-"+b.dataset.ownerTab));if(b.dataset.ownerTab==="stats")void loadServerStats();}));
       function applyPrefs(){
-        const theme=read("theme","default"),palettes={default:{bg:"#0d1118",panel:"#151b26",panel2:"#1b2432",blue:"#4f8cff"},arctic:{bg:"#0a1421",panel:"#112238",panel2:"#18304b",blue:"#73adff"},midnight:{bg:"#100d19",panel:"#1b1528",panel2:"#28203b",blue:"#a68aff"},halloween:{bg:"#100b18",panel:"#21142d",panel2:"#30203e",blue:"#ff8a30"},winter:{bg:"#071522",panel:"#10273a",panel2:"#18384f",blue:"#8bdcff"},royal:{bg:"#100f16",panel:"#211d29",panel2:"#30283a",blue:"#e9c778"},aurora:{bg:"#07151b",panel:"#10252b",panel2:"#19343b",blue:"#42d9b0"},cyber:{bg:"#070910",panel:"#111522",panel2:"#1c2032",blue:"#00e5ff"},christmas:{bg:"#081710",panel:"#10271d",panel2:"#18382a",blue:"#e14b5c"}};
-        const activeTheme=ownerAuthorized?theme:"default";const p=palettes[activeTheme]||palettes.default;Object.entries(p).forEach(([k,v])=>document.documentElement.style.setProperty("--"+k,v));document.body.classList.remove("owner-theme-halloween","owner-theme-winter","owner-theme-royal","owner-theme-aurora","owner-theme-cyber","owner-theme-christmas","owner-theme-arctic","owner-theme-midnight");if(activeTheme!=="default")document.body.classList.add("owner-theme-"+activeTheme);renderThemeDecor(activeTheme);
+        const theme=read("theme","default"),palettes={default:{bg:"#0d1118",panel:"#151b26",panel2:"#1b2432",blue:"#4f8cff"},arctic:{bg:"#0a1421",panel:"#112238",panel2:"#18304b",blue:"#73adff"},midnight:{bg:"#100d19",panel:"#1b1528",panel2:"#28203b",blue:"#a68aff"},halloween:{bg:"#100b18",panel:"#21142d",panel2:"#30203e",blue:"#ff8a30"},winter:{bg:"#071522",panel:"#10273a",panel2:"#18384f",blue:"#8bdcff"},royal:{bg:"#100f16",panel:"#211d29",panel2:"#30283a",blue:"#e9c778"},aurora:{bg:"#21143b",panel:"#32204e",panel2:"#45275f",blue:"#ffdf4f"},cyber:{bg:"#070910",panel:"#111522",panel2:"#1c2032",blue:"#00e5ff"},christmas:{bg:"#081710",panel:"#10271d",panel2:"#18382a",blue:"#e14b5c"}};
+        const activeTheme=ownerAuthorized?theme:"default";const p=palettes[activeTheme]||palettes.default;Object.entries(p).forEach(([k,v])=>document.documentElement.style.setProperty("--"+k,v));document.body.classList.remove("owner-theme-halloween","owner-theme-winter","owner-theme-royal","owner-theme-aurora","owner-theme-cyber","owner-theme-christmas","owner-theme-arctic","owner-theme-midnight","owner-theme-comic");if(activeTheme!=="default")document.body.classList.add("owner-theme-"+activeTheme);else if(ownerAuthorized)document.body.classList.add("owner-theme-comic");renderThemeDecor(activeTheme==="default"&&ownerAuthorized?"comic":activeTheme);
         const accents={blue:"#4f8cff",cyan:"#48d7e8",violet:"#a68aff",gold:"#e9c778",mint:"#62d9ae"};
         const accent=read("accent","blue");document.documentElement.style.setProperty("--blue",accents[accent]||accents.blue);
         ownerQuery("#ownerAccent").value=accent;
@@ -2907,7 +2970,7 @@
         document.documentElement.style.setProperty("--owner-opacity",String(opacity/100));document.documentElement.style.setProperty("--owner-radius",radius+"px");document.documentElement.style.setProperty("--owner-glow",glow?"1":"0");
         ownerQuery("#ownerOpacity").value=opacity;ownerQuery("#ownerRadius").value=radius;ownerQuery("#ownerDensity").value=density;
         ownerQuery("#ownerGlass").checked=glass;ownerQuery("#ownerMotion").checked=motion;ownerQuery("#ownerGlow").checked=glow;ownerQuery("#ownerAccentGlow").checked=accentGlow;
-        ownerQuery("#ownerStudioResult").textContent="Тема: "+({default:"Obsidian",arctic:"Arctic Blue",midnight:"Midnight",halloween:"Halloween",winter:"Winter",royal:"Royal Gold",aurora:"Aurora",cyber:"Cyberpunk",christmas:"Новый год"}[theme]||"Obsidian")+" · акцент: "+({blue:"синий",cyan:"бирюзовый",violet:"фиолетовый",gold:"золотой",mint:"мятный"}[accent]||"синий")+" · прозрачность "+opacity+"% · скругление "+radius+" px. Настройки сохранены на этом устройстве.";
+        ownerQuery("#ownerStudioResult").textContent="Тема: "+({default:"Comic Pop",arctic:"Arctic Blue",midnight:"Midnight",halloween:"Halloween",winter:"Winter",royal:"Royal Gold",aurora:"Tooniverse",cyber:"Cyberpunk",christmas:"Новый год"}[theme]||"Obsidian")+" · акцент: "+({blue:"синий",cyan:"бирюзовый",violet:"фиолетовый",gold:"золотой",mint:"мятный"}[accent]||"синий")+" · прозрачность "+opacity+"% · скругление "+radius+" px. Настройки сохранены на этом устройстве.";
       }
       function noteCustomization(){write("customizations",read("customizations",0)+1);applyPrefs();}
       ownerAll(".owner-theme").forEach(b=>b.addEventListener("click",()=>{write("theme",b.dataset.ownerTheme);noteCustomization();}));
