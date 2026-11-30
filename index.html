@@ -1573,6 +1573,10 @@
     @media (prefers-reduced-motion:reduce) {
       body.owner-theme-aurora *,body.owner-theme-aurora *:before,body.owner-theme-aurora *:after { transition:none!important;animation:none!important; }
     }
+    /* Countdown progress is visible to every user, including the default interface. */
+    .owner-next-progress { grid-column:1/-1;height:5px;margin-top:8px;overflow:hidden;border:1px solid var(--line);border-radius:999px;background:rgba(127,153,190,.18); }
+    .owner-next-progress span { display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--blue),#7fc7ff);transition:width .35s ease; }
+    #nextStatus { font-variant-numeric:tabular-nums; }
   </style>
   <!-- schedule-build: 2026-10-21-course3-integration-v1 -->
 </head>
@@ -2668,8 +2672,8 @@
       const isToday = selectedDate.toDateString() === realNow.toDateString();
       const currentMins = realNow.getHours()*60 + realNow.getMinutes();
       const lessons = lessonsForSelectedDate();
-      const ownerMode = document.body.classList.contains("owner-redesign");
-      const activeLesson = ownerMode && isToday ? lessons.find(l => {
+      // Live countdown is a shared schedule feature, not an owner-only redesign feature.
+      const activeLesson = isToday ? lessons.find(l => {
         const [sh,sm]=String(l.start||"").split(":").map(Number);
         const [eh,em]=String(l.end||"").split(":").map(Number);
         return currentMins >= sh*60+sm && currentMins < eh*60+em;
@@ -2684,26 +2688,23 @@
       const meta=document.getElementById("nextMeta");
       const status=document.getElementById("nextStatus");
       const label=document.querySelector("#nextCard .next-copy .label");
-      title.textContent = next ? next.title : (ownerMode && isToday ? "На сегодня пары закончились" : "Пары не запланированы");
-      meta.textContent = next ? (ownerMode ? [next.start + "–" + (next.end||""), "ауд. " + (next.room||"не указана"), next.teacher||""].filter(Boolean).join(" · ") : `${next.start} · ауд. ${next.room}`) : "Можно немного выдохнуть";
-      if(ownerMode) {
-        if(label) label.textContent=activeLesson ? "Сейчас идёт" : "Следующая пара";
-        if(activeLesson) {
-          const [sh,sm]=activeLesson.start.split(":").map(Number),[eh,em]=activeLesson.end.split(":").map(Number);
-          const duration=Math.max(1,eh*60+em-(sh*60+sm));
-          const progress=Math.max(0,Math.min(100,((currentMins-(sh*60+sm))/duration)*100));
-          status.textContent=Math.max(0,eh*60+em-currentMins)+" мин осталось";
-          let bar=document.querySelector("#nextCard .owner-next-progress");
-          if(!bar){bar=document.createElement("div");bar.className="owner-next-progress";bar.innerHTML="<span></span>";document.getElementById("nextCard").appendChild(bar);}
-          bar.hidden=false;bar.querySelector("span").style.width=progress+"%";
-        } else {
-          status.textContent = next ? (isToday ? (function(){const [h,m]=next.start.split(":").map(Number);const delta=h*60+m-currentMins;return delta>0?"Через "+delta+" мин":"Сегодня";})() : "В этот день") : "Свободно";
-          const bar=document.querySelector("#nextCard .owner-next-progress");if(bar){bar.hidden=true;bar.querySelector("span").style.width="0%";}
-        }
+      title.textContent = next ? next.title : (isToday ? "На сегодня пары закончились" : "Пары не запланированы");
+      meta.textContent = next ? [next.start + "–" + (next.end||""), "ауд. " + (next.room||"не указана"), next.teacher||""].filter(Boolean).join(" · ") : "Можно немного выдохнуть";
+      if(label) label.textContent=activeLesson ? "Сейчас идёт" : "Ближайшая пара";
+      const card=document.getElementById("nextCard");
+      let bar=card.querySelector(".owner-next-progress");
+      if(activeLesson) {
+        const [sh,sm]=activeLesson.start.split(":").map(Number),[eh,em]=activeLesson.end.split(":").map(Number);
+        const startMins=sh*60+sm, endMins=eh*60+em;
+        const duration=Math.max(1,endMins-startMins);
+        const progress=Math.max(0,Math.min(100,((currentMins-startMins)/duration)*100));
+        const left=endMins-currentMins;
+        status.textContent=left>0 ? (left===1 ? "Осталась 1 минута" : "Осталось "+left+" мин") : "Пара заканчивается";
+        if(!bar){bar=document.createElement("div");bar.className="owner-next-progress";bar.innerHTML="<span></span>";card.appendChild(bar);}
+        bar.hidden=false;bar.querySelector("span").style.width=progress+"%";
       } else {
-        if(label) label.textContent="Ближайшая пара";
-        status.textContent = next ? (isToday ? "Сегодня" : "В этот день") : "Свободно";
-        const bar=document.querySelector("#nextCard .owner-next-progress");if(bar)bar.remove();
+        status.textContent = next ? (isToday ? (function(){const [h,m]=next.start.split(":").map(Number);const delta=h*60+m-currentMins;return delta>0?"Через "+delta+" мин":"Сейчас";})() : "В этот день") : "Свободно";
+        if(bar){bar.hidden=true;bar.querySelector("span").style.width="0%";}
       }
     }
     function renderWeekOverview() {
