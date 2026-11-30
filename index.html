@@ -2681,18 +2681,7 @@
       lessons.forEach((l,index) => {
         const card = document.createElement("article"); card.className="lesson"+(document.body.classList.contains("owner-redesign")&&currentLesson===l?" owner-current":"")+(document.body.classList.contains("owner-redesign")&&nextLesson===l?" owner-next":"");
         const badge=currentLesson===l?'<span class="status-badge">Сейчас</span>':(nextLesson===l?'<span class="status-badge next">Далее</span>':'');
-        let liveCountdown="";
-        let liveProgress="";
-        if(currentLesson===l){
-          const [sh,sm]=l.start.split(":").map(Number),[eh,em]=l.end.split(":").map(Number);
-          const startMinutes=sh*60+sm, endMinutes=eh*60+em;
-          const left=Math.max(0,endMinutes-currentMinutes);
-          const progress=Math.max(0,Math.min(100,((currentMinutes-startMinutes)/(endMinutes-startMinutes))*100));
-          liveCountdown=`<div class="lesson-live-countdown active" aria-live="polite">⏳ До конца пары: ${left} мин</div>`;
-          liveProgress=`<div class="lesson-progress" role="progressbar" aria-label="Ход пары" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(progress)}"><span style="width:${progress}%"></span></div>`;
-        }
-        else if(nextLesson===l){const [sh,sm]=l.start.split(":").map(Number);const left=Math.max(0,sh*60+sm-currentMinutes);liveCountdown=`<div class="lesson-live-countdown" aria-live="polite">⌛ До начала пары: ${left} мин</div>`;}
-        card.innerHTML = `<div class="time">${l.start}<small>до ${l.end}</small></div><div class="stripe ${l.color}"></div><div class="lesson-main">${badge}${liveCountdown}${liveProgress}<div class="lesson-head"><div class="lesson-title">${l.title}</div></div><div class="lesson-meta"><span class="tag">▣ Ауд. ${l.room}</span><span class="tag">${l.type}</span>${l.teacher ? `<span class="tag">♙ ${l.teacher}</span>` : ``}</div></div>`;
+        card.innerHTML = `<div class="time">${l.start}<small>до ${l.end}</small></div><div class="stripe ${l.color}"></div><div class="lesson-main">${badge}<div class="lesson-head"><div class="lesson-title">${l.title}</div></div><div class="lesson-meta"><span class="tag">▣ Ауд. ${l.room}</span><span class="tag">${l.type}</span>${l.teacher ? `<span class="tag">♙ ${l.teacher}</span>` : ``}</div></div>`;
         const reportRow = document.createElement("div");
         reportRow.className = "lesson-report-row";
         const reportSelect = document.createElement("select");
