@@ -1452,23 +1452,37 @@
     .theme-decor[data-theme="aurora"] .deco-art { filter:drop-shadow(3px 4px 0 #100b20); }
 
   
-    /* TOONIVERSE: a complete hand-inked cartoon world, not just an accent palette. */
+    /* TOONIVERSE v2 — storybook cartoon, deliberately distinct from Comic Pop.
+       Soft landscape colors, chunky ink, playful silhouettes, sticker-like surfaces. */
     body.owner-theme-aurora {
-      --theme-accent:#ffe36e;--theme-accent-strong:#ff8c69;--theme-accent-rgb:255,140,105;
-      --theme-tint:rgba(255,140,105,.18);--theme-border:#29203b;--theme-ink:#fff1b8;
-      --nav-accent:#ffe36e;--nav-glow:rgba(255,140,105,.65);--nav-glow-soft:rgba(128,111,255,.32);
-      background:#a8e6db!important;color:#29203b!important;
-      background-image:radial-gradient(circle,#29203b13 1.4px,transparent 1.8px),linear-gradient(180deg,#b8f1e4 0%,#d7f0a3 48%,#ffe4a0 100%)!important;
-      background-size:15px 15px,100% 100%;background-attachment:fixed;
+      --theme-accent:#ffcc55;--theme-accent-strong:#ff7f6e;--theme-accent-rgb:255,127,110;
+      --theme-tint:rgba(255,204,85,.24);--theme-border:#26352d;--theme-ink:#26352d;
+      --nav-accent:#ffcc55;--nav-glow:rgba(255,204,85,.45);--nav-glow-soft:rgba(116,204,173,.34);
+      color:#26352d!important;background:#9bded1!important;
+      background-image:
+        radial-gradient(ellipse at 12% 18%,#fff5d5 0 2px,transparent 3px),
+        radial-gradient(ellipse at 85% 29%,#fff5d5 0 2px,transparent 3px),
+        linear-gradient(180deg,#a8e7e2 0%,#d1f0c0 43%,#f8df9b 78%,#f6c98d 100%)!important;
+      background-size:34px 34px,43px 43px,100% 100%;background-attachment:fixed;
+      font-family:"Trebuchet MS","Arial Rounded MT Bold",system-ui,sans-serif!important;
     }
-    body.owner-theme-aurora,body.owner-theme-aurora * {
-      text-shadow:none;
+    body.owner-theme-aurora:before {
+      content:"";position:fixed;z-index:-1;pointer-events:none;inset:auto 0 0;height:29vh;min-height:180px;
+      background:
+        radial-gradient(ellipse at 12% 100%,#7bc99c 0 30%,transparent 31%),
+        radial-gradient(ellipse at 43% 110%,#64b98b 0 38%,transparent 39%),
+        radial-gradient(ellipse at 82% 105%,#8bd29a 0 34%,transparent 35%);
+      border-top:4px solid #26352d;
     }
+    body.owner-theme-aurora:after {
+      content:"✦";position:fixed;z-index:-1;pointer-events:none;top:82px;right:7%;font-size:clamp(34px,9vw,66px);
+      color:#ffbd53;-webkit-text-stroke:2px #26352d;transform:rotate(12deg);
+      filter:drop-shadow(3px 4px 0 #26352d);
+    }
+    body.owner-theme-aurora,body.owner-theme-aurora * { text-shadow:none; }
     body.owner-theme-aurora .app,body.owner-theme-aurora main,
-    body.owner-theme-aurora .page,body.owner-theme-aurora .tab-content {
-      color:#29203b;
-    }
-    /* Every surface gets inked edges and imperfect, storybook-like shapes. */
+    body.owner-theme-aurora .page,body.owner-theme-aurora .tab-content { color:#26352d; }
+    /* Illustrated paper cards with thick ink and offset hand-cut shadows. */
     body.owner-theme-aurora .profile-card,body.owner-theme-aurora .group-card,
     body.owner-theme-aurora .next-card,body.owner-theme-aurora .week-day-card,
     body.owner-theme-aurora .lesson,body.owner-theme-aurora .owner-card,
@@ -1477,102 +1491,88 @@
     body.owner-theme-aurora .schedule-card,body.owner-theme-aurora .day-card,
     body.owner-theme-aurora .exam-card,body.owner-theme-aurora .faq-item,
     body.owner-theme-aurora .support-card,body.owner-theme-aurora .beta-notice {
-      border:3px solid #29203b!important;border-radius:17px 14px 19px 13px!important;
-      background:#fff4d6!important;color:#29203b!important;
-      box-shadow:4px 5px 0 #29203b!important;
+      border:3px solid #26352d!important;border-radius:22px 16px 25px 17px!important;
+      background:#fff5d8!important;color:#26352d!important;
+      box-shadow:5px 6px 0 #26352d!important;
     }
+    body.owner-theme-aurora .profile-card { transform:rotate(-.35deg); }
+    body.owner-theme-aurora .next-card { background:#fff0a8!important; }
+    body.owner-theme-aurora .lesson:nth-child(odd),body.owner-theme-aurora .week-day-card:nth-child(even) { border-radius:15px 23px 16px 22px!important; }
     body.owner-theme-aurora .profile-card:before {
-      height:8px!important;border-bottom:3px solid #29203b;
-      background:repeating-linear-gradient(135deg,#ffe36e 0 12px,#ff8c69 12px 24px,#8c7bff 24px 36px,#72ded0 36px 48px)!important;
+      height:10px!important;border-bottom:3px solid #26352d;
+      background:repeating-linear-gradient(90deg,#ffcc55 0 22px,#ff8f78 22px 44px,#b6a5ed 44px 66px,#78d4b0 66px 88px)!important;
     }
-    body.owner-theme-aurora .profile-card .profile-row,
-    body.owner-theme-aurora .owner-card > * + * {
-      border-color:#d6bfa3!important;
-    }
-    /* All controls become illustrated, chunky cartoon buttons. */
+    body.owner-theme-aurora .profile-card .profile-row,body.owner-theme-aurora .owner-card > * + * { border-color:#d6c69d!important; }
     body.owner-theme-aurora button,body.owner-theme-aurora .profile-action,
     body.owner-theme-aurora .change-group,body.owner-theme-aurora .owner-action,
     body.owner-theme-aurora .owner-tab,body.owner-theme-aurora .nav-item,
     body.owner-theme-aurora select,body.owner-theme-aurora input,
     body.owner-theme-aurora textarea,body.owner-theme-aurora .segmented-control,
     body.owner-theme-aurora #todayWeek,body.owner-theme-aurora .week-nav button {
-      border:3px solid #29203b!important;border-radius:12px 10px 13px 9px!important;
-      background:#ffe36e!important;color:#29203b!important;
-      box-shadow:3px 4px 0 #29203b!important;font-weight:850!important;
+      border:3px solid #26352d!important;border-radius:15px 12px 16px 11px!important;
+      background:#ffcc55!important;color:#26352d!important;
+      box-shadow:3px 4px 0 #26352d!important;font-weight:900!important;
     }
+    body.owner-theme-aurora button:nth-of-type(3n),body.owner-theme-aurora .owner-action:nth-child(odd) { background:#ff9b83!important; }
     body.owner-theme-aurora button:active,body.owner-theme-aurora .profile-action:active,
     body.owner-theme-aurora .owner-action:active,body.owner-theme-aurora #todayWeek:active {
-      transform:translate(2px,3px)!important;box-shadow:1px 1px 0 #29203b!important;
+      transform:translate(3px,3px) rotate(0deg)!important;box-shadow:0 1px 0 #26352d!important;
     }
     body.owner-theme-aurora button.primary,body.owner-theme-aurora .primary,
     body.owner-theme-aurora #todayWeek,body.owner-theme-aurora .owner-tab.active {
-      background:#ff8c69!important;color:#29203b!important;
+      background:#ff8f78!important;color:#26352d!important;
     }
-    body.owner-theme-aurora input,body.owner-theme-aurora textarea,
-    body.owner-theme-aurora select { background:#fffdf4!important; }
+    body.owner-theme-aurora input,body.owner-theme-aurora textarea,body.owner-theme-aurora select { background:#fffdf3!important; }
     body.owner-theme-aurora input:focus,body.owner-theme-aurora textarea:focus,
-    body.owner-theme-aurora select:focus { outline:3px dashed #7563dc!important;outline-offset:3px; }
-    /* Inked typography and hand-lettered feeling throughout. */
-    body.owner-theme-aurora h1,body.owner-theme-aurora h2,
-    body.owner-theme-aurora h3,body.owner-theme-aurora h4,
-    body.owner-theme-aurora .brand,body.owner-theme-aurora .brand h1,
+    body.owner-theme-aurora select:focus { outline:3px dashed #8170cb!important;outline-offset:3px; }
+    body.owner-theme-aurora h1,body.owner-theme-aurora h2,body.owner-theme-aurora h3,
+    body.owner-theme-aurora h4,body.owner-theme-aurora .brand,body.owner-theme-aurora .brand h1,
     body.owner-theme-aurora .welcome h2,body.owner-theme-aurora .profile-title {
-      color:#29203b!important;-webkit-text-fill-color:#29203b!important;
-      font-weight:950!important;letter-spacing:-.035em;
-      text-shadow:1px 1px 0 #fff4d6,-1px -1px 0 #fff4d6,2px 3px 0 rgba(41,32,59,.12)!important;
+      color:#26352d!important;-webkit-text-fill-color:#26352d!important;
+      font-family:"Trebuchet MS","Arial Rounded MT Bold",system-ui,sans-serif!important;
+      font-weight:1000!important;letter-spacing:-.045em;
+      -webkit-text-stroke:.35px #26352d;
     }
     body.owner-theme-aurora .welcome h2 {
-      background:none!important;
-      -webkit-text-stroke:.35px #29203b;
-      text-decoration:underline wavy #ff8c69 3px;
-      text-underline-offset:7px;
+      background:none!important;text-decoration:underline wavy #ff8f78 3px;text-underline-offset:7px;
     }
-    body.owner-theme-aurora .brand h1 span:first-child { color:#7563dc!important;-webkit-text-fill-color:#7563dc!important; }
-    body.owner-theme-aurora .brand h1 span:last-child { color:#29203b!important;-webkit-text-fill-color:#29203b!important; }
-    body.owner-theme-aurora .brand .eyebrow { color:#7563dc!important; }
-    body.owner-theme-aurora p,body.owner-theme-aurora small,
-    body.owner-theme-aurora label,body.owner-theme-aurora .muted,
-    body.owner-theme-aurora .owner-muted { color:#65566f!important; }
+    body.owner-theme-aurora .brand h1 span:first-child { color:#7b69c8!important;-webkit-text-fill-color:#7b69c8!important; }
+    body.owner-theme-aurora .brand h1 span:last-child { color:#26352d!important;-webkit-text-fill-color:#26352d!important; }
+    body.owner-theme-aurora .brand .eyebrow { color:#7b69c8!important; }
+    body.owner-theme-aurora p,body.owner-theme-aurora small,body.owner-theme-aurora label,
+    body.owner-theme-aurora .muted,body.owner-theme-aurora .owner-muted { color:#5e6b56!important; }
     body.owner-theme-aurora .week-parity,body.owner-theme-aurora .week-dashboard-parity {
-      border:3px solid #29203b!important;border-radius:999px!important;
-      background:#b9e8a1!important;color:#29203b!important;box-shadow:3px 3px 0 #29203b!important;
+      border:3px solid #26352d!important;border-radius:999px!important;
+      background:#a8df9c!important;color:#26352d!important;box-shadow:3px 3px 0 #26352d!important;
     }
-    /* Tabs and navigation are part of the cartoon world too. */
     body.owner-theme-aurora .nav-item.active,body.owner-theme-aurora .nav-item.active .nav-icon {
-      color:#7563dc!important;-webkit-text-fill-color:#7563dc!important;
+      color:#7b69c8!important;-webkit-text-fill-color:#7b69c8!important;
     }
-    body.owner-theme-aurora .nav-item.active .nav-icon { filter:drop-shadow(2px 2px 0 #ff8c69)!important; }
+    body.owner-theme-aurora .nav-item.active .nav-icon { filter:drop-shadow(2px 2px 0 #ff8f78)!important; }
     body.owner-theme-aurora .logo {
-      border:3px solid #29203b!important;border-radius:25px 20px 27px 19px!important;
-      background:#ffe36e!important;color:#29203b!important;
-      box-shadow:4px 5px 0 #29203b!important;transform:rotate(-4deg);
+      border:3px solid #26352d!important;border-radius:26px 18px 24px 17px!important;
+      background:#ffcc55!important;color:#26352d!important;box-shadow:4px 5px 0 #26352d!important;
+      transform:rotate(-5deg);
     }
-    body.owner-theme-aurora .beta-notice { border-style:dashed!important;background:#fff4d6!important; }
-    body.owner-theme-aurora .beta-notice strong { color:#7563dc!important; }
+    body.owner-theme-aurora .beta-notice { border-style:dashed!important;background:#fff5d8!important; }
+    body.owner-theme-aurora .beta-notice strong { color:#7b69c8!important; }
     body.owner-theme-aurora .theme-decor { opacity:1!important; }
     body.owner-theme-aurora .theme-decor:before,body.owner-theme-aurora .theme-decor:after { filter:none!important;opacity:.22!important; }
-    body.owner-theme-aurora .theme-decor .deco-art {
-      filter:drop-shadow(3px 4px 0 #29203b)!important;opacity:1!important;
+    body.owner-theme-aurora .theme-decor .deco-art { filter:drop-shadow(3px 4px 0 #26352d)!important;opacity:1!important; }
+    body.owner-theme-aurora .theme-decor .deco-art svg { stroke-linecap:round;stroke-linejoin:round;stroke-width:3px; }
+    body.owner-theme-aurora hr,body.owner-theme-aurora .divider { border-color:#d6c69d!important;border-width:2px!important; }
+    body.owner-theme-aurora .owner-sheet,body.owner-theme-aurora .owner-modal,body.owner-theme-aurora .modal-content { background:#fff5d8!important; }
+    body.owner-theme-aurora .badge,body.owner-theme-aurora .chip,body.owner-theme-aurora .tag,body.owner-theme-aurora .group-chip {
+      border:2px solid #26352d!important;border-radius:999px!important;background:#b6e4a5!important;
+      color:#26352d!important;box-shadow:2px 2px 0 #26352d!important;font-weight:850!important;
     }
-    body.owner-theme-aurora .theme-decor .deco-art svg {
-      stroke-linecap:round;stroke-linejoin:round;
-    }
-    body.owner-theme-aurora hr,body.owner-theme-aurora .divider {
-      border-color:#d6bfa3!important;border-width:2px!important;
-    }
-    body.owner-theme-aurora .owner-sheet,body.owner-theme-aurora .owner-modal,
-    body.owner-theme-aurora .modal-content { background:#fff4d6!important; }
-    body.owner-theme-aurora .badge,body.owner-theme-aurora .chip,
-    body.owner-theme-aurora .tag,body.owner-theme-aurora .group-chip {
-      border:2px solid #29203b!important;border-radius:999px!important;
-      background:#b9e8a1!important;color:#29203b!important;box-shadow:2px 2px 0 #29203b!important;
+    @media (max-width:480px) {
+      body.owner-theme-aurora .profile-card { transform:none; }
+      body.owner-theme-aurora:after { top:70px;right:5%;font-size:38px; }
     }
     @media (prefers-reduced-motion:reduce) {
-      body.owner-theme-aurora *,body.owner-theme-aurora *:before,body.owner-theme-aurora *:after {
-        transition:none!important;animation:none!important;
-      }
+      body.owner-theme-aurora *,body.owner-theme-aurora *:before,body.owner-theme-aurora *:after { transition:none!important;animation:none!important; }
     }
-
   </style>
   <!-- schedule-build: 2026-10-21-course3-integration-v1 -->
 </head>
