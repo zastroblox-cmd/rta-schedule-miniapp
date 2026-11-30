@@ -128,6 +128,8 @@
     .lesson-head { display:flex; align-items:flex-start; gap:8px; }
     .status-badge { display:inline-flex; margin:0 0 7px; padding:4px 7px; border-radius:7px; font-size:10px; font-weight:750; color:#a8f0d8; background:rgba(79,209,161,.12); border:1px solid rgba(79,209,161,.2); }
     .status-badge.next { color:#b8d1ff; background:rgba(79,140,255,.12); border-color:rgba(79,140,255,.22); }
+    .lesson-live-countdown { display:inline-flex; align-items:center; gap:5px; width:max-content; max-width:100%; margin:0 0 8px; padding:5px 8px; border:1px solid rgba(79,140,255,.28); border-radius:8px; background:rgba(79,140,255,.11); color:#c9dcff; font-size:11px; line-height:1.25; font-weight:750; font-variant-numeric:tabular-nums; }
+    .lesson-live-countdown.active { border-color:rgba(79,209,161,.3); background:rgba(79,209,161,.12); color:#aaf0d7; }
     .lesson-meta { display:flex; flex-wrap:wrap; gap:6px; }
     .lesson-meta .tag { background:rgba(154,180,220,.075); border:1px solid rgba(190,211,245,.11); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); color:rgba(222,231,246,.82); }
     /* Небольшие полупрозрачные метки не требуют отдельных blur-слоёв на мобильных GPU. */
@@ -2676,7 +2678,10 @@
       lessons.forEach((l,index) => {
         const card = document.createElement("article"); card.className="lesson"+(document.body.classList.contains("owner-redesign")&&currentLesson===l?" owner-current":"")+(document.body.classList.contains("owner-redesign")&&nextLesson===l?" owner-next":"");
         const badge=currentLesson===l?'<span class="status-badge">Сейчас</span>':(nextLesson===l?'<span class="status-badge next">Далее</span>':'');
-        card.innerHTML = `<div class="time">${l.start}<small>до ${l.end}</small></div><div class="stripe ${l.color}"></div><div class="lesson-main">${badge}<div class="lesson-head"><div class="lesson-title">${l.title}</div></div><div class="lesson-meta"><span class="tag">▣ Ауд. ${l.room}</span><span class="tag">${l.type}</span>${l.teacher ? `<span class="tag">♙ ${l.teacher}</span>` : ``}</div></div>`;
+        let liveCountdown="";
+        if(currentLesson===l){const [eh,em]=l.end.split(":").map(Number);const left=Math.max(0,eh*60+em-currentMinutes);liveCountdown=`<div class="lesson-live-countdown active" aria-live="polite">⏳ До конца пары: ${left} мин</div>`;}
+        else if(nextLesson===l){const [sh,sm]=l.start.split(":").map(Number);const left=Math.max(0,sh*60+sm-currentMinutes);liveCountdown=`<div class="lesson-live-countdown" aria-live="polite">⌛ До начала пары: ${left} мин</div>`;}
+        card.innerHTML = `<div class="time">${l.start}<small>до ${l.end}</small></div><div class="stripe ${l.color}"></div><div class="lesson-main">${badge}${liveCountdown}<div class="lesson-head"><div class="lesson-title">${l.title}</div></div><div class="lesson-meta"><span class="tag">▣ Ауд. ${l.room}</span><span class="tag">${l.type}</span>${l.teacher ? `<span class="tag">♙ ${l.teacher}</span>` : ``}</div></div>`;
         const reportRow = document.createElement("div");
         reportRow.className = "lesson-report-row";
         const reportSelect = document.createElement("select");
