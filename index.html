@@ -1358,6 +1358,31 @@
       box-shadow:0 5px 16px rgba(var(--theme-accent-rgb),.25);
     }
 
+  
+    /* Complete theme coverage for profile actions, greeting and brand wordmark. */
+    body[class*="owner-theme-"] .profile-action {
+      border-color:var(--theme-border)!important;
+      background:linear-gradient(135deg,var(--theme-tint),rgba(var(--theme-accent-rgb),.07))!important;
+      color:var(--theme-ink)!important;
+      box-shadow:inset 0 1px rgba(255,255,255,.06),0 4px 12px rgba(var(--theme-accent-rgb),.08);
+      transition:background .18s,border-color .18s,box-shadow .18s,color .18s;
+    }
+    body[class*="owner-theme-"] .profile-action:active {
+      background:linear-gradient(135deg,var(--theme-accent),var(--theme-accent-strong))!important;
+      border-color:var(--theme-accent)!important;color:#11151d!important;
+    }
+    body[class*="owner-theme-"] .welcome h2 {
+      background:linear-gradient(100deg,var(--text) 8%,var(--theme-ink) 48%,var(--theme-accent) 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    body[class*="owner-theme-"] .brand h1 span:first-child { color:var(--theme-accent)!important; }
+    body[class*="owner-theme-"] .brand h1 span:last-child {
+      color:var(--theme-ink);
+      transition:color .18s;
+    }
+    body[class*="owner-theme-"] .brand-title-divider { color:rgba(var(--theme-accent-rgb),.6)!important; }
+    body[class*="owner-theme-"] .brand .eyebrow { color:var(--theme-accent); }
+
   </style>
   <!-- schedule-build: 2026-10-21-course3-integration-v1 -->
 </head>
