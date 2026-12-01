@@ -91,7 +91,7 @@
       if(seen.has(key))return false; seen.add(key); return true;
     }).map(x=>({
       start:x.start,end:x.end,title:x.title,type:x.type||"Занятие",
-      room:x.room||"Уточняется накануне",teacher:x.teacher||"",
+      room:x.room||"Уточняется накануне",teacher:x.teacher||x.teacher_name||x.teacherName||x.lecturer||x.instructor||x.professor||"",
       dates:Array.isArray(x.dates)?x.dates.join(", "):"",
       color:(x.type||"").includes("Физкультура")?"green":"blue",note:x.note||""
     })).sort((a,b)=>a.start.localeCompare(b.start));
