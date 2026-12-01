@@ -44,7 +44,7 @@
       return true;
     }).map(item => ({
       start: item.start, end: item.end, title: item.title, type: item.type || "Занятие",
-      room: item.room || "Уточняется накануне", teacher: item.teacher || "",
+      room: item.room || "Уточняется накануне", teacher: item.teacher || item.teacher_name || item.teacherName || item.lecturer || item.instructor || item.professor || "",
       dates: Array.isArray(item.dates) ? item.dates.join(", ") : "",
       color: (item.type || "").includes("Физкультура") ? "green" : "blue",
       note: item.note || ""
