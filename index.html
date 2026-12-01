@@ -134,7 +134,7 @@
     .lesson-progress span { display:block; height:100%; width:0; border-radius:inherit; background:linear-gradient(90deg,#35bd91,#79e2bd); box-shadow:0 0 10px rgba(79,209,161,.28); transition:width .5s linear; }
     @media (prefers-reduced-motion: reduce) { .lesson-progress span { transition:none; } }
     .lesson-meta { display:flex; flex-wrap:wrap; gap:6px; }
-    .lesson-meta .tag { background:rgba(154,180,220,.075); border:1px solid rgba(190,211,245,.11); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); color:rgba(222,231,246,.82); }
+    .lesson-meta .teacher-tag { display:inline-flex; visibility:visible; opacity:1; color:#d5e5ff; }\n    .lesson-meta .tag { background:rgba(154,180,220,.075); border:1px solid rgba(190,211,245,.11); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); color:rgba(222,231,246,.82); }
     /* Небольшие полупрозрачные метки не требуют отдельных blur-слоёв на мобильных GPU. */
     @media (max-width: 520px) {
       .lesson-meta .tag { backdrop-filter:none; -webkit-backdrop-filter:none; }
@@ -2681,7 +2681,8 @@
       lessons.forEach((l,index) => {
         const card = document.createElement("article"); card.className="lesson"+(document.body.classList.contains("owner-redesign")&&currentLesson===l?" owner-current":"")+(document.body.classList.contains("owner-redesign")&&nextLesson===l?" owner-next":"");
         const badge=currentLesson===l?'<span class="status-badge">Сейчас</span>':(nextLesson===l?'<span class="status-badge next">Далее</span>':'');
-        card.innerHTML = `<div class="time">${l.start}<small>до ${l.end}</small></div><div class="stripe ${l.color}"></div><div class="lesson-main">${badge}<div class="lesson-head"><div class="lesson-title">${l.title}</div></div><div class="lesson-meta"><span class="tag">▣ Ауд. ${l.room}</span><span class="tag">${l.type}</span>${l.teacher ? `<span class="tag">♙ ${l.teacher}</span>` : ``}</div></div>`;
+        const teacherName = String(l.teacher || l.teacher_name || l.teacherName || l.lecturer || l.instructor || l.professor || "").trim();
+        card.innerHTML = `<div class="time">${l.start}<small>до ${l.end}</small></div><div class="stripe ${l.color}"></div><div class="lesson-main">${badge}<div class="lesson-head"><div class="lesson-title">${l.title}</div></div><div class="lesson-meta"><span class="tag">▣ Ауд. ${l.room}</span><span class="tag">${l.type}</span>${teacherName ? `<span class="tag teacher-tag">♙ ${teacherName}</span>` : ``}</div></div>`;
         const reportRow = document.createElement("div");
         reportRow.className = "lesson-report-row";
         const reportSelect = document.createElement("select");
