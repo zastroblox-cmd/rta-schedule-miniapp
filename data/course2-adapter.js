@@ -14,6 +14,19 @@ function parity(d){
  const n=Math.round((monday-anchor)/604800000);
  return ((n%2)+2)%2===0?"нечётная неделя":"чётная неделя";
 }
+function resolveTeacher(lesson,group,day,weekParity){
+ const direct=lesson.teacher||lesson.teacher_name||lesson.teacherName||lesson.lecturer||lesson.instructor||lesson.professor;
+ if(typeof direct==="string"&&direct.trim())return direct.trim();
+ const rows=draft.lessons.filter(x=>x.group===group&&String(x.title||"").trim()===String(lesson.title||"").trim()&&String(x.teacher||x.teacher_name||x.teacherName||x.lecturer||x.instructor||x.professor||"").trim());
+ const teacherOf=x=>String(x.teacher||x.teacher_name||x.teacherName||x.lecturer||x.instructor||x.professor||"").trim();
+ const exactTime=rows.filter(x=>x.start===lesson.start&&x.end===lesson.end);
+ const sameDay=exactTime.filter(x=>Number(x.day)===day&&(!x.parity||x.parity===weekParity));
+ const preferred=sameDay.length?sameDay:exactTime;
+ const preferredNames=[...new Set(preferred.map(teacherOf).filter(Boolean))];
+ if(preferredNames.length===1)return preferredNames[0];
+ const allNames=[...new Set(rows.map(teacherOf).filter(Boolean))];
+ return allNames.length===1?allNames[0]:"";
+}
 function getLessonsForDate(group,value){
  if(!draft||!GROUPS.includes(group))return[];
  const d=dayOnly(value);
@@ -27,7 +40,7 @@ function getLessonsForDate(group,value){
  rows=rows.filter(x=>x.title==="Курсовой час"||!courseHourSlots.has(x.start+"|"+x.end));
  const seen=new Set();
  return rows.filter(x=>{const k=[x.start,x.end,x.title,x.type,x.teacher,x.room].join("|");if(seen.has(k))return false;seen.add(k);return true;})
- .map(x=>({start:x.start,end:x.end,title:x.title,type:x.type||"Занятие",room:x.room||"Уточняется накануне",teacher:x.teacher||x.teacher_name||x.teacherName||x.lecturer||x.instructor||x.professor||"",dates:Array.isArray(x.dates)?x.dates.join(", "):"",color:(x.type||"").includes("Физкультура")?"green":"blue",note:(x.note&&/логике Mini App/i.test(x.note))?"":(x.note||"")}))
+ .map(x=>({start:x.start,end:x.end,title:x.title,type:x.type||"Занятие",room:x.room||"Уточняется накануне",teacher:resolveTeacher(x,group,day,p),dates:Array.isArray(x.dates)?x.dates.join(", "):"",color:(x.type||"").includes("Физкультура")?"green":"blue",note:(x.note&&/логике Mini App/i.test(x.note))?"":(x.note||"")}))
  .sort((a,b)=>a.start.localeCompare(b.start));
 }
 root.Course2Schedule={groups:GROUPS.slice(),setDraft(data){if(!data||!Array.isArray(data.lessons))throw Error("Некорректные данные 2-го курса");draft=data;},getLessonsForDate,get loaded(){return !!draft&&Array.isArray(draft.lessons);}};

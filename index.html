@@ -3793,7 +3793,7 @@
       window.Course2ScheduleReady = false;
       window.Course2ScheduleSource = "loading";
     const course2Script = document.createElement("script");
-    course2Script.src = "./data/course2-adapter.js?v=20261022";
+    course2Script.src = "./data/course2-adapter.js?v=20261201";
     course2Script.onload = async () => {
       try {
         await primeFastScheduleCache("rta-law-course2-cache-v1", null, draft => window.Course2Schedule.setDraft(draft), source => {
