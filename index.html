@@ -321,6 +321,7 @@
     .theme-decor .f22 {--snow-left:74%;--snow-size:17px;--snow-opacity:.7;--snow-duration:16s;--snow-delay:-10s}
     @keyframes snowfallDrop { 0% { transform:translate3d(0,-12vh,0) rotate(0deg); } 50% { transform:translate3d(22px,55vh,0) rotate(180deg); } 100% { transform:translate3d(-12px,115vh,0) rotate(360deg); } }
     @media (prefers-reduced-motion:reduce) { .theme-decor .snowflake { animation:none; top:var(--snow-static-top,22%); } }
+    .exams-header{display:flex;align-items:center;gap:14px;margin-bottom:18px}.exams-header .exams-icon{flex:0 0 58px;margin:0}.exam-schedule-list{display:grid;gap:10px}.exam-day{padding:13px;border:1px solid rgba(139,183,255,.15);border-radius:15px;background:rgba(255,255,255,.025)}.exam-day-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.exam-date{font-size:13px;font-weight:800}.exam-day-name{font-size:10px;color:var(--muted)}.exam-item{display:flex;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}.exam-item:first-child{border-top:0}.exam-time{min-width:49px;color:#8bb7ff;font-size:12px;font-weight:800}.exam-item-main{min-width:0}.exam-kind{display:inline-block;margin-bottom:4px;padding:3px 6px;border-radius:6px;background:rgba(139,183,255,.1);color:#9bc0ff;font-size:9px;font-weight:800;letter-spacing:.04em}.exam-subject{font-size:13px;font-weight:700;line-height:1.4}.exam-meta{margin-top:4px;color:var(--muted);font-size:11px;line-height:1.45}.exam-source-note{margin-top:14px!important;font-size:10px!important;text-align:left!important}
     .exams-panel { display:none; padding:22px 18px; border:1px solid rgba(79,140,255,.17); border-radius:20px; background:linear-gradient(145deg,rgba(28,43,65,.82),rgba(21,27,38,.96)); text-align:center; }
     .exams-panel.open { display:block; }
     .exams-icon { width:58px; height:58px; display:grid; place-items:center; margin:0 auto 14px; border-radius:18px; color:#8bb7ff; background:rgba(79,140,255,.11); border:1px solid rgba(79,140,255,.2); box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 24px rgba(79,140,255,.08); }
@@ -1776,10 +1777,10 @@
       </div>
       <section id="weekOverview" class="week-overview" style="display:none" aria-label="Обзор недели"></section>
     </div>
-    <section id="examsPanel" class="exams-panel" aria-label="Экзамены">
-      <div class="exams-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M14 3.5v4h4M9 12h5M9 16h5"/></svg></div>
-      <h2>Экзамены</h2>
-      <p>Раздел пока не заполнен. Добавим расписание сессии, когда появятся официальные даты и аудитории.</p>
+    <section id="examsPanel" class="exams-panel" aria-label="Экзамены" style="text-align:left">
+      <div class="exams-header"><div class="exams-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M14 3.5v4h4M9 12h5M9 16h5"/></svg></div><div><h2 id="examScheduleTitle" style="margin:0">Сессия</h2><p style="margin:5px 0 0;text-align:left">Осенний семестр 2026/2027 · даты из расписания ПА от 25 ноября 2026 г.</p></div></div>
+      <div id="examScheduleList" class="exam-schedule-list" aria-live="polite"></div>
+      <p class="exam-source-note">Источник: расписание промежуточной аттестации очной формы обучения, утверждено 25.11.2026.</p>
     </section>
   </main>
 
@@ -3034,6 +3035,44 @@
     }
     document.getElementById("scheduleChangeNotificationToggle").addEventListener("click", toggleScheduleChangeNotifications);
 
+    const EXAM_SCHEDULES = {
+      "Ю603/О-2503": [
+        {date:"2027-01-11",time:"10:10",kind:"ЗАЧЁТ",subject:"Корпоративное право",teacher:"проф. С. А. Деханов",room:"218В"},
+        {date:"2027-01-12",time:"10:10",kind:"ЗАЧЁТ",subject:"Судебная система Российской Федерации",teacher:"т.пр. Е. Ю. Евланова",room:"218В"},
+        {date:"2027-01-13",time:"08:30",kind:"ЗАЧЁТ",subject:"Основы военной подготовки (дисциплина по выбору)",teacher:"доц. В. В. Палей",room:"105"},
+        {date:"2027-01-14",time:"10:10",kind:"ЗАЧЁТ",subject:"Русский язык как иностранный (СНГ)",teacher:"зав. каф. О. Н. Топтыгина",room:"401"},
+        {date:"2027-01-14",time:"12:20",kind:"ЗАЧЁТ",subject:"Основы военной подготовки (дисциплина по выбору)",teacher:"доц. В. В. Палей",room:"105"},
+        {date:"2027-01-18",time:"10:10–11:40",kind:"КОНСУЛЬТАЦИЯ",subject:"Гражданское право",teacher:"доц. Е. С. Недосекова",room:"213В"},
+        {date:"2027-01-19",time:"10:10–11:40",kind:"КОНСУЛЬТАЦИЯ",subject:"Экологическое право",teacher:"доц. А. А. Шорохова",room:"214В"},
+        {date:"2027-01-20",time:"10:10",kind:"ЭКЗАМЕН",subject:"Гражданское право",teacher:"доц. Е. С. Недосекова",room:"207В"},
+        {date:"2027-01-21",time:"12:20",kind:"ЭКЗАМЕН",subject:"Экологическое право",teacher:"доц. А. А. Шорохова",room:"218В"},
+        {date:"2027-01-22",time:"12:20–13:50",kind:"КОНСУЛЬТАЦИЯ",subject:"Экологическое право",teacher:"доц. В. В. Андрианова",room:"213В"},
+        {date:"2027-01-23",time:"10:10",kind:"ЭКЗАМЕН",subject:"Экологическое право",teacher:"доц. В. В. Андрианова",room:"415В"},
+        {date:"2027-01-25",time:"12:20–13:50",kind:"КОНСУЛЬТАЦИЯ",subject:"Гражданское право",teacher:"проф. А. Е. Кирпичев",room:"307В"},
+        {date:"2027-01-26",time:"10:10",kind:"ЭКЗАМЕН",subject:"Гражданское право",teacher:"проф. А. Е. Кирпичев",room:"214В"},
+        {date:"2027-01-27",time:"12:20–13:50",kind:"КОНСУЛЬТАЦИЯ",subject:"Уголовное право",teacher:"ст. пр. О. Н. Седукина",room:"307В"},
+        {date:"2027-01-28",time:"10:10–11:40",kind:"ЭКЗАМЕН",subject:"Уголовное право",teacher:"ст. пр. О. Н. Седукина",room:"218В"},
+        {date:"2027-01-29",time:"12:20–13:50",kind:"КОНСУЛЬТАЦИЯ",subject:"Уголовное право",teacher:"доц. М. А. Вершкова",room:"не указана в документе"},
+        {date:"2027-01-30",time:"10:10",kind:"ЭКЗАМЕН",subject:"Уголовное право",teacher:"доц. М. А. Вершкова",room:"405В"}
+      ]
+    };
+    function renderExamSchedule(){
+      const root=document.getElementById("examScheduleList"); if(!root)return;
+      const group=String(currentGroup||"").replace(/\\/g,"").toUpperCase();
+      const key=Object.keys(EXAM_SCHEDULES).find(k=>k.toUpperCase()===group || (group.includes("2503")&&group.startsWith("Ю")));
+      const items=key?EXAM_SCHEDULES[key]:[];
+      const title=document.getElementById("examScheduleTitle"); if(title) title.textContent="Сессия · "+(group||"выбранная группа");
+      if(!items.length){root.innerHTML='<div class="exam-day"><div class="exam-subject">Расписание для этой группы пока не добавлено</div><div class="exam-meta">Сейчас внесено официальное расписание ЮФ 2503. Другие группы добавляются из утверждённого документа.</div></div>';return;}
+      const months=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+      const weekdays=["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"];
+      const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+      const grouped={}; items.forEach(item=>{(grouped[item.date] ||= []).push(item);});
+      root.innerHTML=Object.keys(grouped).sort().map(date=>{
+        const d=new Date(date+"T12:00:00"); const label=d.getDate()+" "+months[d.getMonth()]+" 2027";
+        return '<article class="exam-day"><div class="exam-day-head"><span class="exam-date">'+label+'</span><span class="exam-day-name">'+weekdays[d.getDay()]+'</span></div>'+
+          grouped[date].sort((a,b)=>a.time.localeCompare(b.time)).map(item=>'<div class="exam-item"><div class="exam-time">'+esc(item.time)+'</div><div class="exam-item-main"><span class="exam-kind">'+esc(item.kind)+'</span><div class="exam-subject">'+esc(item.subject)+'</div><div class="exam-meta">'+esc(item.teacher)+' · ауд. '+esc(item.room)+'</div></div></div>').join("")+'</article>';
+      }).join("");
+    }
     function showTab(tab) {
       selectedTab=tab;
       const profile=tab==="profile";
@@ -3042,6 +3081,7 @@
       const nonSchedule=profile||exams;
       document.getElementById("profilePanel").classList.toggle("open",profile);
       document.getElementById("examsPanel").classList.toggle("open",exams);
+      if(exams) renderExamSchedule();
       document.getElementById("scheduleContent").style.display=nonSchedule?"none":"block";
       document.getElementById("scheduleGroupCard").style.display=nonSchedule?"none":"flex";
       document.getElementById("dayView").style.display=week?"none":"block";
