@@ -3087,7 +3087,7 @@
           const label=d.getDate()+" "+months[d.getMonth()];
           const kind=/экзамен/i.test(text)?"ЭКЗАМЕН":/консультац/i.test(text)?"КОНСУЛЬТАЦИЯ":/зач[её]т/i.test(text)?"ЗАЧЁТ":/защит[аы]/i.test(text)?"ЗАЩИТА РАБОТЫ":"АТТЕСТАЦИЯ";
           const time=(text.match(/^\s*(\d{1,2}[.:]\d{2}(?:\s*[-–]\s*\d{1,2}[.:]\d{2})?)/)||[])[1]||"Время не указано";
-          const detail=text.replace(/^\s*\d{1,2}[.:]\d{2}(?:\s*[-–]\s*\d{1,2}[.:]\d{2})?\s*/,"");
+          const detail=text.replace(/^\s*\d{1,2}[.:]\d{2}(?:\s*[-–]\s*\d{1,2}[.:]\d{2})?\s*/,"").replace(/^\s*(?:консультация\s*\.?|экзамен\s*\.?|зач[её]т(?:\s*[.*])*(?:\s*\*)?|защита\s*курсовой\s*работы\s*по\s*дисциплине\s*)\s*/i,"").trim();
           return '<article class="exam-day exam-list-row"><div class="exam-item"><div class="exam-time">'+esc(time)+'</div><div class="exam-item-main"><div class="exam-date">'+label+' · '+weekdays[d.getDay()]+'</div><span class="exam-kind">'+kind+'</span><div class="exam-subject">'+esc(detail)+'</div></div></div></article>';
         }).join("");
       }catch(error){
