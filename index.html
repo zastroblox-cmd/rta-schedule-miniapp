@@ -3050,7 +3050,7 @@
       }
       return examSchedulePromise;
     }
-    function examGroupKey(current){
+    function examGroupKey(current,schedule){
       const group=String(current||"").toUpperCase().replace(/Ё/g,"Е");
       const year=(group.match(/(?:О-|-)(\d{4})\s*$/)||group.match(/(\d{4})\s*$/)||[])[1];
       if(!year) return null;
@@ -3061,7 +3061,7 @@
       else if(group.startsWith("Э")) prefix="Эб";
       else if(group.startsWith("М")) prefix="Мб";
       if(!prefix) return null;
-      return prefix+"/о-"+year;
+      return Object.keys(schedule.groups).find(key=>key.startsWith(prefix)&&key.endsWith("/о-"+year))||null;
     }
     async function renderExamSchedule(){
       const root=document.getElementById("examScheduleList"); if(!root)return;
@@ -3071,7 +3071,7 @@
       root.innerHTML='<div class="exam-day"><div class="exam-subject">Загружаю расписание…</div></div>';
       try{
         const schedule=await loadExamSchedules();
-        const key=examGroupKey(group);
+        const key=examGroupKey(group,schedule);
         const entries=key&&schedule.groups[key] ? schedule.groups[key] : [];
         if(!entries.length){
           root.innerHTML='<div class="exam-day"><div class="exam-subject">В исходном документе не найдено расписание для этой группы</div><div class="exam-meta">Проверь выбранную группу. Пустые данные не заменяются расписанием другой группы.</div></div>';
