@@ -3080,39 +3080,19 @@
         const months=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
         const weekdays=["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"];
         const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-        const grouped={};
-        entries.forEach(entry=>{const [date,index]=entry;(grouped[date] ||= []).push(schedule.events[index]);});
-        root.innerHTML=Object.keys(grouped).sort().map(date=>{
+        const rows=entries.map(([date,index])=>({date,text:schedule.events[index]})).filter(row=>row.text);
+        rows.sort((a,b)=>a.date.localeCompare(b.date)||String(a.text).localeCompare(String(b.text),"ru"));
+        root.innerHTML=rows.map(({date,text})=>{
           const d=new Date(date+"T12:00:00");
           const label=d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear();
-          const cards=grouped[date].map(text=>{
-            const kind=/экзамен/i.test(text)?"ЭКЗАМЕН":/консультац/i.test(text)?"КОНСУЛЬТАЦИЯ":/зач[её]т/i.test(text)?"ЗАЧЁТ":/защит[аы]/i.test(text)?"ЗАЩИТА РАБОТЫ":"АТТЕСТАЦИЯ";
-            const time=(text.match(/^\s*(\d{1,2}\.\d{2}(?:\s*[-–]\s*\d{1,2}\.\d{2})?)/)||[])[1]||"Время не указано";
-            const detail=text.replace(/^\s*\d{1,2}\.\d{2}(?:\s*[-–]\s*\d{1,2}\.\d{2})?\s*/,"");
-            return '<div class="exam-item"><div class="exam-time">'+esc(time)+'</div><div class="exam-item-main"><span class="exam-kind">'+kind+'</span><div class="exam-subject">'+esc(detail)+'</div></div></div>';
-          }).join("");
-          return '<article class="exam-day"><div class="exam-day-head"><span class="exam-date">'+label+'</span><span class="exam-day-name">'+weekdays[d.getDay()]+'</span></div>'+cards+'</article>';
+          const kind=/экзамен/i.test(text)?"ЭКЗАМЕН":/консультац/i.test(text)?"КОНСУЛЬТАЦИЯ":/зач[её]т/i.test(text)?"ЗАЧЁТ":/защит[аы]/i.test(text)?"ЗАЩИТА РАБОТЫ":"АТТЕСТАЦИЯ";
+          const time=(text.match(/^\s*(\d{1,2}[.:]\d{2}(?:\s*[-–]\s*\d{1,2}[.:]\d{2})?)/)||[])[1]||"Время не указано";
+          const detail=text.replace(/^\s*\d{1,2}[.:]\d{2}(?:\s*[-–]\s*\d{1,2}[.:]\d{2})?\s*/,"");
+          return '<article class="exam-day exam-list-row"><div class="exam-item"><div class="exam-time">'+esc(time)+'</div><div class="exam-item-main"><div class="exam-date">'+label+' · '+weekdays[d.getDay()]+'</div><span class="exam-kind">'+kind+'</span><div class="exam-subject">'+esc(detail)+'</div></div></div></article>';
         }).join("");
       }catch(error){
         root.innerHTML='<div class="exam-day"><div class="exam-subject">Не удалось загрузить расписание</div><div class="exam-meta">Попробуй открыть вкладку ещё раз при стабильном интернете.</div></div>';
       }
-    }
-    function renderExamSchedule(){
-      const root=document.getElementById("examScheduleList"); if(!root)return;
-      const group=String(currentGroup||"").replace(/\\/g,"").toUpperCase();
-      const key=Object.keys(EXAM_SCHEDULES).find(k=>k.toUpperCase()===group || (group.includes("2503")&&group.startsWith("Ю")));
-      const items=key?EXAM_SCHEDULES[key]:[];
-      const title=document.getElementById("examScheduleTitle"); if(title) title.textContent="Сессия · "+(group||"выбранная группа");
-      if(!items.length){root.innerHTML='<div class="exam-day"><div class="exam-subject">Расписание для этой группы пока не добавлено</div><div class="exam-meta">Сейчас внесено официальное расписание ЮФ 2503. Другие группы добавляются из утверждённого документа.</div></div>';return;}
-      const months=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
-      const weekdays=["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"];
-      const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-      const grouped={}; items.forEach(item=>{(grouped[item.date] ||= []).push(item);});
-      root.innerHTML=Object.keys(grouped).sort().map(date=>{
-        const d=new Date(date+"T12:00:00"); const label=d.getDate()+" "+months[d.getMonth()]+" 2027";
-        return '<article class="exam-day"><div class="exam-day-head"><span class="exam-date">'+label+'</span><span class="exam-day-name">'+weekdays[d.getDay()]+'</span></div>'+
-          grouped[date].sort((a,b)=>a.time.localeCompare(b.time)).map(item=>'<div class="exam-item"><div class="exam-time">'+esc(item.time)+'</div><div class="exam-item-main"><span class="exam-kind">'+esc(item.kind)+'</span><div class="exam-subject">'+esc(item.subject)+'</div><div class="exam-meta">'+esc(item.teacher)+' · ауд. '+esc(item.room)+'</div></div></div>').join("")+'</article>';
-      }).join("");
     }
     function showTab(tab) {
       selectedTab=tab;
