@@ -1780,7 +1780,7 @@
     <section id="examsPanel" class="exams-panel" aria-label="Экзамены" style="text-align:left">
       <div class="exams-header"><div class="exams-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M14 3.5v4h4M9 12h5M9 16h5"/></svg></div><div><h2 id="examScheduleTitle" style="margin:0">Сессия</h2><p style="margin:5px 0 0;text-align:left">Осенний семестр 2026/2027 · даты из расписания ПА от 25 ноября 2026 г.</p></div></div>
       <div id="examScheduleList" class="exam-schedule-list" aria-live="polite"></div>
-      <p class="exam-source-note">Источник: расписание промежуточной аттестации очной формы обучения, утверждено 25.11.2026.</p>
+      <p class="exam-source-note">Источник: расписание промежуточной аттестации осеннего семестра 2026/2027. В исходном документе есть разделы с пометкой «Проект».</p>
     </section>
   </main>
 
@@ -3035,27 +3035,68 @@
     }
     document.getElementById("scheduleChangeNotificationToggle").addEventListener("click", toggleScheduleChangeNotifications);
 
-    const EXAM_SCHEDULES = {
-      "Ю603/О-2503": [
-        {date:"2027-01-11",time:"10:10",kind:"ЗАЧЁТ",subject:"Корпоративное право",teacher:"проф. С. А. Деханов",room:"218В"},
-        {date:"2027-01-12",time:"10:10",kind:"ЗАЧЁТ",subject:"Судебная система Российской Федерации",teacher:"т.пр. Е. Ю. Евланова",room:"218В"},
-        {date:"2027-01-13",time:"08:30",kind:"ЗАЧЁТ",subject:"Основы военной подготовки (дисциплина по выбору)",teacher:"доц. В. В. Палей",room:"105"},
-        {date:"2027-01-14",time:"10:10",kind:"ЗАЧЁТ",subject:"Русский язык как иностранный (СНГ)",teacher:"зав. каф. О. Н. Топтыгина",room:"401"},
-        {date:"2027-01-14",time:"12:20",kind:"ЗАЧЁТ",subject:"Основы военной подготовки (дисциплина по выбору)",teacher:"доц. В. В. Палей",room:"105"},
-        {date:"2027-01-18",time:"10:10–11:40",kind:"КОНСУЛЬТАЦИЯ",subject:"Гражданское право",teacher:"доц. Е. С. Недосекова",room:"213В"},
-        {date:"2027-01-19",time:"10:10–11:40",kind:"КОНСУЛЬТАЦИЯ",subject:"Экологическое право",teacher:"доц. А. А. Шорохова",room:"214В"},
-        {date:"2027-01-20",time:"10:10",kind:"ЭКЗАМЕН",subject:"Гражданское право",teacher:"доц. Е. С. Недосекова",room:"207В"},
-        {date:"2027-01-21",time:"12:20",kind:"ЭКЗАМЕН",subject:"Экологическое право",teacher:"доц. А. А. Шорохова",room:"218В"},
-        {date:"2027-01-22",time:"12:20–13:50",kind:"КОНСУЛЬТАЦИЯ",subject:"Экологическое право",teacher:"доц. В. В. Андрианова",room:"213В"},
-        {date:"2027-01-23",time:"10:10",kind:"ЭКЗАМЕН",subject:"Экологическое право",teacher:"доц. В. В. Андрианова",room:"415В"},
-        {date:"2027-01-25",time:"12:20–13:50",kind:"КОНСУЛЬТАЦИЯ",subject:"Гражданское право",teacher:"проф. А. Е. Кирпичев",room:"307В"},
-        {date:"2027-01-26",time:"10:10",kind:"ЭКЗАМЕН",subject:"Гражданское право",teacher:"проф. А. Е. Кирпичев",room:"214В"},
-        {date:"2027-01-27",time:"12:20–13:50",kind:"КОНСУЛЬТАЦИЯ",subject:"Уголовное право",teacher:"ст. пр. О. Н. Седукина",room:"307В"},
-        {date:"2027-01-28",time:"10:10–11:40",kind:"ЭКЗАМЕН",subject:"Уголовное право",teacher:"ст. пр. О. Н. Седукина",room:"218В"},
-        {date:"2027-01-29",time:"12:20–13:50",kind:"КОНСУЛЬТАЦИЯ",subject:"Уголовное право",teacher:"доц. М. А. Вершкова",room:"не указана в документе"},
-        {date:"2027-01-30",time:"10:10",kind:"ЭКЗАМЕН",subject:"Уголовное право",teacher:"доц. М. А. Вершкова",room:"405В"}
-      ]
-    };
+    let examSchedulePromise = null;
+    async function loadExamSchedules(){
+      if(!examSchedulePromise){
+        examSchedulePromise=(async()=>{
+          const response=await fetch("./data/exams-schedule.deflate.b64?v=20261203",{cache:"force-cache"});
+          if(!response.ok) throw new Error("Не удалось загрузить расписание сессии");
+          const encoded=(await response.text()).trim();
+          const compressed=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+          if(typeof DecompressionStream==="undefined") throw new Error("Этот браузер не поддерживает распаковку расписания");
+          const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream("deflate"));
+          return await new Response(stream).json();
+        })();
+      }
+      return examSchedulePromise;
+    }
+    function examGroupKey(current,schedule){
+      const group=String(current||"").toUpperCase().replace(/Ё/g,"Е");
+      const year=(group.match(/(?:О-|-)(\d{4})\s*$/)||group.match(/(\d{4})\s*$/)||[])[1];
+      if(!year) return null;
+      let prefix="";
+      if(group.startsWith("ПИ")) prefix="ПИб";
+      else if(group.startsWith("ТС")) prefix="Тс";
+      else if(group.startsWith("Ю")) prefix="Юб";
+      else if(group.startsWith("Э")) prefix="Эб";
+      else if(group.startsWith("М")) prefix="Мб";
+      if(!prefix) return null;
+      return Object.keys(schedule.groups).find(key=>key.startsWith(prefix)&&key.endsWith("/о-"+year))||null;
+    }
+    async function renderExamSchedule(){
+      const root=document.getElementById("examScheduleList"); if(!root)return;
+      const group=String(currentGroup||"");
+      const title=document.getElementById("examScheduleTitle");
+      if(title) title.textContent="Сессия · "+(group||"выбранная группа");
+      root.innerHTML='<div class="exam-day"><div class="exam-subject">Загружаю расписание…</div></div>';
+      try{
+        const schedule=await loadExamSchedules();
+        const key=examGroupKey(group,schedule);
+        const entries=key&&schedule.groups[key] ? schedule.groups[key] : [];
+        if(!entries.length){
+          root.innerHTML='<div class="exam-day"><div class="exam-subject">В исходном документе не найдено расписание для этой группы</div><div class="exam-meta">Проверь выбранную группу. Пустые данные не заменяются расписанием другой группы.</div></div>';
+          return;
+        }
+        const months=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+        const weekdays=["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"];
+        const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+        const grouped={};
+        entries.forEach(entry=>{const [date,index]=entry;(grouped[date] ||= []).push(schedule.events[index]);});
+        root.innerHTML=Object.keys(grouped).sort().map(date=>{
+          const d=new Date(date+"T12:00:00");
+          const label=d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear();
+          const cards=grouped[date].map(text=>{
+            const kind=/экзамен/i.test(text)?"ЭКЗАМЕН":/консультац/i.test(text)?"КОНСУЛЬТАЦИЯ":/зач[её]т/i.test(text)?"ЗАЧЁТ":/защит[аы]/i.test(text)?"ЗАЩИТА РАБОТЫ":"АТТЕСТАЦИЯ";
+            const time=(text.match(/^\s*(\d{1,2}\.\d{2}(?:\s*[-–]\s*\d{1,2}\.\d{2})?)/)||[])[1]||"Время не указано";
+            const detail=text.replace(/^\s*\d{1,2}\.\d{2}(?:\s*[-–]\s*\d{1,2}\.\d{2})?\s*/,"");
+            return '<div class="exam-item"><div class="exam-time">'+esc(time)+'</div><div class="exam-item-main"><span class="exam-kind">'+kind+'</span><div class="exam-subject">'+esc(detail)+'</div></div></div>';
+          }).join("");
+          return '<article class="exam-day"><div class="exam-day-head"><span class="exam-date">'+label+'</span><span class="exam-day-name">'+weekdays[d.getDay()]+'</span></div>'+cards+'</article>';
+        }).join("");
+      }catch(error){
+        root.innerHTML='<div class="exam-day"><div class="exam-subject">Не удалось загрузить расписание</div><div class="exam-meta">Попробуй открыть вкладку ещё раз при стабильном интернете.</div></div>';
+      }
+    }
     function renderExamSchedule(){
       const root=document.getElementById("examScheduleList"); if(!root)return;
       const group=String(currentGroup||"").replace(/\\/g,"").toUpperCase();
