@@ -1751,9 +1751,9 @@
       --theme-accent:#79df65;--theme-accent-strong:#ffd34d;--theme-accent-rgb:121,223,101;
       --theme-tint:rgba(121,223,101,.15);--theme-border:#507c45;--theme-ink:#e7ffe2;
       --nav-accent:#79df65;--nav-glow:rgba(121,223,101,.8);--nav-glow-soft:rgba(255,211,77,.38);
-      color:#e7ffe2!important;background:#101d13!important;
-      background-image:linear-gradient(90deg,rgba(121,223,101,.035) 1px,transparent 1px),linear-gradient(rgba(121,223,101,.035) 1px,transparent 1px),linear-gradient(180deg,#101d13,#18251a 70%,#0d160f)!important;
-      background-size:8px 8px,8px 8px,auto;font-family:monospace!important;
+      color:#e7ffe2!important;
+      /* Keep the sky/grass pixel-art background defined above; do not overwrite it here. */
+      font-family:"Pixelify Sans",monospace!important;
     }
     body.owner-theme-pixel .lesson,body.owner-theme-pixel .next-card,body.owner-theme-pixel .group-card,
     body.owner-theme-pixel .owner-card,body.owner-theme-pixel .profile-action,body.owner-theme-pixel .change-group,
