@@ -1673,45 +1673,60 @@
       background:#58b9ff!important;
       image-rendering:pixelated;
     }
-    /* Pixel-art landscape with a blue sky, blocky hills, grass and scenery. */
+    /* Rich 8-bit overworld: chunky clouds, layered mountains, forest and tiled grass. */
     body.owner-theme-pixel:before {
       content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-      background-color:#67c7ff;
+      background-color:#69caff;
       background-image:
-        repeating-linear-gradient(90deg,transparent 0 31px,rgba(17,52,30,.08) 31px 32px),
-        linear-gradient(#8ddc65 0 100%),
-        linear-gradient(#4caf50 0 100%),
-        linear-gradient(#4caf50 0 100%),
-        linear-gradient(#3e9c48 0 100%),
-        linear-gradient(#3e9c48 0 100%),
-        linear-gradient(#358c45 0 100%),
-        linear-gradient(#358c45 0 100%),
-        linear-gradient(#276d35 0 100%),
-        linear-gradient(#276d35 0 100%),
-        linear-gradient(#5fbd4b 0 100%);
-      background-size:32px 32px,100% 34%,18% 12%,30% 18%,24% 12%,14% 20%,18% 15%,28% 10%,20% 12%,12% 18%,100% 16%;
-      background-position:0 0,0 100%,0 66%,12% 58%,30% 61%,49% 54%,64% 59%,72% 65%,82% 58%,90% 62%,0 100%;
-      background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
+        repeating-linear-gradient(90deg,transparent 0 31px,rgba(20,54,38,.10) 31px 32px),
+        linear-gradient(#5c9fd0 0 100%),
+        linear-gradient(#5c9fd0 0 100%),
+        linear-gradient(#397fb0 0 100%),
+        linear-gradient(#397fb0 0 100%),
+        linear-gradient(#73b95a 0 100%),
+        linear-gradient(#73b95a 0 100%),
+        linear-gradient(#559e4a 0 100%),
+        linear-gradient(#559e4a 0 100%),
+        linear-gradient(#3f8740 0 100%),
+        linear-gradient(#3f8740 0 100%),
+        linear-gradient(#2c6e36 0 100%),
+        linear-gradient(#2c6e36 0 100%),
+        linear-gradient(#78cf52 0 100%),
+        repeating-linear-gradient(90deg,#397d35 0 16px,#4b963b 16px 32px);
+      background-size:32px 32px,24% 18%,28% 22%,32% 20%,24% 16%,100% 24%,26% 18%,38% 18%,28% 23%,22% 14%,34% 17%,18% 20%,28% 13%,100% 9%,32px 32px;
+      background-position:0 0,0 51%,17% 43%,40% 49%,68% 47%,0 72%,8% 67%,30% 70%,57% 66%,73% 72%,85% 68%,4% 84%,66% 82%,0 91%,0 100%;
+      background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat;
       image-rendering:pixelated;
     }
     body.owner-theme-pixel:after {
       content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
       background-image:
-        linear-gradient(#fff 0 100%),
-        linear-gradient(#fff 0 100%),
-        linear-gradient(#fff 0 100%),
-        linear-gradient(#fff 0 100%),
-        linear-gradient(#ffd95a 0 100%),
+        linear-gradient(#f7fff0 0 100%),
+        linear-gradient(#f7fff0 0 100%),
+        linear-gradient(#f7fff0 0 100%),
+        linear-gradient(#f7fff0 0 100%),
+        linear-gradient(#f7fff0 0 100%),
+        linear-gradient(#ffe15b 0 100%),
+        linear-gradient(#ffe15b 0 100%),
         linear-gradient(#286d35 0 100%),
-        linear-gradient(#3da34b 0 100%),
+        linear-gradient(#4caf50 0 100%),
         linear-gradient(#286d35 0 100%),
-        linear-gradient(#3da34b 0 100%),
+        linear-gradient(#4caf50 0 100%),
         linear-gradient(#286d35 0 100%),
         linear-gradient(#286d35 0 100%),
-        linear-gradient(#f6e8a4 0 100%),
-        linear-gradient(#f6e8a4 0 100%);
-      background-size:88px 20px,28px 20px,28px 20px,56px 20px,24px 24px,16px 42px,64px 16px,32px 24px,80px 16px,24px 24px,16px 32px,6px 6px,6px 6px;
-      background-position:17% 16%,calc(17% - 22px) calc(16% + 10px),calc(17% + 66px) calc(16% + 10px),72% 27%,86% 13%,12% calc(100% - 42px),12% calc(100% - 76px),calc(12% - 8px) calc(100% - 90px),calc(12% - 16px) calc(100% - 106px),calc(12% + 48px) calc(100% - 42px),calc(12% + 40px) calc(100% - 58px),25% calc(100% - 24px),27% calc(100% - 36px);
+        linear-gradient(#286d35 0 100%),
+        linear-gradient(#4caf50 0 100%),
+        linear-gradient(#4caf50 0 100%),
+        linear-gradient(#ffd85a 0 100%),
+        linear-gradient(#ffd85a 0 100%),
+        linear-gradient(#fff0a0 0 100%),
+        linear-gradient(#fff0a0 0 100%),
+        linear-gradient(#fff0a0 0 100%),
+        linear-gradient(#fff0a0 0 100%),
+        linear-gradient(#1d512b 0 100%),
+        linear-gradient(#1d512b 0 100%);
+      background-size:64px 16px,32px 16px,32px 16px,48px 16px,32px 16px,32px 32px,16px 16px,16px 40px,48px 16px,32px 24px,64px 16px,24px 24px,24px 24px,24px 24px,40px 16px,32px 16px,6px 6px,6px 6px,6px 6px,6px 6px,6px 6px,6px 6px,8px 8px,8px 8px;
+      background-position:13% 17%,calc(13% - 16px) calc(17% + 8px),calc(13% + 48px) calc(17% + 8px),74% 25%,calc(74% + 16px) calc(25% - 8px),86% 12%,calc(86% + 8px) calc(12% - 8px),13% calc(100% - 40px),calc(13% - 16px) calc(100% - 64px),calc(13% - 8px) calc(100% - 80px),calc(13% + 32px) calc(100% - 40px),79% calc(100% - 40px),calc(79% - 24px) calc(100% - 64px),calc(79% + 24px) calc(100% - 64px),calc(79% - 32px) calc(100% - 80px),calc(79% + 32px) calc(100% - 80px),24% calc(100% - 20px),26% calc(100% - 20px),25% calc(100% - 32px),29% calc(100% - 28px),49% calc(100% - 18px),82% calc(100% - 24px),calc(13% - 8px) calc(100% - 40px),calc(79% + 8px) calc(100% - 40px);
       background-repeat:no-repeat;
       image-rendering:pixelated;
     }
@@ -1812,6 +1827,76 @@
     }
     body.owner-theme-fantasy .welcome h2 { color:#e1ccff!important;text-shadow:0 0 18px #986bff66; }
     body.owner-theme-fantasy .nav-item.active .nav-icon { color:#e0caff!important;filter:drop-shadow(0 0 7px #9b71ff); }
+
+    /* Extra retro-game finish: chunky HUD panels, hard pixel shadows and coin-yellow focus. */
+    body.owner-theme-pixel .lesson,
+    body.owner-theme-pixel .next-card,
+    body.owner-theme-pixel .group-card,
+    body.owner-theme-pixel .owner-card,
+    body.owner-theme-pixel .profile-card,
+    body.owner-theme-pixel .empty,
+    body.owner-theme-pixel .group-sheet,
+    body.owner-theme-pixel .owner-modal {
+      background:rgba(17,43,29,.97)!important;
+      border:3px solid #244e2b!important;
+      border-radius:3px!important;
+      box-shadow:4px 4px 0 #102719,inset 0 0 0 2px #4c873d!important;
+    }
+    body.owner-theme-pixel .lesson-title,
+    body.owner-theme-pixel .next-copy strong,
+    body.owner-theme-pixel .section-head h3 {
+      color:#f6ffe9!important;
+      text-shadow:2px 2px 0 #183d26;
+    }
+    body.owner-theme-pixel .day {
+      border:2px solid transparent!important;
+      border-radius:2px!important;
+      color:#e4ffdc!important;
+    }
+    body.owner-theme-pixel .day.active,
+    body.owner-theme-pixel .day.active .num,
+    body.owner-theme-pixel .nav-item.active {
+      background:#ffe45c!important;
+      color:#19351e!important;
+      border-color:#183d26!important;
+      border-radius:2px!important;
+      box-shadow:3px 3px 0 #183d26!important;
+    }
+    body.owner-theme-pixel button,
+    body.owner-theme-pixel .profile-action,
+    body.owner-theme-pixel .change-group,
+    body.owner-theme-pixel .owner-action,
+    body.owner-theme-pixel .owner-tab {
+      border-radius:2px!important;
+      text-shadow:1px 1px 0 rgba(0,0,0,.25);
+    }
+    body.owner-theme-pixel .tag,
+    body.owner-theme-pixel .status-badge,
+    body.owner-theme-pixel .lesson-live-countdown {
+      border:2px solid #315e34!important;
+      background:#24472c!important;
+      color:#e9ffcf!important;
+      border-radius:2px!important;
+    }
+    body.owner-theme-pixel .stripe { background:#ffe45c!important; }
+    body.owner-theme-pixel .stripe.green { background:#83f06a!important; }
+    body.owner-theme-pixel .stripe.orange { background:#ff984b!important; }
+    body.owner-theme-pixel .bottom-nav {
+      border-top:3px solid #244e2b!important;
+      background:#112b1d!important;
+      box-shadow:0 -4px 0 rgba(16,39,25,.75)!important;
+      backdrop-filter:none!important;
+    }
+    body.owner-theme-pixel .nav-item.active .nav-icon {
+      color:#19351e!important;
+      filter:none!important;
+    }
+    body.owner-theme-pixel .logo,
+    body.owner-theme-pixel .day .num,
+    body.owner-theme-pixel .profile-feature-icon {
+      image-rendering:pixelated;
+      border-radius:2px!important;
+    }
 
 </style>
   <!-- schedule-build: 2026-10-21-course3-integration-v1 -->
