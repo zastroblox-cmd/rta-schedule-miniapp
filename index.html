@@ -3264,6 +3264,9 @@
           }
         }catch(error){console.warn("Проверка владельца временно недоступна.",error);}
       }
+      // Apply the public Winter theme immediately, before owner verification.
+      // Non-owners must receive the seasonal palette and decorations too.
+      applyPrefs();
       // Start owner recognition immediately after the verifier is defined. A previously verified
       // account gets the owner UI before the rest of the owner panel wires its controls.
       void verifyOwner();
