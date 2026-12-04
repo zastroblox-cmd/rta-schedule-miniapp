@@ -1661,6 +1661,49 @@
       }
     }
 
+
+    /* NEW OWNER THEMES: Pixel 8-bit and Fantasy */
+    body.owner-theme-pixel {
+      --theme-accent:#79df65;--theme-accent-strong:#ffd34d;--theme-accent-rgb:121,223,101;
+      --theme-tint:rgba(121,223,101,.15);--theme-border:#507c45;--theme-ink:#e7ffe2;
+      --nav-accent:#79df65;--nav-glow:rgba(121,223,101,.8);--nav-glow-soft:rgba(255,211,77,.38);
+      color:#e7ffe2!important;background:#101d13!important;
+      background-image:linear-gradient(90deg,rgba(121,223,101,.035) 1px,transparent 1px),linear-gradient(rgba(121,223,101,.035) 1px,transparent 1px),linear-gradient(180deg,#101d13,#18251a 70%,#0d160f)!important;
+      background-size:8px 8px,8px 8px,auto;font-family:monospace!important;
+    }
+    body.owner-theme-pixel .lesson,body.owner-theme-pixel .next-card,body.owner-theme-pixel .group-card,
+    body.owner-theme-pixel .owner-card,body.owner-theme-pixel .profile-action,body.owner-theme-pixel .change-group,
+    body.owner-theme-pixel .day.active,body.owner-theme-pixel .bottom-nav {
+      border:2px solid #426b3b!important;border-radius:4px!important;box-shadow:3px 3px 0 #08100a!important;
+    }
+    body.owner-theme-pixel .logo,body.owner-theme-pixel .profile-action,body.owner-theme-pixel .change-group,
+    body.owner-theme-pixel #todayWeek,body.owner-theme-pixel .owner-action,body.owner-theme-pixel .owner-tab.active {
+      border:2px solid #08100a!important;border-radius:3px!important;box-shadow:3px 3px 0 #08100a!important;
+    }
+    body.owner-theme-pixel .day .num,body.owner-theme-pixel .status-badge,body.owner-theme-pixel .lesson-live-countdown {
+      border-radius:3px!important;
+    }
+    body.owner-theme-pixel .nav-item.active .nav-icon { color:#b5ff9f!important;filter:drop-shadow(0 0 5px #79df65); }
+    body.owner-theme-pixel .welcome h2 { color:#b5ff9f!important;text-shadow:2px 2px 0 #25402a; }
+    body.owner-theme-fantasy {
+      --theme-accent:#c2a0ff;--theme-accent-strong:#7b55d9;--theme-accent-rgb:194,160,255;
+      --theme-tint:rgba(194,160,255,.17);--theme-border:rgba(194,160,255,.42);--theme-ink:#f2eaff;
+      --nav-accent:#d0b4ff;--nav-glow:rgba(160,105,255,.88);--nav-glow-soft:rgba(88,185,255,.4);
+      color:#f2eaff!important;background:#160f2b!important;
+      background-image:radial-gradient(circle at 15% 10%,#c2a0ff22 0 2px,transparent 3px),radial-gradient(circle at 80% 25%,#72caff22 0 2px,transparent 3px),linear-gradient(160deg,#160f2b,#251640 55%,#0e142b)!important;
+      background-size:46px 46px,61px 61px,auto;background-attachment:fixed;
+    }
+    body.owner-theme-fantasy .lesson,body.owner-theme-fantasy .next-card,body.owner-theme-fantasy .group-card,
+    body.owner-theme-fantasy .owner-card,body.owner-theme-fantasy .profile-action,body.owner-theme-fantasy .change-group {
+      border-color:rgba(194,160,255,.25)!important;box-shadow:0 0 22px rgba(123,85,217,.10),inset 0 1px rgba(255,255,255,.035);
+    }
+    body.owner-theme-fantasy .logo,body.owner-theme-fantasy .profile-action,body.owner-theme-fantasy .change-group,
+    body.owner-theme-fantasy #todayWeek,body.owner-theme-fantasy .owner-action,body.owner-theme-fantasy .owner-tab.active {
+      border:1px solid #8e6bd0!important;box-shadow:0 0 16px #8054d933!important;
+    }
+    body.owner-theme-fantasy .welcome h2 { color:#e1ccff!important;text-shadow:0 0 18px #986bff66; }
+    body.owner-theme-fantasy .nav-item.active .nav-icon { color:#e0caff!important;filter:drop-shadow(0 0 7px #9b71ff); }
+
 </style>
   <!-- schedule-build: 2026-10-21-course3-integration-v1 -->
 </head>
@@ -1818,7 +1861,7 @@
         <div class="owner-card"><h3>Контроль источников</h3><div class="owner-line"><div><strong>1-й курс</strong><small>Загрузка JSON и адаптера</small></div><span id="ownerC1">…</span></div><div class="owner-line"><div><strong>2-й курс</strong><small>Загрузка данных курса</small></div><span id="ownerC2">…</span></div><div class="owner-line"><div><strong>3-й курс</strong><small>Загрузка данных курса</small></div><span id="ownerC3">…</span></div><div class="owner-line"><div><strong>4-й курс</strong><small>Загрузка JSON и адаптера</small></div><span id="ownerC4">…</span></div><p class="owner-muted">Для встроенных расписаний 2-го курса диагностика проверяет данные выбранного дня. Статус загрузки не подтверждает официальную корректность источника.</p></div>
       </section>
       <section class="owner-page" id="owner-page-studio">
-        <div class="owner-card"><h3>Personal Studio</h3><p class="owner-muted">Персональное оформление только для этого устройства. Меняй настройки и сразу смотри результат; расписание и вид обычных пользователей не затрагиваются.</p><div class="owner-theme-grid"><button class="owner-theme active" data-owner-theme="default"><span style="background:radial-gradient(circle at 25% 25%,#ffe65c 0 8%,transparent 9%),linear-gradient(135deg,#ff4e8a,#8b5cf6 55%,#27d8f2)"></span>💥 Comic Pop</button><button class="owner-theme" data-owner-theme="arctic"><span style="background:linear-gradient(120deg,#10253d,#4f8cff)"></span>Arctic Blue</button><button class="owner-theme" data-owner-theme="midnight"><span style="background:linear-gradient(120deg,#1d1237,#633fa1)"></span>Midnight</button><button class="owner-theme" data-owner-theme="halloween"><span style="background:radial-gradient(circle at 75% 25%,#ff9b38,#27113e 55%,#080912)"></span>🎃 Halloween</button><button class="owner-theme" data-owner-theme="winter"><span style="background:linear-gradient(135deg,#071c35,#b9eaff 55%,#164c82)"></span>❄️ Winter</button><button class="owner-theme" data-owner-theme="royal"><span style="background:linear-gradient(135deg,#21102e,#b88a3d,#090b14)"></span>♛ Royal Gold</button><button class="owner-theme" data-owner-theme="aurora"><span style="background:repeating-linear-gradient(135deg,#ffdd4a 0 7px,#ff6b35 7px 14px,#ff4e91 14px 21px,#845bff 21px 28px)"></span>🎨 Tooniverse</button><button class="owner-theme" data-owner-theme="cyber"><span style="background:linear-gradient(120deg,#05070e,#00f0ff,#ff2bd6)"></span>Cyberpunk</button><button class="owner-theme" data-owner-theme="christmas"><span style="background:linear-gradient(120deg,#092c25,#d82f45,#d8c58a)"></span>🎄 Новый год</button></div>
+        <div class="owner-card"><h3>Personal Studio</h3><p class="owner-muted">Персональное оформление только для этого устройства. Меняй настройки и сразу смотри результат; расписание и вид обычных пользователей не затрагиваются.</p><div class="owner-theme-grid"><button class="owner-theme active" data-owner-theme="default"><span style="background:linear-gradient(135deg,#132b16,#4dbb52 48%,#ffd34d)"></span>🕹️ 8-бит</button><button class="owner-theme" data-owner-theme="arctic"><span style="background:linear-gradient(120deg,#10253d,#4f8cff)"></span>Arctic Blue</button><button class="owner-theme" data-owner-theme="midnight"><span style="background:linear-gradient(120deg,#1d1237,#633fa1)"></span>Midnight</button><button class="owner-theme" data-owner-theme="halloween"><span style="background:radial-gradient(circle at 75% 25%,#ff9b38,#27113e 55%,#080912)"></span>🎃 Halloween</button><button class="owner-theme" data-owner-theme="winter"><span style="background:linear-gradient(135deg,#071c35,#b9eaff 55%,#164c82)"></span>❄️ Winter</button><button class="owner-theme" data-owner-theme="royal"><span style="background:linear-gradient(135deg,#21102e,#b88a3d,#090b14)"></span>♛ Royal Gold</button><button class="owner-theme" data-owner-theme="fantasy"><span style="background:linear-gradient(135deg,#160f32,#7846d8 55%,#d6a5ff)"></span>🧙 Фэнтези</button><button class="owner-theme" data-owner-theme="cyber"><span style="background:linear-gradient(120deg,#05070e,#00f0ff,#ff2bd6)"></span>Cyberpunk</button><button class="owner-theme" data-owner-theme="christmas"><span style="background:linear-gradient(120deg,#092c25,#d82f45,#d8c58a)"></span>🎄 Новый год</button></div>
       <div class="owner-line"><div><strong>Акцентный цвет</strong><small>Цвет кнопок и выделений</small></div><select id="ownerAccent" class="owner-select"><option value="blue">Электрик-синий</option><option value="cyan">Ледяной бирюзовый</option><option value="violet">Фиолетовый</option><option value="gold">Золотой</option><option value="mint">Мятный</option></select></div>
       <div class="owner-line"><div><strong>Прозрачность карточек</strong><small>От плотных до стеклянных</small></div><input id="ownerOpacity" type="range" min="45" max="100" step="5" value="76" class="owner-range"></div>
       <div class="owner-line"><div><strong>Скругление карточек</strong><small>Углы интерфейса</small></div><input id="ownerRadius" type="range" min="8" max="26" step="2" value="15" class="owner-range"></div>
@@ -3231,8 +3274,8 @@
       document.addEventListener("keydown",e=>{if(e.key==="Escape")closeOwner();});
       ownerAll(".owner-tab").forEach(b=>b.addEventListener("click",()=>{ownerAll(".owner-tab").forEach(x=>x.classList.toggle("active",x===b));ownerAll(".owner-page").forEach(x=>x.classList.toggle("active",x.id==="owner-page-"+b.dataset.ownerTab));if(b.dataset.ownerTab==="stats")void loadServerStats();}));
       function applyPrefs(){
-        const theme=read("theme","default"),palettes={default:{bg:"#0d1118",panel:"#151b26",panel2:"#1b2432",blue:"#4f8cff"},arctic:{bg:"#0a1421",panel:"#112238",panel2:"#18304b",blue:"#73adff"},midnight:{bg:"#100d19",panel:"#1b1528",panel2:"#28203b",blue:"#a68aff"},halloween:{bg:"#100b18",panel:"#21142d",panel2:"#30203e",blue:"#ff8a30"},winter:{bg:"#071522",panel:"#10273a",panel2:"#18384f",blue:"#8bdcff"},royal:{bg:"#100f16",panel:"#211d29",panel2:"#30283a",blue:"#e9c778"},aurora:{bg:"#21143b",panel:"#32204e",panel2:"#45275f",blue:"#ffdf4f"},cyber:{bg:"#070910",panel:"#111522",panel2:"#1c2032",blue:"#00e5ff"},christmas:{bg:"#081710",panel:"#10271d",panel2:"#18382a",blue:"#e14b5c"}};
-        const activeTheme=ownerAuthorized?theme:"winter";const p=palettes[activeTheme]||palettes.default;Object.entries(p).forEach(([k,v])=>document.documentElement.style.setProperty("--"+k,v));document.body.classList.remove("owner-theme-halloween","owner-theme-winter","owner-theme-royal","owner-theme-aurora","owner-theme-cyber","owner-theme-christmas","owner-theme-arctic","owner-theme-midnight","owner-theme-comic");if(activeTheme!=="default")document.body.classList.add("owner-theme-"+activeTheme);else if(ownerAuthorized)document.body.classList.add("owner-theme-comic");renderThemeDecor(activeTheme==="default"&&ownerAuthorized?"comic":activeTheme);
+        const theme=read("theme","default"),palettes={default:{bg:"#0d1118",panel:"#151b26",panel2:"#1b2432",blue:"#4f8cff"},arctic:{bg:"#0a1421",panel:"#112238",panel2:"#18304b",blue:"#73adff"},midnight:{bg:"#100d19",panel:"#1b1528",panel2:"#28203b",blue:"#a68aff"},halloween:{bg:"#100b18",panel:"#21142d",panel2:"#30203e",blue:"#ff8a30"},winter:{bg:"#071522",panel:"#10273a",panel2:"#18384f",blue:"#8bdcff"},royal:{bg:"#100f16",panel:"#211d29",panel2:"#30283a",blue:"#e9c778"},fantasy:{bg:"#160f2b",panel:"#24183d",panel2:"#342151",blue:"#a98bff"},pixel:{bg:"#101d13",panel:"#192c1c",panel2:"#25402a",blue:"#79df65"},cyber:{bg:"#070910",panel:"#111522",panel2:"#1c2032",blue:"#00e5ff"},christmas:{bg:"#081710",panel:"#10271d",panel2:"#18382a",blue:"#e14b5c"}};
+        const activeTheme=ownerAuthorized?theme:"winter";const p=palettes[activeTheme]||palettes.default;Object.entries(p).forEach(([k,v])=>document.documentElement.style.setProperty("--"+k,v));document.body.classList.remove("owner-theme-halloween","owner-theme-winter","owner-theme-royal","owner-theme-aurora","owner-theme-fantasy","owner-theme-pixel","owner-theme-cyber","owner-theme-christmas","owner-theme-arctic","owner-theme-midnight","owner-theme-comic");if(activeTheme!=="default")document.body.classList.add("owner-theme-"+activeTheme);else if(ownerAuthorized)document.body.classList.add("owner-theme-pixel");renderThemeDecor(activeTheme==="default"&&ownerAuthorized?"pixel":activeTheme);
         const accents={blue:"#4f8cff",cyan:"#48d7e8",violet:"#a68aff",gold:"#e9c778",mint:"#62d9ae"};
         const accent=read("accent","blue");if(ownerAuthorized)document.documentElement.style.setProperty("--blue",accents[accent]||accents.blue);
         ownerQuery("#ownerAccent").value=accent;
@@ -3244,7 +3287,7 @@
         document.documentElement.style.setProperty("--owner-opacity",String(opacity/100));document.documentElement.style.setProperty("--owner-radius",radius+"px");document.documentElement.style.setProperty("--owner-glow",glow?"1":"0");
         ownerQuery("#ownerOpacity").value=opacity;ownerQuery("#ownerRadius").value=radius;ownerQuery("#ownerDensity").value=density;
         ownerQuery("#ownerGlass").checked=glass;ownerQuery("#ownerMotion").checked=motion;ownerQuery("#ownerGlow").checked=glow;ownerQuery("#ownerAccentGlow").checked=accentGlow;
-        ownerQuery("#ownerStudioResult").textContent="Тема: "+({default:"Comic Pop",arctic:"Arctic Blue",midnight:"Midnight",halloween:"Halloween",winter:"Winter",royal:"Royal Gold",aurora:"Tooniverse",cyber:"Cyberpunk",christmas:"Новый год"}[theme]||"Obsidian")+" · акцент: "+({blue:"синий",cyan:"бирюзовый",violet:"фиолетовый",gold:"золотой",mint:"мятный"}[accent]||"синий")+" · прозрачность "+opacity+"% · скругление "+radius+" px. Настройки сохранены на этом устройстве.";
+        ownerQuery("#ownerStudioResult").textContent="Тема: "+({default:"8-бит",pixel:"8-бит",arctic:"Arctic Blue",midnight:"Midnight",halloween:"Halloween",winter:"Winter",royal:"Royal Gold",fantasy:"Фэнтези",aurora:"Фэнтези",cyber:"Cyberpunk",christmas:"Новый год"}[theme]||"Obsidian")+" · акцент: "+({blue:"синий",cyan:"бирюзовый",violet:"фиолетовый",gold:"золотой",mint:"мятный"}[accent]||"синий")+" · прозрачность "+opacity+"% · скругление "+radius+" px. Настройки сохранены на этом устройстве.";
       }
       function noteCustomization(){write("customizations",read("customizations",0)+1);applyPrefs();}
       ownerAll(".owner-theme").forEach(b=>b.addEventListener("click",()=>{write("theme",b.dataset.ownerTheme);noteCustomization();}));
