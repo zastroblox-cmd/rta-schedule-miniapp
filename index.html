@@ -1673,25 +1673,25 @@
       background:#58b9ff!important;
       image-rendering:pixelated;
     }
-    /* Pixel landscape: layered sky, stepped hills, grassy foreground and chunky scenery. */
+    /* Pixel-art landscape with a blue sky, blocky hills, grass and scenery. */
     body.owner-theme-pixel:before {
       content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
       background-color:#67c7ff;
       background-image:
-        repeating-linear-gradient(90deg,transparent 0 31px,rgba(17,52,30,.09) 31px 32px),
-        linear-gradient(180deg,transparent 0 67%,#8ddc65 67% 100%),
-        linear-gradient(90deg,transparent 0 7%,#3e9c48 7% 18%,transparent 18% 100%),
-        linear-gradient(180deg,transparent 0 58%,#3e9c48 58% 69%,transparent 69% 100%),
-        linear-gradient(90deg,transparent 0 18%,#4caf50 18% 34%,transparent 34% 100%),
-        linear-gradient(180deg,transparent 0 49%,#4caf50 49% 66%,transparent 66% 100%),
-        linear-gradient(90deg,transparent 0 48%,#358c45 48% 66%,transparent 66% 100%),
-        linear-gradient(180deg,transparent 0 56%,#358c45 56% 72%,transparent 72% 100%),
-        linear-gradient(90deg,transparent 0 65%,#4caf50 65% 82%,transparent 82% 100%),
-        linear-gradient(180deg,transparent 0 46%,#4caf50 46% 63%,transparent 63% 100%),
-        linear-gradient(180deg,#67c7ff 0%,#b4eaff 52%,#c9f0ff 67%,#8ddc65 67%,#5fbd4b 100%);
-      background-size:32px 32px,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%;
-      background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0;
-      background-repeat:repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+        repeating-linear-gradient(90deg,transparent 0 31px,rgba(17,52,30,.08) 31px 32px),
+        linear-gradient(#8ddc65 0 100%),
+        linear-gradient(#4caf50 0 100%),
+        linear-gradient(#4caf50 0 100%),
+        linear-gradient(#3e9c48 0 100%),
+        linear-gradient(#3e9c48 0 100%),
+        linear-gradient(#358c45 0 100%),
+        linear-gradient(#358c45 0 100%),
+        linear-gradient(#276d35 0 100%),
+        linear-gradient(#276d35 0 100%),
+        linear-gradient(#5fbd4b 0 100%);
+      background-size:32px 32px,100% 34%,18% 12%,30% 18%,24% 12%,14% 20%,18% 15%,28% 10%,20% 12%,12% 18%,100% 16%;
+      background-position:0 0,0 100%,0 66%,12% 58%,30% 61%,49% 54%,64% 59%,72% 65%,82% 58%,90% 62%,0 100%;
+      background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
       image-rendering:pixelated;
     }
     body.owner-theme-pixel:after {
