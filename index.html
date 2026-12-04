@@ -15,6 +15,7 @@
   </script>
   <title>РТА – Расписание</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
@@ -1663,6 +1664,89 @@
 
 
     /* NEW OWNER THEMES: Pixel 8-bit and Fantasy */
+    /* Full pixel-art treatment for the selectable 8-bit theme. */
+    body.owner-theme-pixel {
+      --text:#f4ffe9;--muted:#bad0b0;--panel:#172b20;--panel-2:#213b29;
+      font-family:"Pixelify Sans",monospace!important;
+      font-size:17px;
+      background-color:#5bb7f4!important;
+      background-image:
+        linear-gradient(180deg,transparent 0 42%,#9bdcff 42% 43%,transparent 43%),
+        linear-gradient(180deg,transparent 0 49%,#4c9e39 49% 50%,transparent 50%),
+        repeating-linear-gradient(90deg,transparent 0 31px,rgba(17,52,30,.18) 31px 32px),
+        linear-gradient(180deg,#58b9ff 0%,#a7e4ff 46%,#54b73c 46%,#338a2b 100%)!important;
+      background-size:100% 100%,100% 100%,32px 32px,100% 100%!important;
+      background-attachment:fixed!important;
+      image-rendering:pixelated;
+    }
+    body.owner-theme-pixel:before {
+      content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.95;
+      background-image:
+        linear-gradient(90deg,transparent 0 45%,#fff 45% 55%,transparent 55%),
+        linear-gradient(transparent 0 35%,#fff 35% 65%,transparent 65%),
+        linear-gradient(90deg,transparent 0 35%,#fff 35% 65%,transparent 65%),
+        linear-gradient(transparent 0 35%,#fff 35% 65%,transparent 65%),
+        linear-gradient(90deg,transparent 0 25%,#2c7d31 25% 75%,transparent 75%),
+        linear-gradient(transparent 0 25%,#2c7d31 25% 75%,transparent 75%);
+      background-size:64px 32px,64px 32px,96px 48px,96px 48px,64px 64px,64px 64px;
+      background-position:8% 13%,8% 13%,72% 8%,72% 8%,8% 100%,8% 100%;
+      background-repeat:no-repeat;
+    }
+    body.owner-theme-pixel,body.owner-theme-pixel * {
+      font-family:"Pixelify Sans",monospace!important;
+      letter-spacing:0!important;
+      -webkit-font-smoothing:none!important;
+      text-rendering:geometricPrecision;
+    }
+    body.owner-theme-pixel .app { max-width:560px; }
+    body.owner-theme-pixel .top,body.owner-theme-pixel .welcome,
+    body.owner-theme-pixel .section-head,body.owner-theme-pixel .days,
+    body.owner-theme-pixel .lesson-list,body.owner-theme-pixel .profile-panel {
+      image-rendering:pixelated;
+    }
+    body.owner-theme-pixel .lesson,body.owner-theme-pixel .next-card,
+    body.owner-theme-pixel .group-card,body.owner-theme-pixel .owner-card,
+    body.owner-theme-pixel .profile-card,body.owner-theme-pixel .profile-action,
+    body.owner-theme-pixel .change-group,body.owner-theme-pixel .day.active,
+    body.owner-theme-pixel .bottom-nav,body.owner-theme-pixel .empty,
+    body.owner-theme-pixel .group-sheet,body.owner-theme-pixel .owner-modal,
+    body.owner-theme-pixel .profile-feature-row {
+      border:3px solid #183d26!important;border-radius:4px!important;
+      background-color:rgba(20,43,29,.96)!important;
+      box-shadow:4px 4px 0 #17351f, inset 0 0 0 2px rgba(199,255,164,.12)!important;
+    }
+    body.owner-theme-pixel .lesson-title,body.owner-theme-pixel .group-name,
+    body.owner-theme-pixel .welcome h2,body.owner-theme-pixel h1,
+    body.owner-theme-pixel h2,body.owner-theme-pixel h3,
+    body.owner-theme-pixel .section-head h3,body.owner-theme-pixel .profile-title {
+      color:#f4ffe9!important;text-shadow:2px 2px 0 #204b2b;
+      font-weight:700!important;
+    }
+    body.owner-theme-pixel button,body.owner-theme-pixel .day,
+    body.owner-theme-pixel .tag,body.owner-theme-pixel .status-badge,
+    body.owner-theme-pixel .lesson-live-countdown {
+      border-radius:3px!important;
+    }
+    body.owner-theme-pixel .logo,body.owner-theme-pixel .next-icon,
+    body.owner-theme-pixel .profile-feature-icon,body.owner-theme-pixel .day .num {
+      border:2px solid #17351f!important;border-radius:3px!important;
+      box-shadow:3px 3px 0 #17351f!important;
+    }
+    body.owner-theme-pixel .nav-item.active .nav-icon {
+      color:#ffe45c!important;filter:drop-shadow(2px 2px 0 #234c28);
+    }
+    body.owner-theme-pixel .day.active .num,body.owner-theme-pixel .nav-item.active,
+    body.owner-theme-pixel .owner-action.primary {
+      color:#142918!important;background:#ffe45c!important;border-color:#17351f!important;
+      box-shadow:3px 3px 0 #17351f!important;
+    }
+    body.owner-theme-pixel .stripe { background:#ffe45c!important; }
+    body.owner-theme-pixel .stripe.green { background:#8bff68!important; }
+    body.owner-theme-pixel .stripe.orange { background:#ff9c45!important; }
+    body.owner-theme-pixel .bottom-nav {
+      background:rgba(16,39,24,.97)!important;backdrop-filter:none!important;
+    }
+
     body.owner-theme-pixel {
       --theme-accent:#79df65;--theme-accent-strong:#ffd34d;--theme-accent-rgb:121,223,101;
       --theme-tint:rgba(121,223,101,.15);--theme-border:#507c45;--theme-ink:#e7ffe2;
