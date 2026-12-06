@@ -3359,7 +3359,7 @@
           .filter(row=>row.text)
           .sort((a,b)=>a.date.localeCompare(b.date)||String(a.text).localeCompare(String(b.text),"ru"))
           .filter(({date,text})=>{
-            const normalized=String(text).toLocaleLowerCase("ru").replace(/ё/g,"е").replace(/\s+/g," ").trim();
+            const normalized=String(text).normalize("NFKC").toLocaleLowerCase("ru").replace(/ё/g,"е").replace(/[“”„"]/g,'"').replace(/[‐‑‒–—−]/g,"-").replace(/[.,;:!?()[\]{}]/g," ").replace(/[^\p{L}\p{N}\s/-]/gu," ").replace(/\s+/g," ").trim();
             const signature=date+"|"+normalized;
             if(seenExamRows.has(signature)) return false;
             seenExamRows.add(signature);
