@@ -3352,12 +3352,25 @@
         const months=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
         const weekdays=["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"];
         const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-        const rows=entries.map(([date,index])=>({date,text:schedule.events[index]})).filter(row=>row.text);
-        rows.sort((a,b)=>a.date.localeCompare(b.date)||String(a.text).localeCompare(String(b.text),"ru"));
+        // Убираем только полные дубли одной и той же записи в пределах группы.
+        // Сначала сортируем, чтобы результат не зависел от порядка исходных ссылок.
+        const seenExamRows=new Set();
+        const rows=entries.map(([date,index])=>({date,text:schedule.events[index]}))
+          .filter(row=>row.text)
+          .sort((a,b)=>a.date.localeCompare(b.date)||String(a.text).localeCompare(String(b.text),"ru"))
+          .filter(({date,text})=>{
+            const normalized=String(text).toLocaleLowerCase("ru").replace(/ё/g,"е").replace(/\s+/g," ").trim();
+            const signature=date+"|"+normalized;
+            if(seenExamRows.has(signature)) return false;
+            seenExamRows.add(signature);
+            return true;
+          });
         root.innerHTML=rows.map(({date,text})=>{
           const d=new Date(date+"T12:00:00");
           const label=d.getDate()+" "+months[d.getMonth()];
-          const kind=/экзамен/i.test(text)?"ЭКЗАМЕН":/консультац/i.test(text)?"КОНСУЛЬТАЦИЯ":/зач[её]т/i.test(text)?"ЗАЧЁТ":/защит[аы]/i.test(text)?"ЗАЩИТА РАБОТЫ":"АТТЕСТАЦИЯ";
+          // Если в тексте есть явная пометка консультации, она важнее слова «экзамен»
+          // в остальном тексте; консультации не должны получать бейдж экзамена.
+          const kind=/консультац/i.test(text)?"КОНСУЛЬТАЦИЯ":/экзамен/i.test(text)?"ЭКЗАМЕН":/зач[её]т/i.test(text)?"ЗАЧЁТ":/защит[аы]/i.test(text)?"ЗАЩИТА РАБОТЫ":"АТТЕСТАЦИЯ";
           const time=(text.match(/^\s*(\d{1,2}[.:]\d{2}(?:\s*[-–]\s*\d{1,2}[.:]\d{2})?)/)||[])[1]||"Время не указано";
           const detail=text.replace(/^\s*\d{1,2}[.:]\d{2}(?:\s*[-–]\s*\d{1,2}[.:]\d{2})?\s*/,"").replace(/^\s*(?:консультация\s*\.?|экзамен\s*\.?|зач[её]т(?:\s*[.*])*(?:\s*\*)?|защита\s*курсовой\s*работы\s*по\s*дисциплине\s*)\s*/i,"").trim();
           return '<article class="exam-day exam-list-row"><div class="exam-item"><div class="exam-time">'+esc(time)+'</div><div class="exam-item-main"><div class="exam-date">'+label+' · '+weekdays[d.getDay()]+'</div><span class="exam-kind">'+kind+'</span><div class="exam-subject">'+esc(detail)+'</div></div></div></article>';
