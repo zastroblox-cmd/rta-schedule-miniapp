@@ -4316,7 +4316,7 @@
     course4Script.src = "./data/course4-adapter.js?v=20261208-refresh";
     course4Script.onload = async () => {
       try {
-        await primeFastScheduleCache("rta-law-course4-cache-v1", "./data/course4-schedule.json?v=20261208-refresh", draft => window.Course4Schedule.setDraft(draft), source => {
+        await primeFastScheduleCache("rta-law-course4-cache-v1", "./data/course4-schedule.json?v=20261208-course4-fix", draft => window.Course4Schedule.setDraft(draft), source => {
           window.Course4ScheduleReady = true;
           window.Course4ScheduleSource = source;
           if (currentGroup.includes("/О-23")) render();
@@ -4331,7 +4331,7 @@
           window.Course4ScheduleSource = "api";
         } catch (apiError) {
           console.warn("API 4-го курса недоступен; включаю локальный резерв:", apiError);
-          const response = await fetch("./data/course4-schedule.json?v=20261208-refresh", {cache:"force-cache"});
+          const response = await fetch("./data/course4-schedule.json?v=20261208-course4-fix", {cache:"force-cache"});
           if (!response.ok) throw new Error("Локальный JSON 4-го курса HTTP " + response.status);
           draft = await response.json();
           if (!draft || !Array.isArray(draft.lessons) || draft.lessons.length === 0) throw new Error("Локальное расписание 4-го курса пустое");
