@@ -15,7 +15,7 @@
   </script>
   <title>РТА – Расписание</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="./data/law-course2-exams-2026-2027.js"></script>
+<script src="./data/law-course2-exams-2026-2027.js?v=20261214-2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -3354,8 +3354,9 @@
         }
         const entriesRaw=key&&schedule.groups[key] ? schedule.groups[key] : [];
         // Для Ю604/О-2504 не показываем «Судебную систему»: этой дисциплины у группы нет.
-        const entries=key==="Юб/о-2504"
-          ? entriesRaw.filter(([date,index])=>!/судебн.*систем/i.test(String(schedule.events[index]||"")))
+        const isGroup2504 = /2504$/.test(group) || /2504$/.test(key||"");
+        const entries=isGroup2504
+          ? entriesRaw.filter(([date,index])=>!/судебн[\\s\\S]*систем/i.test(String(schedule.events[index]||"")))
           : entriesRaw;
         if(!entries.length){
           root.innerHTML='<div class="exam-day"><div class="exam-subject">В исходном документе не найдено расписание для этой группы</div><div class="exam-meta">Проверь выбранную группу. Пустые данные не заменяются расписанием другой группы.</div></div>';
