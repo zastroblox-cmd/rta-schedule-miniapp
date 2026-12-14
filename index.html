@@ -15,6 +15,7 @@
   </script>
   <title>РТА – Расписание</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="./data/law-course2-exams-2026-2027.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -3344,6 +3345,13 @@
       try{
         const schedule=await loadExamSchedules();
         const key=examGroupKey(group,schedule);
+        const overrides=window.RTA_LAW_COURSE2_EXAMS||{};
+        if(key&&overrides[key]){
+          schedule.groups[key]=overrides[key].map(([date,event])=>{
+            schedule.events.push(event);
+            return [date,schedule.events.length-1];
+          });
+        }
         const entries=key&&schedule.groups[key] ? schedule.groups[key] : [];
         if(!entries.length){
           root.innerHTML='<div class="exam-day"><div class="exam-subject">В исходном документе не найдено расписание для этой группы</div><div class="exam-meta">Проверь выбранную группу. Пустые данные не заменяются расписанием другой группы.</div></div>';
