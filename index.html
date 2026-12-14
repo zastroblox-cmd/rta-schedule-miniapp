@@ -3352,7 +3352,11 @@
             return [date,schedule.events.length-1];
           });
         }
-        const entries=key&&schedule.groups[key] ? schedule.groups[key] : [];
+        const entriesRaw=key&&schedule.groups[key] ? schedule.groups[key] : [];
+        // Для Ю604/О-2504 не показываем «Судебную систему»: этой дисциплины у группы нет.
+        const entries=key==="Юб/о-2504"
+          ? entriesRaw.filter(([date,index])=>!/судебн.*систем/i.test(String(schedule.events[index]||"")))
+          : entriesRaw;
         if(!entries.length){
           root.innerHTML='<div class="exam-day"><div class="exam-subject">В исходном документе не найдено расписание для этой группы</div><div class="exam-meta">Проверь выбранную группу. Пустые данные не заменяются расписанием другой группы.</div></div>';
           return;
