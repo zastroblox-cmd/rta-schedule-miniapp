@@ -1795,6 +1795,79 @@ app.post("/api/owner/features", async (req, res) => {
   if (error) return res.status(503).json({ error: "Не удалось сохранить настройку" });
   return res.json({ ok: true, flag: data });
 });
+app.post("/api/owner/support", async (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  if (!ownerControlActor(req)) return res.status(403).json({ authorized: false, error: "Owner access denied" });
+  if (!supabaseRpc) return res.status(503).json({ error: "Support inbox is not configured" });
+  const action = String(req.body.action || "list");
+  try {
+    if (action === "list") {
+      const { data: messages, error } = await supabaseRpc.from("support_messages")
+        .select("id,telegram_chat_id,telegram_user_id,first_name,username,category,message,created_at")
+        .order("created_at", { ascending: false }).limit(100);
+      if (error) throw error;
+      const ids = (messages || []).map(item => item.id);
+      let replies = [];
+      if (ids.length) {
+        const { data, error: replyError } = await supabaseRpc.from("support_replies")
+          .select("id,support_message_id,admin_message,delivery_status,created_at")
+          .in("support_message_id", ids).order("created_at", { ascending: true });
+        if (replyError) throw replyError;
+        replies = data || [];
+      }
+      const byMessage = new Map();
+      for (const reply of replies) {
+        const key = String(reply.support_message_id);
+        if (!byMessage.has(key)) byMessage.set(key, []);
+        byMessage.get(key).push(reply);
+      }
+      return res.json({ authorized: true, messages: (messages || []).map(item => ({ ...item, replies: byMessage.get(String(item.id)) || [] })) });
+    }
+    if (action !== "reply") return res.status(400).json({ error: "Неизвестное действие." });
+    const messageId = Number(req.body.support_message_id);
+    const replyText = String(req.body.message || "").trim();
+    if (!Number.isSafeInteger(messageId) || messageId < 1 || !replyText || replyText.length > 3500) {
+      return res.status(400).json({ error: "Укажи обращение и ответ длиной от 1 до 3500 символов." });
+    }
+    const { data: ticket, error: ticketError } = await supabaseRpc.from("support_messages")
+      .select("id,telegram_chat_id,telegram_user_id,first_name,username").eq("id", messageId).maybeSingle();
+    if (ticketError) throw ticketError;
+    if (!ticket || !/^[0-9]{1,24}$/.test(String(ticket.telegram_chat_id)) ||
+        String(ticket.telegram_chat_id) !== String(ticket.telegram_user_id)) {
+      return res.status(404).json({ error: "Обращение не найдено или у него некорректный адрес доставки." });
+    }
+    if (!TELEGRAM_BOT_TOKEN) return res.status(503).json({ error: "Telegram-бот не настроен на сервере." });
+    let deliveryStatus = "sent";
+    let deliveryError = null;
+    try {
+      await telegramApi("sendMessage", {
+        chat_id: ticket.telegram_chat_id,
+        text: "💬 Ответ поддержки · РТА – Расписание\n\n" + replyText,
+        disable_web_page_preview: true
+      });
+    } catch (error) {
+      deliveryStatus = "failed";
+      deliveryError = String(error.message || "Telegram send failed").slice(0, 500);
+    }
+    const { error: saveError } = await supabaseRpc.from("support_replies").insert({
+      support_message_id: ticket.id,
+      telegram_chat_id: String(ticket.telegram_chat_id),
+      telegram_user_id: String(ticket.telegram_user_id),
+      admin_message: replyText,
+      delivery_status: deliveryStatus,
+      delivery_error: deliveryError
+    });
+    if (saveError) throw saveError;
+    if (deliveryStatus === "failed") {
+      return res.status(502).json({ sent: false, error: "Telegram не доставил ответ: " + deliveryError });
+    }
+    return res.json({ sent: true, support_message_id: ticket.id, recipient_id: String(ticket.telegram_user_id) });
+  } catch (error) {
+    console.error("Owner support action failed:", error.message);
+    return res.status(503).json({ error: "Не удалось обработать обращение. " + String(error.message || "").slice(0, 180) });
+  }
+});
+
 app.post("/api/owner/broadcast", async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   const actor = ownerControlActor(req);
