@@ -2084,7 +2084,7 @@
       <header class="owner-head"><div class="owner-head-icon">♛</div><div class="owner-head-copy"><h2>Центр управления</h2><div class="owner-sub">Панель владельца · РТА – Расписание</div></div><button class="owner-close" id="ownerClose">Закрыть</button></header>
       <div class="owner-warning">Защищённая панель владельца. Доступ подтверждается сервером через Telegram; диагностические действия не меняют расписание без отдельного подтверждения.</div>
       <nav class="owner-tabs" aria-label="Разделы панели">
-        <button class="owner-tab active" data-owner-tab="scanner"><span class="owner-tab-icon" aria-hidden="true">⌕</span><span>Сканер</span></button><button class="owner-tab" data-owner-tab="studio"><span class="owner-tab-icon" aria-hidden="true">✦</span><span>Студия</span></button><button class="owner-tab" data-owner-tab="stats"><span class="owner-tab-icon" aria-hidden="true">▥</span><span>Статистика</span></button><button class="owner-tab" data-owner-tab="admin"><span class="owner-tab-icon" aria-hidden="true">⚙</span><span>Управление</span></button><button class="owner-tab" data-owner-tab="users"><span class="owner-tab-icon" aria-hidden="true">👥</span><span>Пользователи</span></button><button class="owner-tab" data-owner-tab="subscriptions"><span class="owner-tab-icon" aria-hidden="true">💎</span><span>Подписки</span></button><button class="owner-tab" data-owner-tab="broadcast"><span class="owner-tab-icon" aria-hidden="true">📣</span><span>Рассылка</span></button><button class="owner-tab" data-owner-tab="features"><span class="owner-tab-icon" aria-hidden="true">🛠️</span><span>Функции</span></button><button class="owner-tab" data-owner-tab="finance"><span class="owner-tab-icon" aria-hidden="true">💰</span><span>Финансы</span></button><button class="owner-tab" data-owner-tab="map"><span class="owner-tab-icon" aria-hidden="true">⌘</span><span>Карта</span></button>
+        <button class="owner-tab active" data-owner-tab="scanner"><span class="owner-tab-icon" aria-hidden="true">⌕</span><span>Сканер</span></button><button class="owner-tab" data-owner-tab="studio"><span class="owner-tab-icon" aria-hidden="true">✦</span><span>Студия</span></button><button class="owner-tab" data-owner-tab="stats"><span class="owner-tab-icon" aria-hidden="true">▥</span><span>Статистика</span></button><button class="owner-tab" data-owner-tab="admin"><span class="owner-tab-icon" aria-hidden="true">⚙</span><span>Управление</span></button><button class="owner-tab" data-owner-tab="users"><span class="owner-tab-icon" aria-hidden="true">👥</span><span>Пользователи</span></button><button class="owner-tab" data-owner-tab="subscriptions"><span class="owner-tab-icon" aria-hidden="true">💎</span><span>Подписки</span></button><button class="owner-tab" data-owner-tab="broadcast"><span class="owner-tab-icon" aria-hidden="true">📣</span><span>Рассылка</span></button><button class="owner-tab" data-owner-tab="support"><span class="owner-tab-icon" aria-hidden="true">💬</span><span>Поддержка</span></button><button class="owner-tab" data-owner-tab="features"><span class="owner-tab-icon" aria-hidden="true">🛠️</span><span>Функции</span></button><button class="owner-tab" data-owner-tab="finance"><span class="owner-tab-icon" aria-hidden="true">💰</span><span>Финансы</span></button><button class="owner-tab" data-owner-tab="map"><span class="owner-tab-icon" aria-hidden="true">⌘</span><span>Карта</span></button>
       </nav>
       <section class="owner-page active" id="owner-page-scanner">
         <div class="owner-card"><h3>Сканер расписания</h3><p class="owner-muted">Комплексная диагностика: API, доступность базы через сервер, полнота курсов и групп, качество записей и выбранный день. Проверка ничего не меняет в расписании.</p><button class="owner-action" id="ownerRunScan" style="width:100%;margin-top:12px">⌁ Проверить всё</button><button class="owner-action" id="ownerScanPlan" style="width:100%;margin-top:8px" disabled>Подготовить план исправлений</button><div class="owner-result" id="ownerScanResult" aria-live="polite">Проверка ещё не запускалась. Полный проход проверяет доступные API и структуру расписаний. Изменения данных выполняются только отдельно и после подтверждения.</div><div class="owner-result" id="ownerScanPlanResult" aria-live="polite">План исправлений появится после диагностики. Автоматическая запись в базу отключена до появления проверенного серверного механизма с журналом изменений.</div></div>
@@ -2165,6 +2165,16 @@
           <label for="ownerBroadcastAudience">Кому отправить</label><select id="ownerBroadcastAudience" class="owner-access-input"><option value="all">Всем зарегистрированным</option><option value="active_30d">Активным за последние 30 дней</option></select>
           <label for="ownerBroadcastMessage">Текст сообщения</label><textarea id="ownerBroadcastMessage" class="owner-access-input" rows="4" maxlength="3500" placeholder="Текст сообщения пользователям"></textarea>
           <button class="owner-action" id="ownerSendBroadcast" style="width:100%;margin-top:10px">Отправить рассылку</button><div class="owner-result" id="ownerBroadcastStatus" aria-live="polite">Перед отправкой проверь аудиторию и текст.</div>
+        </div>
+      </section>
+      <section class="owner-page" id="owner-page-support">
+        <div class="owner-feature-intro"><span class="owner-feature-kicker">РТА · ЦЕНТР УПРАВЛЕНИЯ</span><h2>Поддержка</h2><p>Ответы студентам прямо из панели владельца</p></div>
+        <div class="owner-card" id="ownerSupportCard">
+          <div class="owner-feature-heading"><span class="owner-feature-icon" aria-hidden="true">💬</span><div><h3>Входящие обращения</h3></div></div>
+          <p class="owner-muted">Открой обращение, проверь имя и Telegram ID, затем отправь ответ. Ответ придёт пользователю в личный чат с ботом. История доставки сохраняется.</p>
+          <button class="owner-action" id="ownerLoadSupport" style="width:100%">↻ Обновить обращения</button>
+          <div class="owner-result" id="ownerSupportStatus" aria-live="polite">Нажми «Обновить обращения», чтобы загрузить список.</div>
+          <div id="ownerSupportList"></div>
         </div>
       </section>
       <section class="owner-page" id="owner-page-features"><div class="owner-feature-intro"><span class="owner-feature-kicker">РТА · ЦЕНТР УПРАВЛЕНИЯ</span><h2>Функции и обслуживание</h2><p>Управление проектом в одном месте</p></div>
@@ -3530,7 +3540,7 @@
       entry.addEventListener("click",openOwner);ownerQuery("#ownerClose").addEventListener("click",closeOwner);
       modal.addEventListener("click",e=>{if(e.target===modal)closeOwner();});
       document.addEventListener("keydown",e=>{if(e.key==="Escape")closeOwner();});
-      ownerAll(".owner-tab").forEach(b=>b.addEventListener("click",()=>{ownerAll(".owner-tab").forEach(x=>x.classList.toggle("active",x===b));ownerAll(".owner-page").forEach(x=>x.classList.toggle("active",x.id==="owner-page-"+b.dataset.ownerTab));if(b.dataset.ownerTab==="stats")void loadServerStats();}));
+      ownerAll(".owner-tab").forEach(b=>b.addEventListener("click",()=>{ownerAll(".owner-tab").forEach(x=>x.classList.toggle("active",x===b));ownerAll(".owner-page").forEach(x=>x.classList.toggle("active",x.id==="owner-page-"+b.dataset.ownerTab));if(b.dataset.ownerTab==="stats")void loadServerStats();if(b.dataset.ownerTab==="support")void loadOwnerSupport();}));
       function applyPrefs(){
         const theme=read("theme","default"),palettes={default:{bg:"#0d1118",panel:"#151b26",panel2:"#1b2432",blue:"#4f8cff"},arctic:{bg:"#0a1421",panel:"#112238",panel2:"#18304b",blue:"#73adff"},midnight:{bg:"#100d19",panel:"#1b1528",panel2:"#28203b",blue:"#a68aff"},halloween:{bg:"#100b18",panel:"#21142d",panel2:"#30203e",blue:"#ff8a30"},winter:{bg:"#071522",panel:"#10273a",panel2:"#18384f",blue:"#8bdcff"},royal:{bg:"#100f16",panel:"#211d29",panel2:"#30283a",blue:"#e9c778"},fantasy:{bg:"#160f2b",panel:"#24183d",panel2:"#342151",blue:"#a98bff"},pixel:{bg:"#101d13",panel:"#192c1c",panel2:"#25402a",blue:"#79df65"},cyber:{bg:"#070910",panel:"#111522",panel2:"#1c2032",blue:"#00e5ff"},christmas:{bg:"#081710",panel:"#10271d",panel2:"#18382a",blue:"#e14b5c"}};
         const activeTheme=ownerAuthorized?(theme==="default"?"pixel":theme):"winter";const p=palettes[activeTheme]||palettes.default;Object.entries(p).forEach(([k,v])=>document.documentElement.style.setProperty("--"+k,v));document.body.classList.remove("owner-theme-halloween","owner-theme-winter","owner-theme-royal","owner-theme-aurora","owner-theme-fantasy","owner-theme-pixel","owner-theme-cyber","owner-theme-christmas","owner-theme-arctic","owner-theme-midnight","owner-theme-comic");if(activeTheme!=="default")document.body.classList.add("owner-theme-"+activeTheme);else if(ownerAuthorized)document.body.classList.add("owner-theme-pixel");renderThemeDecor(activeTheme==="default"&&ownerAuthorized?"pixel":activeTheme);
@@ -3825,6 +3835,64 @@
         } catch (error) { ownerStatus("ownerSubscriptionStatus", error.message, true); }
         finally { button.disabled = false; }
       });
+      const ownerSupportEsc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+      let ownerSupportLoaded = false;
+      async function loadOwnerSupport() {
+        const host = ownerQuery("#ownerSupportList");
+        if (!host) return;
+        ownerStatus("ownerSupportStatus", "Загружаем обращения…");
+        host.replaceChildren();
+        try {
+          const data = await ownerControlRequest("support", { action: "list" });
+          const messages = Array.isArray(data.messages) ? data.messages : [];
+          ownerSupportLoaded = true;
+          if (!messages.length) {
+            const empty = document.createElement("p"); empty.className = "owner-muted"; empty.textContent = "Обращений пока нет."; host.append(empty);
+          }
+          for (const ticket of messages) {
+            const card = document.createElement("article"); card.className = "owner-user-card"; card.style.borderColor = "rgba(105,143,202,.22)";
+            const head = document.createElement("div"); head.className = "owner-line"; head.style.alignItems = "flex-start";
+            const identity = document.createElement("div"); identity.style.minWidth = "0"; identity.style.flex = "1";
+            const title = document.createElement("strong"); title.textContent = "#" + ticket.id + " · " + (ticket.first_name || "Пользователь") + (ticket.username ? " (@" + ticket.username + ")" : "");
+            const meta = document.createElement("small"); meta.className = "owner-user-meta"; meta.textContent = "Telegram ID: " + ticket.telegram_user_id + " · " + ({complaint:"Жалоба на расписание",question:"Вопрос",suggestion:"Предложение",other:"Обращение"}[ticket.category] || "Обращение") + " · " + formatOwnerDate(ticket.created_at);
+            const original = document.createElement("p"); original.style.whiteSpace = "pre-wrap"; original.style.overflowWrap = "anywhere"; original.style.margin = "12px 0"; original.textContent = ticket.message || "";
+            identity.append(title, meta); head.append(identity); card.append(head, original);
+            const history = document.createElement("div"); history.style.borderTop = "1px solid rgba(139,164,204,.14)"; history.style.paddingTop = "8px";
+            const historyTitle = document.createElement("strong"); historyTitle.textContent = "История ответов"; historyTitle.style.fontSize = "12px"; history.append(historyTitle);
+            const replies = Array.isArray(ticket.replies) ? ticket.replies : [];
+            if (!replies.length) { const noReply = document.createElement("p"); noReply.className = "owner-muted"; noReply.textContent = "Ответов ещё нет."; history.append(noReply); }
+            for (const reply of replies) {
+              const item = document.createElement("div"); item.className = "owner-line"; item.style.alignItems = "flex-start"; item.style.marginTop = "8px";
+              const text = document.createElement("div"); text.style.flex = "1"; text.style.minWidth = "0";
+              const body = document.createElement("p"); body.style.whiteSpace = "pre-wrap"; body.style.overflowWrap = "anywhere"; body.style.margin = "0"; body.textContent = reply.admin_message || "";
+              const status = document.createElement("small"); status.className = "owner-user-meta"; status.textContent = (reply.delivery_status === "sent" ? "✓ Доставлено" : "⚠ Не доставлено") + " · " + formatOwnerDate(reply.created_at) + (reply.delivery_error ? " · " + reply.delivery_error : "");
+              text.append(body, status); item.append(text); history.append(item);
+            }
+            card.append(history);
+            const label = document.createElement("label"); label.className = "owner-field-label"; label.textContent = "Ответ пользователю";
+            const input = document.createElement("textarea"); input.className = "owner-access-input"; input.rows = 3; input.maxLength = 3500; input.placeholder = "Напиши ответ…"; input.setAttribute("aria-label", "Ответ пользователю " + ticket.telegram_user_id);
+            const send = document.createElement("button"); send.type = "button"; send.className = "owner-action"; send.style.width = "100%"; send.style.marginTop = "8px"; send.textContent = "Отправить ответ в Telegram";
+            const result = document.createElement("div"); result.className = "owner-result"; result.setAttribute("aria-live", "polite");
+            send.addEventListener("click", async () => {
+              const message = input.value.trim();
+              if (!message) { result.textContent = "Сначала напиши ответ."; result.classList.add("warn"); return; }
+              if (!confirm("Отправить ответ в личный чат Telegram ID " + ticket.telegram_user_id + "?")) return;
+              send.disabled = true; result.classList.remove("warn"); result.textContent = "Отправляем сообщение…";
+              try {
+                const sent = await ownerControlRequest("support", { action: "reply", support_message_id: ticket.id, message });
+                if (!sent.sent) throw new Error("Сервер не подтвердил доставку.");
+                result.textContent = "✓ Ответ отправлен пользователю " + ticket.telegram_user_id + ".";
+                input.value = "";
+                await loadOwnerSupport();
+              } catch (error) { result.textContent = "Не отправлено: " + error.message; result.classList.add("warn"); }
+              finally { send.disabled = false; }
+            });
+            card.append(label, input, send, result); host.append(card);
+          }
+          ownerStatus("ownerSupportStatus", "Загружено обращений: " + messages.length + ". Показаны последние 100.");
+        } catch (error) { ownerStatus("ownerSupportStatus", "Не удалось загрузить поддержку: " + error.message, true); }
+      }
+      ownerQuery("#ownerLoadSupport")?.addEventListener("click", () => void loadOwnerSupport());
       ownerQuery("#ownerSendBroadcast")?.addEventListener("click", async () => {
         const message = ownerQuery("#ownerBroadcastMessage").value.trim(), audience = ownerQuery("#ownerBroadcastAudience").value;
         if (!message) { ownerStatus("ownerBroadcastStatus", "Сначала напиши сообщение.", true); return; }
