@@ -2471,6 +2471,17 @@
     let weekOffset = 0;
     const daysShort = ["ПН","ВТ","СР","ЧТ","ПТ","СБ","ВС"];
     function groupLabel(g){ const faculty=FACULTIES.find(f=>f.id===g.faculty); return `${g.id} · ${g.course} курс · ${faculty?faculty.short:"ОФО"}`; }
+    function isStudyAvailable(){
+      return currentFaculty==="law" && Number(currentCourse)===2;
+    }
+    function updateStudyTabVisibility(){
+      const allowed=isStudyAvailable();
+      const studyButton=document.querySelector('.nav-item[data-tab="study"]');
+      const studyPanel=document.getElementById("studyPanel");
+      if(studyButton) studyButton.hidden=!allowed;
+      if(studyPanel && !allowed) studyPanel.classList.remove("open");
+      if(!allowed && selectedTab==="study") showTab("schedule");
+    }
     function updateGroupLabel(){
       const g=GROUPS.find(x=>x.id===currentGroup)||GROUPS.find(x=>x.id===DEFAULT_GROUP);
       currentFaculty=g.faculty; currentCourse=g.course; currentDirection=g.direction || (g.faculty==="economics"?"economics":"law"); localStorage.setItem("rta_schedule_direction",currentDirection);
@@ -2480,6 +2491,7 @@
       document.getElementById("profileFaculty").textContent=(FACULTIES.find(f=>f.id===currentFaculty)||FACULTIES[0]).name;
       document.getElementById("profileCourse").textContent=`${g.course} курс`;
       document.getElementById("profileGroupName").textContent=g.id;
+      updateStudyTabVisibility();
     }
     function switchFaculty(facultyId){
       if(!FACULTIES.some(f=>f.id===facultyId)) return;
@@ -3425,6 +3437,7 @@
       }
     }
     function showTab(tab) {
+      if(tab==="study" && !isStudyAvailable()) tab="schedule";
       selectedTab=tab;
       const profile=tab==="profile";
       const week=tab==="week";
@@ -3440,6 +3453,7 @@
       document.getElementById("dayView").style.display=week?"none":"block";
       document.getElementById("weekOverview").style.display=week?"grid":"none";
       document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+      updateStudyTabVisibility();
       const ownerLabel=document.getElementById("ownerLabel");
       if(ownerLabel) ownerLabel.classList.toggle("visible",tab==="schedule" && ownerAuthorized);
       if(week) renderWeekOverview();
