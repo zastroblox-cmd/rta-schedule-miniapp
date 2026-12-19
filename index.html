@@ -1934,6 +1934,18 @@
       border-radius:2px!important;
     }
 
+
+    /* Study trainer integration — isolated panel, no changes to schedule logic. */
+    .bottom-nav .nav-inner { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .study-panel { display: none; padding: 14px 0 24px; }
+    .study-panel.open { display: block; }
+    .study-panel-card { padding: 14px; border: 1px solid rgba(79,140,255,.2); border-radius: 18px; background: linear-gradient(145deg,rgba(28,43,65,.82),rgba(21,27,38,.96)); }
+    .study-panel-title { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+    .study-panel-description { margin: 0 0 12px; color: var(--muted, #aab4c4); font-size: 13px; line-height: 1.45; }
+    .study-open-link { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; margin-bottom: 12px; border-radius: 11px; color: #fff; background: #2868d8; font-size: 13px; font-weight: 750; text-decoration: none; }
+    .study-frame { display: block; width: 100%; height: max(66vh, 520px); border: 0; border-radius: 14px; background: #111827; }
+    @media (max-width: 380px) { .nav-item { font-size: 9px; gap: 4px; } .nav-icon { transform: scale(.94); } .study-frame { height: 68vh; min-height: 460px; } }
+
 </style>
   <!-- schedule-build: 2026-10-21-course3-integration-v1 -->
 </head>
@@ -2055,13 +2067,23 @@
       <div id="examScheduleList" class="exam-schedule-list" aria-live="polite"></div>
       <p class="exam-source-note">Источник: расписание промежуточной аттестации. В исходном документе есть разделы с пометкой «Проект».</p>
     </section>
-  </main>
+  
+     <section id="studyPanel" class="study-panel" aria-label="Подготовка к экзаменам">
+       <div class="study-panel-card">
+         <h2 class="study-panel-title">Подготовка к экзаменам</h2>
+         <p class="study-panel-description">Карточки, викторины и тренажёры по учебным предметам. Учебный сайт пока работает отдельно, но открыть его можно прямо отсюда.</p>
+         <a class="study-open-link" href="https://effortless-churros-55d0c2.netlify.app/" target="_blank" rel="noopener noreferrer">Открыть тренажёры отдельно ↗</a>
+         <iframe class="study-frame" src="https://effortless-churros-55d0c2.netlify.app/" title="Тренажёры для подготовки к экзаменам" loading="lazy" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write"></iframe>
+       </div>
+     </section>
+</main>
 
   <nav class="bottom-nav" aria-label="Основная навигация">
     <div class="nav-inner">
       <button class="nav-item active" data-tab="schedule" aria-label="Расписание"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M8 2.8v3.5M16 2.8v3.5M3.8 9h16.4M8 12.5h2M14 12.5h2M8 16h2"/></svg></span><span>Расписание</span></button>
       <button class="nav-item" data-tab="week" aria-label="Неделя"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 2.8v3.5M16 2.8v3.5M3.5 9h17M7.5 12.5h2M12 12.5h2M16.5 12.5h.1M7.5 16h2M12 16h2"/></svg></span><span>Неделя</span></button>
       <button class="nav-item" data-tab="exams" aria-label="Экзамены"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M14 3.5v4h4M9 12h5M9 16h5"/></svg></span><span>Экзамены</span></button>
+      <button class="nav-item" data-tab="study" aria-label="Подготовка"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8M8 15h5"/></svg></span><span>Учёба</span></button>
       <button class="nav-item" data-tab="profile" aria-label="Профиль"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span>Профиль</span></button>
     </div>
   </nav>
@@ -3407,9 +3429,11 @@
       const profile=tab==="profile";
       const week=tab==="week";
       const exams=tab==="exams";
-      const nonSchedule=profile||exams;
+      const study=tab==="study";
+      const nonSchedule=profile||exams||study;
       document.getElementById("profilePanel").classList.toggle("open",profile);
       document.getElementById("examsPanel").classList.toggle("open",exams);
+      document.getElementById("studyPanel").classList.toggle("open",study);
       if(exams) renderExamSchedule();
       document.getElementById("scheduleContent").style.display=nonSchedule?"none":"block";
       document.getElementById("scheduleGroupCard").style.display=nonSchedule?"none":"flex";
